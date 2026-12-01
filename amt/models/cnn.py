@@ -182,20 +182,28 @@ def build_model(cfg) -> FrameCNN:
 
 
 @torch.no_grad()
-def predict_piece(model: FrameCNN, cqt: np.ndarray, chunk: int = 2048, device=None):
+def predict_piece(model: FrameCNN, cqt: np.ndarray, chunk: int = 2048, device=None,
+                  context: int | None = None):
     """
     Run the model over a whole piece, in chunks (a full piece at once can
-    exceed GPU memory). Each chunk is padded with `receptive_radius` extra
-    frames of real context on each side and then cropped, so the result is
-    identical to running the whole piece in one pass (for the GRU model:
-    equal within float tolerance, since 512 frames of overlap far exceed
-    its effective memory).
+    exceed GPU memory). Each chunk is padded with `context` extra frames of
+    real audio on each side (default: `model.receptive_radius`) and then
+    cropped.
+
+    For the CNN-only models this is exactly equal to one pass over the whole
+    piece. For the BiGRU models it is NOT: the trained GRU carries state for
+    longer than 512 frames on heavily pedalled music. Measured with the run4
+    checkpoint on SMD (chunk 2048): Bach BWV 888-1 max |dp| 0.07 at context
+    512, 0.01 at 2048; Chopin Op. 28/15 max |dp| 0.36 at 512, 0.09 at 2048.
+    Note F1 moved by at most 0.2 points. All reported results use the
+    default (2048 / 512), so they are consistent with each other; pass a
+    larger `context`, or chunk >= piece length, to approach a single pass.
 
     Returns (frame_probs, onset_probs_or_None), each float32 (88, T).
     """
     model.eval()
     device = device or next(model.parameters()).device
-    ctx = model.receptive_radius
+    ctx = model.receptive_radius if context is None else int(context)
     n_bins, n_frames = cqt.shape
     frame = np.zeros((n_bins, n_frames), dtype=np.float32)
     onset = np.zeros((n_bins, n_frames), dtype=np.float32) if model.onset_out is not None else None

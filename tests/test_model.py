@@ -5,6 +5,8 @@ automatically where torch isn't installed (e.g. a laptop venv without the
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -202,6 +204,9 @@ def test_bigru_starts_identical_to_cnn():
 
 
 def test_bigru_chunked_prediction_matches_single_pass():
+    # Untrained GRU: short memory, so 512 frames of context suffice. A trained
+    # GRU can remember longer (see predict_piece's docstring and the test
+    # below), so this checks the chunking mechanics, not the trained model.
     torch.manual_seed(0)
     m = FrameCNN(conv_channels=(4, 4), hidden=16, onset_head=True,
                  temporal="bigru", pitch_feat=4, rnn_hidden=8).eval()
@@ -211,6 +216,40 @@ def test_bigru_chunked_prediction_matches_single_pass():
     ch_f, ch_o = predict_piece(m, cqt, chunk=700)
     np.testing.assert_allclose(full_f, ch_f, atol=1e-4)
     np.testing.assert_allclose(full_o, ch_o, atol=1e-4)
+
+
+def test_context_covering_whole_piece_equals_single_pass():
+    torch.manual_seed(0)
+    m = FrameCNN(conv_channels=(4, 4), hidden=16, onset_head=True,
+                 temporal="bigru", pitch_feat=4, rnn_hidden=8).eval()
+    cqt = np.random.default_rng(1).normal(-40, 10, size=(88, 1500)).astype(np.float32)
+    m.set_norm(cqt.mean(axis=1), cqt.std(axis=1))
+    full_f, _ = predict_piece(m, cqt, chunk=100_000)
+    ch_f, _ = predict_piece(m, cqt, chunk=400, context=1500)
+    np.testing.assert_allclose(full_f, ch_f, atol=1e-5)
+
+
+RUN4 = Path(__file__).resolve().parents[1] / "models" / "run4_best.pt"
+
+
+@pytest.mark.skipif(not RUN4.exists(), reason="released run4 checkpoint not present")
+def test_trained_gru_chunking_error_shrinks_with_context():
+    from amt.inference import config_from_dict
+    ck = torch.load(RUN4, map_location="cpu", weights_only=True)
+    m = build_model(config_from_dict(ck["config"]))
+    m.load_state_dict(ck["model"])
+    m.eval()
+    rng = np.random.default_rng(0)
+    cqt = np.full((88, 6000), -60.0, np.float32)
+    for _ in range(400):                       # sustained random chords
+        p, s = rng.integers(20, 70), rng.integers(0, 5800)
+        cqt[p:p + 1, s:s + rng.integers(20, 400)] = -20.0
+    with torch.no_grad():
+        full, _ = predict_piece(m, cqt, chunk=100_000)
+        err = {c: np.abs(predict_piece(m, cqt, chunk=1000, context=c)[0] - full).max()
+               for c in (512, 4000)}
+    # Long memory: 512 frames are not enough, more context reduces the error.
+    assert err[4000] < err[512]
 
 
 def test_bigru_trains_on_synthetic_task(tmp_path):
