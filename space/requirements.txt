@@ -1,0 +1,4 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+matplotlib
+git+https://github.com/gityag/Automated-Music-Transcription.git
