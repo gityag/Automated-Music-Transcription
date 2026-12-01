@@ -64,4 +64,5 @@ CONDITIONS = {
     "detune_+25c": lambda x, sr: detune(x, sr, 25),
     "detune_-25c": lambda x, sr: detune(x, sr, -25),
     "detune_+50c": lambda x, sr: detune(x, sr, 50),
+    "detune_-50c": lambda x, sr: detune(x, sr, -50),
 }
