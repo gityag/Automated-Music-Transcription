@@ -71,6 +71,9 @@ class TrainConfig:
     seed: int = 21
     device: str = "auto"
     segment_frames: int = 256  # training window: 256 frames = ~4.1 s at 62.5 fps
+    # Detuning augmentation (amt.data.augment): each training example is
+    # shifted by a random amount in [-detune_cents, +detune_cents]; 0 = off.
+    detune_cents: float = 0.0
 
 
 @dataclass

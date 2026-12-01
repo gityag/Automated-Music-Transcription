@@ -25,6 +25,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
+from amt.data.augment import random_detune
 from amt.data.cache import Piece, SegmentSampler, compute_norm_stats
 from amt.evaluation.decode import score_predictions
 from amt.models.cnn import build_model, predict_piece
@@ -170,11 +171,14 @@ def train(
 
     for epoch in range(start_epoch, epochs):
         sampler.reseed(tc.seed * 1000 + epoch)
+        aug_gen = torch.Generator().manual_seed(tc.seed * 1000 + epoch)
         model.train()
         t0, running = time.time(), 0.0
         for step in range(steps_per_epoch):
             x, yf, yo = sampler.sample()
             x, yf, yo = x.to(device), yf.to(device), yo.to(device)
+            if getattr(tc, "detune_cents", 0.0) > 0:
+                x = random_detune(x, tc.detune_cents, generator=aug_gen)
             with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=use_amp):
                 frame_logits, onset_logits = model(x)
                 loss = F.binary_cross_entropy_with_logits(frame_logits.float(), yf)
