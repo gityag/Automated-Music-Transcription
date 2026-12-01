@@ -19,6 +19,7 @@ import argparse
 from amt.config import Config
 from amt.data.cache import load_split, total_hours
 from amt.training.loop import train
+from amt.utils.provenance import collect_run_info
 
 
 def main() -> None:
@@ -51,7 +52,8 @@ def main() -> None:
           f"{len(val_pieces)} val pieces ({total_hours(val_pieces, fs):.1f} h)")
 
     train(cfg, train_pieces, val_pieces, args.out, epochs=args.epochs,
-          steps_per_epoch=args.steps_per_epoch, resume=not args.no_resume)
+          steps_per_epoch=args.steps_per_epoch, resume=not args.no_resume,
+          run_info=collect_run_info({"args": vars(args)}))
 
 
 if __name__ == "__main__":

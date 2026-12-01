@@ -113,11 +113,21 @@ def train(
     steps_per_epoch: int | None = None,
     resume: bool = True,
     log=print,
+    run_info: dict | None = None,
 ) -> dict:
+    """Train and keep `best.pt` (by the validation selection metric) and
+    `last.pt` (for resuming) in `out_dir`.
+
+    The config saved with every checkpoint is the resolved one: an `epochs`
+    override is written into `cfg.train.epochs`, because the cosine schedule
+    depends on it. `run_info` (see `amt.utils.provenance`) is stored in each
+    checkpoint and as `run_info.json`, together with `config.yaml`."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     tc = cfg.train
-    epochs = epochs or tc.epochs
+    if epochs is not None:
+        tc.epochs = epochs
+    epochs = tc.epochs
     device = pick_device(tc.device)
     torch.manual_seed(tc.seed)
 
@@ -126,6 +136,11 @@ def train(
         total_frames = sum(p.cqt.shape[1] for p in train_pieces)
         steps_per_epoch = max(1, total_frames // (tc.segment_frames * tc.batch_size))
     total_steps = epochs * steps_per_epoch
+    run_info = {**(run_info or {}), "epochs": epochs, "steps_per_epoch": steps_per_epoch,
+                "total_steps": total_steps, "n_train_pieces": len(train_pieces),
+                "n_val_pieces": len(val_pieces)}
+    cfg.to_yaml(out_dir / "config.yaml")
+    (out_dir / "run_info.json").write_text(json.dumps(run_info, indent=1))
 
     model = build_model(cfg)
     mean, std = compute_norm_stats(train_pieces)
@@ -145,6 +160,8 @@ def train(
         model.load_state_dict(ck["model"])
         opt.load_state_dict(ck["opt"])
         sched.load_state_dict(ck["sched"])
+        if "scaler" in ck:
+            scaler.load_state_dict(ck["scaler"])
         history, best_f1, start_epoch = ck["history"], ck["best_f1"], ck["epoch"]
         log(f"resumed from epoch {start_epoch} (best val F1 {best_f1:.4f})")
 
@@ -191,11 +208,12 @@ def train(
         if val["select"] > best_f1:
             best_f1 = val["select"]
             torch.save({"model": model.state_dict(), "config": asdict(cfg), "epoch": epoch + 1,
-                        "val_select": best_f1, "select_metric": val["select_metric"]},
+                        "val_select": best_f1, "select_metric": val["select_metric"],
+                        "run_info": run_info},
                        out_dir / "best.pt")
         torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(),
-                    "history": history, "best_f1": best_f1, "epoch": epoch + 1,
-                    "config": asdict(cfg)}, last_path)
+                    "scaler": scaler.state_dict(), "history": history, "best_f1": best_f1,
+                    "epoch": epoch + 1, "config": asdict(cfg), "run_info": run_info}, last_path)
         (out_dir / "history.json").write_text(json.dumps(history, indent=1))
 
     # best_val_f1 = best value of the selection metric (see evaluate_val)
