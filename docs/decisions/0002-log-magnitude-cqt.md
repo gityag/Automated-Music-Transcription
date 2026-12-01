@@ -48,3 +48,14 @@ not on its neighbors in the clip.
   dB); the training pipeline should clip or otherwise bound this range
   before it reaches the model, which is a detail deferred to the
   dataset/normalization step, not this module.
+
+## Addendum (2026-12): the floor was still clip-relative
+
+`ref=1.0` fixes the reference, but `librosa.amplitude_to_db` also applies
+`top_db=80` by default, which clips every value to at most 80 dB below the
+clip's own maximum. So the floor of the scale did depend on the clip: a
+quiet passage gets a higher floor when a loud passage is in the same file.
+All checkpoints up to run4 were trained this way. `CQTConfig.top_db`
+(default 80.0, the trained behaviour) now makes this explicit; `top_db: null`
+gives a purely absolute scale with a fixed -100 dB floor. Switching requires
+re-caching features and retraining, and is measured as its own ablation.

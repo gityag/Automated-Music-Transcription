@@ -34,3 +34,12 @@ def test_mismatched_fmin_and_pitch_low_raises():
 def test_mismatched_n_bins_and_pitch_range_raises():
     with pytest.raises(ValueError, match="n_bins"):
         Config(labels=LabelConfig(pitch_low=21, pitch_high=100))  # 80 notes != 88 bins
+
+
+def test_checkpoint_config_without_top_db_keeps_legacy_floor():
+    from dataclasses import asdict
+
+    from amt.inference import config_from_dict
+    d = asdict(Config())
+    del d["cqt"]["top_db"]
+    assert config_from_dict(d).cqt.top_db == 80.0

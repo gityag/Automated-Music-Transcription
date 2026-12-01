@@ -70,3 +70,24 @@ def test_phase_invariance():
 
 def test_frame_rate_matches_hop_length():
     assert frame_rate(SR, HOP_LENGTH) == SR / HOP_LENGTH
+
+
+def test_default_floor_is_relative_to_clip_maximum():
+    # Documents the legacy behaviour kept for existing checkpoints: adding a
+    # loud tone elsewhere in the clip raises the floor of a quiet passage.
+    quiet = 1e-3 * np.random.default_rng(0).normal(size=SR).astype(np.float32)
+    loud = _sine(440.0, 1.0)
+    alone = _cqt(quiet)
+    with_loud = _cqt(np.concatenate([quiet, loud]))
+    assert with_loud[:, :40].min() > alone.min() + 20
+
+
+def test_absolute_floor_does_not_depend_on_rest_of_clip():
+    quiet = 1e-3 * np.random.default_rng(0).normal(size=SR).astype(np.float32)
+    loud = _sine(440.0, 1.0)
+    args = (SR, FMIN_MIDI, N_BINS, BINS_PER_OCTAVE, HOP_LENGTH)
+    alone = compute_log_cqt(quiet, *args, top_db=None)
+    with_loud = compute_log_cqt(np.concatenate([quiet, loud]), *args, top_db=None)
+    # frames well inside the quiet part (away from the CQT's long low-pitch windows)
+    np.testing.assert_allclose(alone[60:, 5:40], with_loud[60:, 5:40], atol=0.5)
+    assert alone.min() >= -100.0 - 1e-3

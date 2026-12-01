@@ -65,7 +65,7 @@ def load_checkpoint(path: str | Path, device: str | None = None):
 
 def audio_to_cqt(audio: np.ndarray, sr: int, cfg: Config) -> np.ndarray:
     cqt = compute_log_cqt(audio, sr, cfg.cqt.fmin_midi, cfg.cqt.n_bins,
-                          cfg.cqt.bins_per_octave, cfg.cqt.hop_length)
+                          cfg.cqt.bins_per_octave, cfg.cqt.hop_length, top_db=cfg.cqt.top_db)
     return cqt.astype(np.float16).astype(np.float32)
 
 

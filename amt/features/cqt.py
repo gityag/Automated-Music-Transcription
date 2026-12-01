@@ -25,6 +25,7 @@ def compute_log_cqt(
     n_bins: int,
     bins_per_octave: int,
     hop_length: int,
+    top_db: float | None = 80.0,
 ) -> np.ndarray:
     """Compute a log-magnitude CQT.
 
@@ -33,6 +34,11 @@ def compute_log_cqt(
     convention `amt.data.midi.notes_to_piano_roll` uses for `fs =
     sr / hop_length` -- keep these two in lockstep, or features and
     targets drift apart on the time axis.
+
+    `top_db` is passed to `librosa.amplitude_to_db`. The default 80.0 is
+    librosa's and clips at 80 dB below the clip's loudest bin, which makes
+    the floor depend on the clip (kept for existing checkpoints). Use None
+    for a purely absolute scale with a fixed -100 dB floor.
     """
     fmin = librosa.midi_to_hz(fmin_midi)
     c = librosa.cqt(
@@ -50,7 +56,9 @@ def compute_log_cqt(
     # else happens to be in that particular audio clip -- undesirable
     # for a feature that's meant to generalize across clips of different
     # length and content. See docs/decisions/0002-log-magnitude-cqt.md.
-    log_magnitude = librosa.amplitude_to_db(magnitude, ref=1.0)
+    # Note: the reference alone is not enough -- librosa's default
+    # top_db=80 still clips relative to the clip's maximum (see `top_db`).
+    log_magnitude = librosa.amplitude_to_db(magnitude, ref=1.0, top_db=top_db)
     return log_magnitude.astype(np.float32)
 
 

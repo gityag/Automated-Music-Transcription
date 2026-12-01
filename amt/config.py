@@ -19,6 +19,12 @@ class CQTConfig:
     n_bins: int = 88
     bins_per_octave: int = 12
     hop_length: int = 256
+    # Floor of the dB scale. 80.0 (librosa's default, used by every model
+    # trained so far) clips each clip at 80 dB below ITS OWN loudest bin,
+    # so the same audio gets different features depending on what else is
+    # in the file. None keeps an absolute floor (amplitude 1e-5 = -100 dB).
+    # Checkpoints without this key load with 80.0, i.e. as trained.
+    top_db: float | None = 80.0
 
 
 @dataclass

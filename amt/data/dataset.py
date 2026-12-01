@@ -45,7 +45,7 @@ def process_song(wav_path: Path, midi_path: Path, cfg: Config) -> SongFeatures:
     fs = frame_rate(sr, cfg.cqt.hop_length)
     cqt = compute_log_cqt(
         audio, sr, cfg.cqt.fmin_midi, cfg.cqt.n_bins,
-        cfg.cqt.bins_per_octave, cfg.cqt.hop_length,
+        cfg.cqt.bins_per_octave, cfg.cqt.hop_length, top_db=cfg.cqt.top_db,
     )
     notes = extend_notes_with_sustain_pedal(
         midi_path, threshold=cfg.labels.sustain_pedal_threshold
