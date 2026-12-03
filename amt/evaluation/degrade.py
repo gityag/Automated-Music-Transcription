@@ -66,3 +66,18 @@ CONDITIONS = {
     "detune_+50c": lambda x, sr: detune(x, sr, 50),
     "detune_-50c": lambda x, sr: detune(x, sr, -50),
 }
+
+
+def get_condition(name: str):
+    """A named condition from CONDITIONS, or any detune level written as
+    `detune_<signed cents>c` (e.g. detune_+15c, detune_-35c), for sweeps."""
+    if name in CONDITIONS:
+        return CONDITIONS[name]
+    if name.startswith("detune_") and name.endswith("c"):
+        try:
+            cents = float(name[len("detune_"):-1])
+        except ValueError:
+            pass
+        else:
+            return lambda x, sr, c=cents: detune(x, sr, c)
+    raise KeyError(f"unknown condition {name!r}; known: {', '.join(CONDITIONS)} or detune_<cents>c")

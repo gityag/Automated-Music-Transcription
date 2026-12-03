@@ -29,7 +29,7 @@ import numpy as np
 
 from amt.data.cache import load_piece
 from amt.data.midi import Note, notes_to_piano_roll
-from amt.evaluation.degrade import CONDITIONS
+from amt.evaluation.degrade import CONDITIONS, get_condition
 from amt.evaluation.external import events_to_notes, score_external_notes
 from amt.evaluation.stats import summarize
 from amt.inference import load_checkpoint, transcribe_audio
@@ -51,7 +51,8 @@ def main() -> None:
     ap.add_argument("--cache-dir", required=True)
     ap.add_argument("--ckpt", required=True, help="our checkpoint (e.g. run4 best.pt)")
     ap.add_argument("--systems", default="ours,kong")
-    ap.add_argument("--conditions", default=",".join(CONDITIONS))
+    ap.add_argument("--conditions", default=",".join(CONDITIONS),
+                    help="comma-separated names from CONDITIONS, or detune_<cents>c for any detune level")
     ap.add_argument("--max-pieces", type=int, default=None)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--out-dir", required=True)
@@ -82,7 +83,7 @@ def main() -> None:
             print(f"{cond}: done already, skipping")
             continue
         for i, pc in enumerate(pieces, 1):
-            x, scale = CONDITIONS[cond](audio[pc.stem], sr)
+            x, scale = get_condition(cond)(audio[pc.stem], sr)
             ref = scaled_piece(pc, scale, n_frames=1 + len(x) // hop, fs=fs)
             if "ours" in todo:
                 est = transcribe_audio(x, sr, model, cfg, device=device)

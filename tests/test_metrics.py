@@ -170,3 +170,16 @@ def test_note_metrics_per_pitch_matches_global_mir_eval():
         assert m.onset_offset_precision == pytest.approx(p1)
         assert m.onset_offset_recall == pytest.approx(r1)
         assert m.onset_offset_f1 == pytest.approx(f1)
+
+def test_get_condition_parses_any_detune_level():
+    import numpy as np
+    from amt.evaluation.degrade import get_condition, CONDITIONS
+    assert get_condition("clean") is CONDITIONS["clean"]
+    x = np.sin(2 * np.pi * 440 * np.arange(16000) / 16000).astype(np.float32)
+    y, scale = get_condition("detune_+15c")(x, 16000)
+    assert abs(scale - 2 ** (-15 / 1200)) < 1e-12
+    _, scale_neg = get_condition("detune_-35c")(x, 16000)
+    assert abs(scale_neg - 2 ** (35 / 1200)) < 1e-12
+    import pytest
+    with pytest.raises(KeyError):
+        get_condition("detune_abc")
