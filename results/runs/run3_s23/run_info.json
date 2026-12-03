@@ -1,0 +1,44 @@
+{
+ "git_commit": "147b324eaabfd9c62f502df737d5e4cce36d7bc8",
+ "git_branch": "stage1-stabilization",
+ "git_dirty": false,
+ "python": "3.13.16",
+ "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "numpy": "2.1.3",
+  "librosa": "0.11.0",
+  "mir_eval": "0.8.2",
+  "pretty_midi": "0.2.11.post0"
+ },
+ "argv": [
+  "scripts/train.py",
+  "--cache",
+  "/kaggle/input/datasets/prayagmane/amt-maestro-cache/maestro",
+  "--out",
+  "/kaggle/working/run3_s23",
+  "--config",
+  "configs/gru.yaml",
+  "--epochs",
+  "10",
+  "--seed",
+  "23"
+ ],
+ "started_utc": "2026-12-02T12:56:25+00:00",
+ "args": {
+  "cache": "/kaggle/input/datasets/prayagmane/amt-maestro-cache/maestro",
+  "out": "/kaggle/working/run3_s23",
+  "config": "configs/gru.yaml",
+  "max_train_hours": null,
+  "max_val_pieces": 24,
+  "epochs": 10,
+  "steps_per_epoch": null,
+  "no_resume": false,
+  "seed": 23
+ },
+ "epochs": 10,
+ "steps_per_epoch": 8770,
+ "total_steps": 87700,
+ "n_train_pieces": 962,
+ "n_val_pieces": 24
+}

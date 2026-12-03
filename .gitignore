@@ -20,3 +20,4 @@ rough.py
 
 out/
 models/*.pt
+models/*/
