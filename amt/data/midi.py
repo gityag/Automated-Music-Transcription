@@ -70,7 +70,7 @@ def extend_notes_with_sustain_pedal(
             for cc in instrument.control_changes
             if cc.number == 64
         )
-        pedal_down_intervals = _pedal_down_intervals(pedal_events, threshold)
+        pedal_down_intervals = _pedal_down_intervals(pedal_events, threshold, pm.get_end_time())
 
         notes = sorted(instrument.notes, key=lambda n: n.start)
         next_onset_by_pitch: dict[int, list[float]] = {}
@@ -117,9 +117,13 @@ def dedupe_notes(notes: list[Note], onset_tol: float = 0.001) -> list[Note]:
 
 
 def _pedal_down_intervals(
-    pedal_events: list[tuple[float, int]], threshold: int
+    pedal_events: list[tuple[float, int]], threshold: int, file_end: float = float("inf")
 ) -> list[tuple[float, float]]:
-    """Collapse a stream of CC64 events into (down_time, up_time) intervals."""
+    """Collapse a stream of CC64 events into (down_time, up_time) intervals.
+
+    A pedal still down when the events run out is closed at `file_end` (the
+    end of the MIDI file). Leaving it open (inf) gave notes released under it
+    an infinite end time, which mir_eval then counts as a matched offset."""
     intervals: list[tuple[float, float]] = []
     down_since: float | None = None
     for time, value in pedal_events:
@@ -130,7 +134,7 @@ def _pedal_down_intervals(
             intervals.append((down_since, time))
             down_since = None
     if down_since is not None:
-        intervals.append((down_since, float("inf")))
+        intervals.append((down_since, max(file_end, down_since)))
     return intervals
 
 

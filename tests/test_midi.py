@@ -52,6 +52,16 @@ def test_sustain_extends_note_held_at_pedal_down():
     assert extended[0].end == pytest.approx(1.8)
 
 
+def test_pedal_still_down_at_file_end_extends_to_file_end_not_infinity():
+    path = _make_midi(
+        notes=[(60, 0.0, 1.0, 100), (64, 0.5, 3.0, 90)],
+        pedal_events=[(0.2, 100)],          # never released
+    )
+    extended = extend_notes_with_sustain_pedal(path)
+    assert all(np.isfinite(n.end) for n in extended)
+    assert extended[0].end == pytest.approx(3.0)   # end of the file (last note-off)
+
+
 def test_sustain_does_not_extend_past_pedal_up():
     path = _make_midi(
         notes=[(60, 0.0, 1.0, 100)],
