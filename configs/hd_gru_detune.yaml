@@ -1,5 +1,5 @@
-# run5: run3 (configs/gru.yaml) + detuning augmentation. Identical to
-# configs/gru.yaml except train.detune_cents: every training example is
+# run5: run4 (configs/hd_gru.yaml) + detuning augmentation. Identical to
+# configs/hd_gru.yaml except train.detune_cents: every training example is
 # shifted by a random amount in [-30, +30] cents on the log-CQT
 # (amt.data.augment), to make the model robust to pianos that are not
 # tuned to A440. 30 rather than 50: at +-50 cents a note lies halfway
@@ -29,6 +29,7 @@ model:
   temporal: bigru
   pitch_feat: 16
   rnn_hidden: 32
+  harmonic: true
 train:
   epochs: 30
   batch_size: 16
