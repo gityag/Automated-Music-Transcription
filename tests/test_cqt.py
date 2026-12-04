@@ -91,3 +91,23 @@ def test_absolute_floor_does_not_depend_on_rest_of_clip():
     # frames well inside the quiet part (away from the CQT's long low-pitch windows)
     np.testing.assert_allclose(alone[60:, 5:40], with_loud[60:, 5:40], atol=0.5)
     assert alone.min() >= -100.0 - 1e-3
+
+
+def test_tuning_cents_recentres_a_detuned_tone():
+    f0 = 440.0
+    sharp = _sine(f0 * 2 ** (30 / 1200), 1.0)
+    args = (SR, FMIN_MIDI, N_BINS, BINS_PER_OCTAVE, HOP_LENGTH)
+    plain = compute_log_cqt(_sine(f0, 1.0), *args)[:, 10:-10].mean(axis=1)
+    off = compute_log_cqt(sharp, *args)[:, 10:-10].mean(axis=1)
+    fixed = compute_log_cqt(sharp, *args, tuning_cents=30.0)[:, 10:-10].mean(axis=1)
+    k = int(plain.argmax())
+    assert int(fixed.argmax()) == k
+    # re-centring puts the energy back into the note's own bin
+    assert abs(fixed[k] - plain[k]) < abs(off[k] - plain[k])
+
+
+def test_estimate_tuning_cents_finds_a_sharp_tone():
+    from amt.features.tuning import estimate_tuning_cents
+    t = np.arange(SR * 2) / SR
+    y = sum(np.sin(2 * np.pi * 220 * 2 ** (20 / 1200) * h * t) / h for h in range(1, 4)).astype(np.float32)
+    assert abs(estimate_tuning_cents(0.1 * y, SR) - 20) < 5

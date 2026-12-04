@@ -26,6 +26,7 @@ def compute_log_cqt(
     bins_per_octave: int,
     hop_length: int,
     top_db: float | None = 80.0,
+    tuning_cents: float = 0.0,
 ) -> np.ndarray:
     """Compute a log-magnitude CQT.
 
@@ -39,8 +40,12 @@ def compute_log_cqt(
     librosa's and clips at 80 dB below the clip's loudest bin, which makes
     the floor depend on the clip (kept for existing checkpoints). Use None
     for a purely absolute scale with a fixed -100 dB floor.
+
+    `tuning_cents` re-centres every bin on a piano tuned that many cents away
+    from A440 (positive = sharp), so a detuned recording's notes land on the
+    bins the model was trained with. 0 (the default) is standard tuning.
     """
-    fmin = librosa.midi_to_hz(fmin_midi)
+    fmin = librosa.midi_to_hz(fmin_midi) * 2.0 ** (tuning_cents / 1200.0)
     c = librosa.cqt(
         y=audio,
         sr=sr,

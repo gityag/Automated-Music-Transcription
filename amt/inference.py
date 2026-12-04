@@ -63,9 +63,10 @@ def load_checkpoint(path: str | Path, device: str | None = None):
     return model.to(dev).eval(), cfg, dev
 
 
-def audio_to_cqt(audio: np.ndarray, sr: int, cfg: Config) -> np.ndarray:
+def audio_to_cqt(audio: np.ndarray, sr: int, cfg: Config, tuning_cents: float = 0.0) -> np.ndarray:
     cqt = compute_log_cqt(audio, sr, cfg.cqt.fmin_midi, cfg.cqt.n_bins,
-                          cfg.cqt.bins_per_octave, cfg.cqt.hop_length, top_db=cfg.cqt.top_db)
+                          cfg.cqt.bins_per_octave, cfg.cqt.hop_length, top_db=cfg.cqt.top_db,
+                          tuning_cents=tuning_cents)
     return cqt.astype(np.float16).astype(np.float32)
 
 
@@ -78,13 +79,15 @@ def transcribe_audio(
     frame_thr: float | None = None,
     onset_thr: float | None = None,
     min_frames: int = 3,
+    tuning_cents: float = 0.0,
 ) -> list[Note]:
-    """audio must already be mono at sr == cfg.audio.sample_rate."""
+    """audio must already be mono at sr == cfg.audio.sample_rate. `tuning_cents`
+    re-centres the CQT on a piano tuned that far from A440 (see compute_log_cqt)."""
     if frame_thr is None or onset_thr is None:   # only look up defaults when needed
         defaults = default_thresholds(model)
         frame_thr = defaults["frame_thr"] if frame_thr is None else frame_thr
         onset_thr = defaults["onset_thr"] if onset_thr is None else onset_thr
-    cqt = audio_to_cqt(audio, sr, cfg)
+    cqt = audio_to_cqt(audio, sr, cfg, tuning_cents=tuning_cents)
     frame_probs, onset_probs = predict_piece(model, cqt, device=device)
     return decode_notes(
         frame_probs, onset_probs,
