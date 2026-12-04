@@ -1,0 +1,840 @@
+{
+ "system": "ours",
+ "condition": "detune_+35c",
+ "n_pieces": 50,
+ "frame": {
+  "precision": 0.6732078548489869,
+  "recall": 0.7408917559502823,
+  "f1": 0.7021663566122004
+ },
+ "note": {
+  "onset_precision": 0.6532896627454576,
+  "onset_recall": 0.8356198502294613,
+  "onset_f1": 0.7285945018779225,
+  "onset_offset_precision": 0.48968389291818176,
+  "onset_offset_recall": 0.6283943717473557,
+  "onset_offset_f1": 0.5469196163204435
+ },
+ "ci": {
+  "frame_f1": {
+   "mean": 0.7021663566122004,
+   "lo": 0.6891138902730737,
+   "hi": 0.7153603399557079,
+   "n": 50
+  },
+  "note_onset_f1": {
+   "mean": 0.7285945018779225,
+   "lo": 0.7184079627994454,
+   "hi": 0.7386235959392705,
+   "n": 50
+  },
+  "note_onset_offset_f1": {
+   "mean": 0.5469196163204435,
+   "lo": 0.5316732927951601,
+   "hi": 0.5628574814534338,
+   "n": 50
+  }
+ },
+ "per_piece": [
+  {
+   "stem": "Bach_BWV849-01_001_20090916-SMD",
+   "frame": {
+    "precision": 0.5876692402372161,
+    "recall": 0.7500071402050666,
+    "f1": 0.6589876784862858
+   },
+   "note": {
+    "onset_precision": 0.5845369583687341,
+    "onset_recall": 0.9502762430939227,
+    "onset_f1": 0.7238295633876908,
+    "onset_offset_precision": 0.3695836873406967,
+    "onset_offset_recall": 0.600828729281768,
+    "onset_offset_f1": 0.4576538663861126
+   }
+  },
+  {
+   "stem": "Bach_BWV849-02_001_20090916-SMD",
+   "frame": {
+    "precision": 0.6125793390238564,
+    "recall": 0.773049767819227,
+    "f1": 0.6835224714384925
+   },
+   "note": {
+    "onset_precision": 0.6175318315377081,
+    "onset_recall": 0.9574791192103265,
+    "onset_f1": 0.7508186960404881,
+    "onset_offset_precision": 0.40940254652301666,
+    "onset_offset_recall": 0.6347760060744115,
+    "onset_offset_f1": 0.49776719261685026
+   }
+  },
+  {
+   "stem": "Bach_BWV871-01_002_20090916-SMD",
+   "frame": {
+    "precision": 0.5722767165720186,
+    "recall": 0.7855573665934378,
+    "f1": 0.6621666019533468
+   },
+   "note": {
+    "onset_precision": 0.5971065322227094,
+    "onset_recall": 0.9625441696113074,
+    "onset_f1": 0.7370129870129871,
+    "onset_offset_precision": 0.5173169662428759,
+    "onset_offset_recall": 0.833922261484099,
+    "onset_offset_f1": 0.6385281385281386
+   }
+  },
+  {
+   "stem": "Bach_BWV871-02_002_20090916-SMD",
+   "frame": {
+    "precision": 0.6133645875798343,
+    "recall": 0.8179305970825406,
+    "f1": 0.701028926422054
+   },
+   "note": {
+    "onset_precision": 0.5841766329346826,
+    "onset_recall": 0.9650455927051672,
+    "onset_f1": 0.7277936962750716,
+    "onset_offset_precision": 0.41674333026678934,
+    "onset_offset_recall": 0.6884498480243161,
+    "onset_offset_f1": 0.5191977077363897
+   }
+  },
+  {
+   "stem": "Bach_BWV875-01_002_20090916-SMD",
+   "frame": {
+    "precision": 0.5553203911837687,
+    "recall": 0.7761909619504234,
+    "f1": 0.6474367155924272
+   },
+   "note": {
+    "onset_precision": 0.5916114790286976,
+    "onset_recall": 0.9727767695099818,
+    "onset_f1": 0.735758407687028,
+    "onset_offset_precision": 0.5066225165562914,
+    "onset_offset_recall": 0.8330308529945554,
+    "onset_offset_f1": 0.6300617707618393
+   }
+  },
+  {
+   "stem": "Bach_BWV875-02_002_20090916-SMD",
+   "frame": {
+    "precision": 0.6064532849552935,
+    "recall": 0.8172293364377182,
+    "f1": 0.6962386253750218
+   },
+   "note": {
+    "onset_precision": 0.6190851735015773,
+    "onset_recall": 0.9775840597758406,
+    "onset_f1": 0.7580878802510865,
+    "onset_offset_precision": 0.44558359621451105,
+    "onset_offset_recall": 0.7036114570361146,
+    "onset_offset_f1": 0.5456301303718011
+   }
+  },
+  {
+   "stem": "Bach_BWV888-01_008_20110315-SMD",
+   "frame": {
+    "precision": 0.6200880536207123,
+    "recall": 0.788312935967587,
+    "f1": 0.6941537782518344
+   },
+   "note": {
+    "onset_precision": 0.6252354048964218,
+    "onset_recall": 0.9637155297532656,
+    "onset_f1": 0.7584237578526556,
+    "onset_offset_precision": 0.4613935969868173,
+    "onset_offset_recall": 0.7111756168359942,
+    "onset_offset_f1": 0.5596801827527127
+   }
+  },
+  {
+   "stem": "Bach_BWV888-02_008_20110315-SMD",
+   "frame": {
+    "precision": 0.5461024498886414,
+    "recall": 0.7551586079457961,
+    "f1": 0.6338374046788161
+   },
+   "note": {
+    "onset_precision": 0.551430781129157,
+    "onset_recall": 0.9332460732984293,
+    "onset_f1": 0.6932425862907147,
+    "onset_offset_precision": 0.5011600928074246,
+    "onset_offset_recall": 0.8481675392670157,
+    "onset_offset_f1": 0.6300437530384054
+   }
+  },
+  {
+   "stem": "Bartok_SZ080-01_002_20110315-SMD",
+   "frame": {
+    "precision": 0.65629570535833,
+    "recall": 0.6043464952555861,
+    "f1": 0.6292507250533831
+   },
+   "note": {
+    "onset_precision": 0.6863658656204021,
+    "onset_recall": 0.7102258310073586,
+    "onset_f1": 0.6980920314253648,
+    "onset_offset_precision": 0.5689063266307013,
+    "onset_offset_recall": 0.5886830753615834,
+    "onset_offset_f1": 0.5786257638109491
+   }
+  },
+  {
+   "stem": "Bartok_SZ080-02_002_20110315-SMD",
+   "frame": {
+    "precision": 0.7255150506269186,
+    "recall": 0.7561037720833996,
+    "f1": 0.7404936520431146
+   },
+   "note": {
+    "onset_precision": 0.7063778580024067,
+    "onset_recall": 0.7932432432432432,
+    "onset_f1": 0.7472947167409293,
+    "onset_offset_precision": 0.5102286401925391,
+    "onset_offset_recall": 0.572972972972973,
+    "onset_offset_f1": 0.5397835773392744
+   }
+  },
+  {
+   "stem": "Bartok_SZ080-03_002_20110315-SMD",
+   "frame": {
+    "precision": 0.6326595957574545,
+    "recall": 0.5964568043318302,
+    "f1": 0.614025035688967
+   },
+   "note": {
+    "onset_precision": 0.6557296767874633,
+    "onset_recall": 0.6007178106774338,
+    "onset_f1": 0.6270194333879654,
+    "onset_offset_precision": 0.541380999020568,
+    "onset_offset_recall": 0.4959623149394347,
+    "onset_offset_f1": 0.5176773589323342
+   }
+  },
+  {
+   "stem": "Beethoven_Op027No1-01_003_20090916-SMD",
+   "frame": {
+    "precision": 0.6583725060064766,
+    "recall": 0.7644982472313533,
+    "f1": 0.7074776478776007
+   },
+   "note": {
+    "onset_precision": 0.6379995815024063,
+    "onset_recall": 0.8661931818181818,
+    "onset_f1": 0.7347873237739486,
+    "onset_offset_precision": 0.5243774848294622,
+    "onset_offset_recall": 0.7119318181818182,
+    "onset_offset_f1": 0.6039281841185685
+   }
+  },
+  {
+   "stem": "Beethoven_Op027No1-02_003_20090916-SMD",
+   "frame": {
+    "precision": 0.6375578590520894,
+    "recall": 0.8025192844247497,
+    "f1": 0.7105903723887375
+   },
+   "note": {
+    "onset_precision": 0.6424914675767918,
+    "onset_recall": 0.8985680190930787,
+    "onset_f1": 0.7492537313432835,
+    "onset_offset_precision": 0.5093856655290102,
+    "onset_offset_recall": 0.7124105011933174,
+    "onset_offset_f1": 0.5940298507462686
+   }
+  },
+  {
+   "stem": "Beethoven_Op027No1-03_003_20090916-SMD",
+   "frame": {
+    "precision": 0.5755651930148574,
+    "recall": 0.7159207449645157,
+    "f1": 0.6381162189091109
+   },
+   "note": {
+    "onset_precision": 0.6126895590029632,
+    "onset_recall": 0.86194212849436,
+    "onset_f1": 0.7162506367804381,
+    "onset_offset_precision": 0.5131601882516995,
+    "onset_offset_recall": 0.721922511034821,
+    "onset_offset_f1": 0.5998981151299032
+   }
+  },
+  {
+   "stem": "Beethoven_Op031No2-01_002_20090916-SMD",
+   "frame": {
+    "precision": 0.7239008400386041,
+    "recall": 0.7735913537528301,
+    "f1": 0.7479216695085759
+   },
+   "note": {
+    "onset_precision": 0.6173323823109843,
+    "onset_recall": 0.8755690440060698,
+    "onset_f1": 0.7241162936624138,
+    "onset_offset_precision": 0.47574893009985736,
+    "onset_offset_recall": 0.674759736975215,
+    "onset_offset_f1": 0.5580422505751935
+   }
+  },
+  {
+   "stem": "Beethoven_Op031No2-02_002_20090916-SMD",
+   "frame": {
+    "precision": 0.6968410792609986,
+    "recall": 0.7638037703596507,
+    "f1": 0.7287874856359122
+   },
+   "note": {
+    "onset_precision": 0.6455368693402329,
+    "onset_recall": 0.8931980906921241,
+    "onset_f1": 0.7494367959949938,
+    "onset_offset_precision": 0.4872789995687796,
+    "onset_offset_recall": 0.6742243436754176,
+    "onset_offset_f1": 0.5657071339173967
+   }
+  },
+  {
+   "stem": "Beethoven_Op031No2-03_002_20090916-SMD",
+   "frame": {
+    "precision": 0.5734983644880983,
+    "recall": 0.8117401118350177,
+    "f1": 0.6721321050256192
+   },
+   "note": {
+    "onset_precision": 0.5860732232591529,
+    "onset_recall": 0.9336688014638609,
+    "onset_f1": 0.720119961189027,
+    "onset_offset_precision": 0.44450825556353196,
+    "onset_offset_recall": 0.7081427264409881,
+    "onset_offset_f1": 0.5461762370997618
+   }
+  },
+  {
+   "stem": "Beethoven_WoO080_001_20081107-SMD",
+   "frame": {
+    "precision": 0.5736420470610412,
+    "recall": 0.6536459638446394,
+    "f1": 0.6110363751966001
+   },
+   "note": {
+    "onset_precision": 0.58701324769169,
+    "onset_recall": 0.7842585143470099,
+    "onset_f1": 0.6714498909424865,
+    "onset_offset_precision": 0.38388197511039746,
+    "onset_offset_recall": 0.5128720836685439,
+    "onset_offset_f1": 0.4390999885202618
+   }
+  },
+  {
+   "stem": "Brahms_Op005-01_002_20110315-SMD",
+   "frame": {
+    "precision": 0.7487008396482655,
+    "recall": 0.6932082426636504,
+    "f1": 0.7198867108891706
+   },
+   "note": {
+    "onset_precision": 0.7701793721973094,
+    "onset_recall": 0.7597456455626209,
+    "onset_f1": 0.7649269311064717,
+    "onset_offset_precision": 0.5507286995515696,
+    "onset_offset_recall": 0.5432679015758917,
+    "onset_offset_f1": 0.5469728601252609
+   }
+  },
+  {
+   "stem": "Brahms_Op010No1_003_20090916-SMD",
+   "frame": {
+    "precision": 0.7015350334241148,
+    "recall": 0.6989752392307613,
+    "f1": 0.7002527969849712
+   },
+   "note": {
+    "onset_precision": 0.7054721030042919,
+    "onset_recall": 0.7998783454987834,
+    "onset_f1": 0.749714937286203,
+    "onset_offset_precision": 0.5160944206008584,
+    "onset_offset_recall": 0.5851581508515815,
+    "onset_offset_f1": 0.548460661345496
+   }
+  },
+  {
+   "stem": "Brahms_Op010No2_003_20090916-SMD",
+   "frame": {
+    "precision": 0.6421908741621561,
+    "recall": 0.7189693932657649,
+    "f1": 0.6784147233883703
+   },
+   "note": {
+    "onset_precision": 0.6213653603034134,
+    "onset_recall": 0.8181439866833126,
+    "onset_f1": 0.7063050116759476,
+    "onset_offset_precision": 0.4690265486725664,
+    "onset_offset_recall": 0.6175613816063255,
+    "onset_offset_f1": 0.5331417280402371
+   }
+  },
+  {
+   "stem": "Chopin_Op010-03_007_20100611-SMD",
+   "frame": {
+    "precision": 0.7337879866601716,
+    "recall": 0.8211766679246866,
+    "f1": 0.7750267146871412
+   },
+   "note": {
+    "onset_precision": 0.6420741989881956,
+    "onset_recall": 0.8236884802595997,
+    "onset_f1": 0.7216299455105426,
+    "onset_offset_precision": 0.4633220910623946,
+    "onset_offset_recall": 0.5943753380205516,
+    "onset_offset_f1": 0.5207296849087895
+   }
+  },
+  {
+   "stem": "Chopin_Op010-04_007_20100611-SMD",
+   "frame": {
+    "precision": 0.6566573689303808,
+    "recall": 0.5963193672620125,
+    "f1": 0.6250355580239221
+   },
+   "note": {
+    "onset_precision": 0.6754760979401477,
+    "onset_recall": 0.7892824704813806,
+    "onset_f1": 0.7279581151832462,
+    "onset_offset_precision": 0.47570928876797514,
+    "onset_offset_recall": 0.555858310626703,
+    "onset_offset_f1": 0.5126701570680628
+   }
+  },
+  {
+   "stem": "Chopin_Op026No1_003_20100611-SMD",
+   "frame": {
+    "precision": 0.7085738861674831,
+    "recall": 0.7727500377610481,
+    "f1": 0.7392717938967582
+   },
+   "note": {
+    "onset_precision": 0.7006802721088435,
+    "onset_recall": 0.8331938633193864,
+    "onset_f1": 0.7612130479102955,
+    "onset_offset_precision": 0.5247478301665494,
+    "onset_offset_recall": 0.6239888423988842,
+    "onset_offset_f1": 0.5700815494393475
+   }
+  },
+  {
+   "stem": "Chopin_Op026No2_005_20100611-SMD",
+   "frame": {
+    "precision": 0.7045074214202561,
+    "recall": 0.7112282280352208,
+    "f1": 0.7078518721586367
+   },
+   "note": {
+    "onset_precision": 0.6771922767497989,
+    "onset_recall": 0.6709844559585493,
+    "onset_f1": 0.674074074074074,
+    "onset_offset_precision": 0.5142799678197908,
+    "onset_offset_recall": 0.5095655639697091,
+    "onset_offset_f1": 0.511911911911912
+   }
+  },
+  {
+   "stem": "Chopin_Op028-01_003_20100611-SMD",
+   "frame": {
+    "precision": 0.7208963241501036,
+    "recall": 0.8271550585541957,
+    "f1": 0.7703788748564867
+   },
+   "note": {
+    "onset_precision": 0.6321585903083701,
+    "onset_recall": 0.8696969696969697,
+    "onset_f1": 0.7321428571428571,
+    "onset_offset_precision": 0.5572687224669604,
+    "onset_offset_recall": 0.7666666666666667,
+    "onset_offset_f1": 0.6454081632653061
+   }
+  },
+  {
+   "stem": "Chopin_Op028-03_003_20100611-SMD",
+   "frame": {
+    "precision": 0.7132024265644955,
+    "recall": 0.5594164788379664,
+    "f1": 0.6270175438596491
+   },
+   "note": {
+    "onset_precision": 0.6987951807228916,
+    "onset_recall": 0.8761329305135952,
+    "onset_f1": 0.7774798927613942,
+    "onset_offset_precision": 0.4506024096385542,
+    "onset_offset_recall": 0.5649546827794562,
+    "onset_offset_f1": 0.5013404825737265
+   }
+  },
+  {
+   "stem": "Chopin_Op028-04_003_20100611-SMD",
+   "frame": {
+    "precision": 0.7090011646608618,
+    "recall": 0.8106274373038268,
+    "f1": 0.7564161353786074
+   },
+   "note": {
+    "onset_precision": 0.7660208643815202,
+    "onset_recall": 0.8566666666666667,
+    "onset_f1": 0.8088119590873329,
+    "onset_offset_precision": 0.6378539493293591,
+    "onset_offset_recall": 0.7133333333333334,
+    "onset_offset_f1": 0.6734854445318647
+   }
+  },
+  {
+   "stem": "Chopin_Op028-11_003_20100611-SMD",
+   "frame": {
+    "precision": 0.66248766041461,
+    "recall": 0.7251999135508969,
+    "f1": 0.6924267437061494
+   },
+   "note": {
+    "onset_precision": 0.6428571428571429,
+    "onset_recall": 0.8913738019169329,
+    "onset_f1": 0.746987951807229,
+    "onset_offset_precision": 0.4377880184331797,
+    "onset_offset_recall": 0.6070287539936102,
+    "onset_offset_f1": 0.5087014725568942
+   }
+  },
+  {
+   "stem": "Chopin_Op028-15_006_20100611-SMD",
+   "frame": {
+    "precision": 0.7278144360612354,
+    "recall": 0.8318327040371769,
+    "f1": 0.7763549008244377
+   },
+   "note": {
+    "onset_precision": 0.6760270410816432,
+    "onset_recall": 0.867244829886591,
+    "onset_f1": 0.7597895967270601,
+    "onset_offset_precision": 0.516900676027041,
+    "onset_offset_recall": 0.6631087391594396,
+    "onset_offset_f1": 0.5809468147282291
+   }
+  },
+  {
+   "stem": "Chopin_Op028-17_005_20100611-SMD",
+   "frame": {
+    "precision": 0.6935924893253054,
+    "recall": 0.7540453074433657,
+    "f1": 0.722556654739353
+   },
+   "note": {
+    "onset_precision": 0.6524390243902439,
+    "onset_recall": 0.722972972972973,
+    "onset_f1": 0.6858974358974359,
+    "onset_offset_precision": 0.4499128919860627,
+    "onset_offset_recall": 0.4985521235521235,
+    "onset_offset_f1": 0.47298534798534797
+   }
+  },
+  {
+   "stem": "Chopin_Op029_004_20100611-SMD",
+   "frame": {
+    "precision": 0.7627866724361748,
+    "recall": 0.7630130718145954,
+    "f1": 0.7628998553287253
+   },
+   "note": {
+    "onset_precision": 0.6702666216672292,
+    "onset_recall": 0.8512644663523361,
+    "onset_f1": 0.75,
+    "onset_offset_precision": 0.5052311846101923,
+    "onset_offset_recall": 0.6416630947278182,
+    "onset_offset_f1": 0.5653323262839879
+   }
+  },
+  {
+   "stem": "Chopin_Op048No1_007_20100611-SMD",
+   "frame": {
+    "precision": 0.8298521805488822,
+    "recall": 0.7123413299173169,
+    "f1": 0.7666197554524495
+   },
+   "note": {
+    "onset_precision": 0.717948717948718,
+    "onset_recall": 0.6652690426275332,
+    "onset_f1": 0.6906057308668843,
+    "onset_offset_precision": 0.4984917043740573,
+    "onset_offset_recall": 0.46191474493361284,
+    "onset_offset_f1": 0.47950671019223795
+   }
+  },
+  {
+   "stem": "Chopin_Op066_006_20100611-SMD",
+   "frame": {
+    "precision": 0.73284020877877,
+    "recall": 0.8151383205679712,
+    "f1": 0.7718015795486531
+   },
+   "note": {
+    "onset_precision": 0.656321546680234,
+    "onset_recall": 0.8562894125456356,
+    "onset_f1": 0.7430875576036866,
+    "onset_offset_precision": 0.4881709488679725,
+    "onset_offset_recall": 0.6369067374709592,
+    "onset_offset_f1": 0.5527073732718895
+   }
+  },
+  {
+   "stem": "Haydn_Hob017No4_003_20090916-SMD",
+   "frame": {
+    "precision": 0.5788379946315698,
+    "recall": 0.7254633849893649,
+    "f1": 0.6439091110490371
+   },
+   "note": {
+    "onset_precision": 0.620277631347742,
+    "onset_recall": 0.9140341791817711,
+    "onset_f1": 0.7390348581597405,
+    "onset_offset_precision": 0.5088736601651731,
+    "onset_offset_recall": 0.7498705334023822,
+    "onset_offset_f1": 0.6063016853344498
+   }
+  },
+  {
+   "stem": "Haydn_HobXVINo52-01_008_20110315-SMD",
+   "frame": {
+    "precision": 0.6792077576670511,
+    "recall": 0.6854757295390572,
+    "f1": 0.682327349250167
+   },
+   "note": {
+    "onset_precision": 0.6985005355230275,
+    "onset_recall": 0.8643693395184449,
+    "onset_f1": 0.7726330338631653,
+    "onset_offset_precision": 0.5408782577650839,
+    "onset_offset_recall": 0.6693174287607687,
+    "onset_offset_f1": 0.5982821601342679
+   }
+  },
+  {
+   "stem": "Haydn_HobXVINo52-02_008_20110315-SMD",
+   "frame": {
+    "precision": 0.7511508688709813,
+    "recall": 0.8021198947032546,
+    "f1": 0.7757991329967547
+   },
+   "note": {
+    "onset_precision": 0.7053990610328639,
+    "onset_recall": 0.8684971098265896,
+    "onset_f1": 0.7784974093264249,
+    "onset_offset_precision": 0.5551643192488263,
+    "onset_offset_recall": 0.6835260115606936,
+    "onset_offset_f1": 0.6126943005181347
+   }
+  },
+  {
+   "stem": "Haydn_HobXVINo52-03_008_20110315-SMD",
+   "frame": {
+    "precision": 0.6282449613670741,
+    "recall": 0.7245573917348358,
+    "f1": 0.6729727066706079
+   },
+   "note": {
+    "onset_precision": 0.671523178807947,
+    "onset_recall": 0.877668782458165,
+    "onset_f1": 0.76088044022011,
+    "onset_offset_precision": 0.5516556291390728,
+    "onset_offset_recall": 0.721004039238315,
+    "onset_offset_f1": 0.6250625312656328
+   }
+  },
+  {
+   "stem": "Liszt_AnnesDePelerinage-LectureDante_002_20090916-SMD",
+   "frame": {
+    "precision": 0.667422868326013,
+    "recall": 0.7216961314093318,
+    "f1": 0.6934992641764637
+   },
+   "note": {
+    "onset_precision": 0.592822904521311,
+    "onset_recall": 0.7207434241612852,
+    "onset_f1": 0.6505544498151834,
+    "onset_offset_precision": 0.42427775618603447,
+    "onset_offset_recall": 0.5158292644510947,
+    "onset_offset_f1": 0.4655956781347739
+   }
+  },
+  {
+   "stem": "Liszt_KonzertetuedeNo2LaLeggierezza_003_20090916-SMD",
+   "frame": {
+    "precision": 0.6790268431115728,
+    "recall": 0.8050800564054049,
+    "f1": 0.7367002597063195
+   },
+   "note": {
+    "onset_precision": 0.624475370002209,
+    "onset_recall": 0.8484393757503002,
+    "onset_f1": 0.7194299529202189,
+    "onset_offset_precision": 0.41594875193284736,
+    "onset_offset_recall": 0.5651260504201681,
+    "onset_offset_f1": 0.47919582644102304
+   }
+  },
+  {
+   "stem": "Liszt_VariationenBachmotivWeinenKlagenSorgenZagen_001_20090916-SMD",
+   "frame": {
+    "precision": 0.7108396563858813,
+    "recall": 0.735177589725522,
+    "f1": 0.7228038070340264
+   },
+   "note": {
+    "onset_precision": 0.6332977588046959,
+    "onset_recall": 0.7439819458375125,
+    "onset_f1": 0.6841923209961951,
+    "onset_offset_precision": 0.42347918890074704,
+    "onset_offset_recall": 0.4974924774322969,
+    "onset_offset_f1": 0.4575118182866367
+   }
+  },
+  {
+   "stem": "Mozart_KV265_006_20110315-SMD",
+   "frame": {
+    "precision": 0.6444139136951227,
+    "recall": 0.756968896713615,
+    "f1": 0.696171361106426
+   },
+   "note": {
+    "onset_precision": 0.6778547975191536,
+    "onset_recall": 0.8875089562932887,
+    "onset_f1": 0.7686420519185024,
+    "onset_offset_precision": 0.5488872674206494,
+    "onset_offset_recall": 0.7186529734893718,
+    "onset_offset_f1": 0.6224014892956873
+   }
+  },
+  {
+   "stem": "Mozart_KV398_002_20110315-SMD",
+   "frame": {
+    "precision": 0.6433102892174882,
+    "recall": 0.7543662050169643,
+    "f1": 0.6944261329817532
+   },
+   "note": {
+    "onset_precision": 0.6578411405295316,
+    "onset_recall": 0.8854166666666666,
+    "onset_f1": 0.7548492638466932,
+    "onset_offset_precision": 0.5105906313645621,
+    "onset_offset_recall": 0.6872258771929824,
+    "onset_offset_f1": 0.5858845524655293
+   }
+  },
+  {
+   "stem": "Rachmaninoff_Op036-01_007_20110315-SMD",
+   "frame": {
+    "precision": 0.7709501318244592,
+    "recall": 0.7466082508804294,
+    "f1": 0.7585839675064803
+   },
+   "note": {
+    "onset_precision": 0.7297482837528604,
+    "onset_recall": 0.7232932637786346,
+    "onset_f1": 0.7265064358127349,
+    "onset_offset_precision": 0.49244851258581235,
+    "onset_offset_recall": 0.48809253799047403,
+    "onset_offset_f1": 0.49026084975509737
+   }
+  },
+  {
+   "stem": "Rachmaninoff_Op036-02_007_20110315-SMD",
+   "frame": {
+    "precision": 0.8126446348097925,
+    "recall": 0.7332329009244971,
+    "f1": 0.7708990773570962
+   },
+   "note": {
+    "onset_precision": 0.7281720430107527,
+    "onset_recall": 0.7705962676376877,
+    "onset_f1": 0.7487837240159221,
+    "onset_offset_precision": 0.5118279569892473,
+    "onset_offset_recall": 0.541647701411015,
+    "onset_offset_f1": 0.5263157894736842
+   }
+  },
+  {
+   "stem": "Rachmaninoff_Op036-03_007_20110315-SMD",
+   "frame": {
+    "precision": 0.7652794555373963,
+    "recall": 0.6219313442412576,
+    "f1": 0.6861989260443103
+   },
+   "note": {
+    "onset_precision": 0.7140688259109311,
+    "onset_recall": 0.608058608058608,
+    "onset_f1": 0.6568136855580123,
+    "onset_offset_precision": 0.48431174089068824,
+    "onset_offset_recall": 0.4124111182934712,
+    "onset_offset_f1": 0.4454788781566391
+   }
+  },
+  {
+   "stem": "Rachmaninov_Op039No1_002_20090916-SMD",
+   "frame": {
+    "precision": 0.6693858799572873,
+    "recall": 0.638907324010429,
+    "f1": 0.653791581270692
+   },
+   "note": {
+    "onset_precision": 0.6042634599617381,
+    "onset_recall": 0.7239685658153242,
+    "onset_f1": 0.6587218829137494,
+    "onset_offset_precision": 0.43372506149221096,
+    "onset_offset_recall": 0.5196463654223968,
+    "onset_offset_f1": 0.4728139430954863
+   }
+  },
+  {
+   "stem": "Ravel_JeuxDEau_008_20110315-SMD",
+   "frame": {
+    "precision": 0.7234749957612925,
+    "recall": 0.7625186870469889,
+    "f1": 0.742483915324155
+   },
+   "note": {
+    "onset_precision": 0.6530309453158117,
+    "onset_recall": 0.7596153846153846,
+    "onset_f1": 0.7023022566674265,
+    "onset_offset_precision": 0.48304366256888515,
+    "onset_offset_recall": 0.5618836291913215,
+    "onset_offset_f1": 0.5194894005014817
+   }
+  },
+  {
+   "stem": "Ravel_ValsesNoblesEtSentimentales_003_20090916-SMD",
+   "frame": {
+    "precision": 0.6790178198153914,
+    "recall": 0.7265082385855333,
+    "f1": 0.7019607175458747
+   },
+   "note": {
+    "onset_precision": 0.6568364611260054,
+    "onset_recall": 0.836053412462908,
+    "onset_f1": 0.7356877080749397,
+    "onset_offset_precision": 0.4730155029723744,
+    "onset_offset_recall": 0.6020771513353116,
+    "onset_offset_f1": 0.5297995952738429
+   }
+  },
+  {
+   "stem": "Skryabin_Op008No8_003_20090916-SMD",
+   "frame": {
+    "precision": 0.6410553943914905,
+    "recall": 0.7865157113318193,
+    "f1": 0.7063748173404772
+   },
+   "note": {
+    "onset_precision": 0.6427718040621266,
+    "onset_recall": 0.8966666666666666,
+    "onset_f1": 0.7487821851078635,
+    "onset_offset_precision": 0.483273596176822,
+    "onset_offset_recall": 0.6741666666666667,
+    "onset_offset_f1": 0.5629784272790537
+   }
+  }
+ ]
+}
