@@ -1,0 +1,65 @@
+comparison,cents,metric,diff,lo,hi
+run4: estimated re-centring vs none,-45,note,20.955,20.017,21.971
+run4: estimated re-centring vs none,-45,note_offset,23.747,22.733,24.791
+run4: estimated re-centring vs none,-35,note,6.472,5.558,7.356
+run4: estimated re-centring vs none,-35,note_offset,9.678,8.717,10.684
+run4: estimated re-centring vs none,-25,note,1.654,1.232,2.091
+run4: estimated re-centring vs none,-25,note_offset,3.377,2.795,3.965
+run4: estimated re-centring vs none,-15,note,0.278,0.128,0.437
+run4: estimated re-centring vs none,-15,note_offset,0.77,0.505,1.035
+run4: estimated re-centring vs none,0,note,0.086,0.007,0.158
+run4: estimated re-centring vs none,0,note_offset,0.04,-0.151,0.22
+run4: estimated re-centring vs none,15,note,1.519,1.279,1.758
+run4: estimated re-centring vs none,15,note_offset,3.064,2.649,3.486
+run4: estimated re-centring vs none,25,note,6.755,6.185,7.371
+run4: estimated re-centring vs none,25,note_offset,9.791,8.938,10.642
+run4: estimated re-centring vs none,35,note,20.065,19.149,21.005
+run4: estimated re-centring vs none,35,note_offset,23.38,22.147,24.644
+"run5 (augmented, no re-centring) vs run4 + estimated re-centring",-45,note,-13.276,-14.652,-11.856
+"run5 (augmented, no re-centring) vs run4 + estimated re-centring",-45,note_offset,-16.072,-17.455,-14.739
+"run5 (augmented, no re-centring) vs run4 + estimated re-centring",-35,note,-2.934,-3.497,-2.396
+"run5 (augmented, no re-centring) vs run4 + estimated re-centring",-35,note_offset,-4.919,-5.634,-4.254
+"run5 (augmented, no re-centring) vs run4 + estimated re-centring",-25,note,-0.778,-1.062,-0.489
+"run5 (augmented, no re-centring) vs run4 + estimated re-centring",-25,note_offset,-1.88,-2.265,-1.515
+"run5 (augmented, no re-centring) vs run4 + estimated re-centring",-15,note,-0.225,-0.396,-0.057
+"run5 (augmented, no re-centring) vs run4 + estimated re-centring",-15,note_offset,-0.49,-0.781,-0.168
+"run5 (augmented, no re-centring) vs run4 + estimated re-centring",0,note,-0.225,-0.386,-0.061
+"run5 (augmented, no re-centring) vs run4 + estimated re-centring",0,note_offset,-0.202,-0.493,0.116
+"run5 (augmented, no re-centring) vs run4 + estimated re-centring",15,note,-0.768,-0.97,-0.559
+"run5 (augmented, no re-centring) vs run4 + estimated re-centring",15,note_offset,-1.492,-1.843,-1.146
+"run5 (augmented, no re-centring) vs run4 + estimated re-centring",25,note,-2.274,-2.595,-1.957
+"run5 (augmented, no re-centring) vs run4 + estimated re-centring",25,note_offset,-4.069,-4.542,-3.599
+"run5 (augmented, no re-centring) vs run4 + estimated re-centring",35,note,-9.551,-10.238,-8.86
+"run5 (augmented, no re-centring) vs run4 + estimated re-centring",35,note_offset,-13.924,-15.207,-12.729
+run5: estimated re-centring vs none,-45,note,13.291,11.853,14.706
+run5: estimated re-centring vs none,-45,note_offset,16.107,14.636,17.639
+run5: estimated re-centring vs none,-35,note,2.883,2.35,3.428
+run5: estimated re-centring vs none,-35,note_offset,4.838,4.127,5.544
+run5: estimated re-centring vs none,-25,note,0.719,0.481,0.976
+run5: estimated re-centring vs none,-25,note_offset,1.772,1.431,2.142
+run5: estimated re-centring vs none,-15,note,0.121,0.028,0.207
+run5: estimated re-centring vs none,-15,note_offset,0.361,0.16,0.566
+run5: estimated re-centring vs none,0,note,0.051,-0.028,0.126
+run5: estimated re-centring vs none,0,note_offset,0.016,-0.112,0.146
+run5: estimated re-centring vs none,15,note,0.779,0.631,0.928
+run5: estimated re-centring vs none,15,note_offset,1.426,1.165,1.697
+run5: estimated re-centring vs none,25,note,2.238,1.956,2.535
+run5: estimated re-centring vs none,25,note_offset,3.999,3.602,4.389
+run5: estimated re-centring vs none,35,note,9.555,8.944,10.208
+run5: estimated re-centring vs none,35,note_offset,13.932,12.897,15.046
+run4: estimated vs oracle,-45,note,0.071,-0.021,0.161
+run4: estimated vs oracle,-45,note_offset,0.003,-0.157,0.168
+run4: estimated vs oracle,-35,note,0.118,0.03,0.201
+run4: estimated vs oracle,-35,note_offset,0.111,-0.053,0.283
+run4: estimated vs oracle,-25,note,0.154,0.085,0.219
+run4: estimated vs oracle,-25,note_offset,0.074,-0.06,0.212
+run4: estimated vs oracle,-15,note,0.114,0.042,0.186
+run4: estimated vs oracle,-15,note_offset,0.059,-0.091,0.208
+run4: estimated vs oracle,0,note,0.086,0.01,0.156
+run4: estimated vs oracle,0,note_offset,0.04,-0.148,0.219
+run4: estimated vs oracle,15,note,0.118,0.043,0.201
+run4: estimated vs oracle,15,note_offset,0.187,0.012,0.375
+run4: estimated vs oracle,25,note,0.137,0.055,0.219
+run4: estimated vs oracle,25,note_offset,0.132,-0.049,0.302
+run4: estimated vs oracle,35,note,0.099,0.002,0.188
+run4: estimated vs oracle,35,note_offset,0.067,-0.111,0.247
