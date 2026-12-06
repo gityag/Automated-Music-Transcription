@@ -102,6 +102,11 @@ def main() -> None:
     for i, (wav, mid) in enumerate(pairs, 1):
         x = librosa.load(wav, sr=sr, mono=True)[0]
         ref = dedupe_notes(extend_notes_with_sustain_pedal(str(mid), threshold=args.pedal_threshold))
+        dur = len(x) / sr   # keep reference notes inside the recording
+        n_ref = len(ref)
+        ref = [Note(n.pitch, n.start, min(n.end, dur), n.velocity) for n in ref if n.start < dur]
+        if len(ref) < n_ref:
+            print(f"  {wav.stem}: dropped {n_ref - len(ref)} reference notes after the audio ends", flush=True)
         piece = make_piece(wav.stem, ref, n_frames=1 + len(x) // hop, fs=fs)
         est_c = estimate_tuning_cents(x, sr)
         estimates[wav.stem] = est_c

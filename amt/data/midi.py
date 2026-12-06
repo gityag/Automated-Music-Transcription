@@ -22,6 +22,11 @@ from dataclasses import dataclass
 import numpy as np
 import pretty_midi
 
+# pretty_midi refuses files whose largest tick exceeds 1e7 as "likely corrupt".
+# Long MAPS recordings are stored at a high tick resolution and pass that
+# limit while being valid, so raise it.
+pretty_midi.pretty_midi.MAX_TICK = max(pretty_midi.pretty_midi.MAX_TICK, 1e9)
+
 
 @dataclass(frozen=True)
 class Note:
