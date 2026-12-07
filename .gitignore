@@ -21,3 +21,6 @@ rough.py
 out/
 models/*.pt
 models/*/
+
+# Kaggle session archives
+results/*.zip

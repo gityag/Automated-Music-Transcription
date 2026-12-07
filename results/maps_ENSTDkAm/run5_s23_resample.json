@@ -1,0 +1,522 @@
+{
+ "system": "run5_s23",
+ "mode": "resample",
+ "set": "maps_ENSTDkAm",
+ "pedal_threshold": 64,
+ "n_pieces": 30,
+ "frame": {
+  "precision": 0.868055039005823,
+  "recall": 0.7175947870920869,
+  "f1": 0.7842037029717771
+ },
+ "note": {
+  "onset_precision": 0.8073228382637708,
+  "onset_recall": 0.7628793807235551,
+  "onset_f1": 0.7830616107160329,
+  "onset_offset_precision": 0.5638182123875259,
+  "onset_offset_recall": 0.5319153660919402,
+  "onset_offset_f1": 0.5464286811324334
+ },
+ "ci": {
+  "frame_f1": {
+   "mean": 0.7842037029717771,
+   "lo": 0.766183603754405,
+   "hi": 0.801955252488749,
+   "n": 30
+  },
+  "note_onset_f1": {
+   "mean": 0.7830616107160329,
+   "lo": 0.7502988763724251,
+   "hi": 0.8101125043034806,
+   "n": 30
+  },
+  "note_onset_offset_f1": {
+   "mean": 0.5464286811324334,
+   "lo": 0.5078003010281884,
+   "hi": 0.5825643176285523,
+   "n": 30
+  }
+ },
+ "per_piece": [
+  {
+   "stem": "MAPS_MUS-bk_xmas1_ENSTDkAm",
+   "frame": {
+    "precision": 0.8686310303708393,
+    "recall": 0.8297905254793866,
+    "f1": 0.8487666641492877
+   },
+   "note": {
+    "onset_precision": 0.7775755369493993,
+    "onset_recall": 0.800599700149925,
+    "onset_f1": 0.7889196675900276,
+    "onset_offset_precision": 0.5573352748452858,
+    "onset_offset_recall": 0.5738380809595203,
+    "onset_offset_f1": 0.5654662973222531
+   }
+  },
+  {
+   "stem": "MAPS_MUS-chpn-p14_ENSTDkAm",
+   "frame": {
+    "precision": 0.9132734003172924,
+    "recall": 0.6892148059463234,
+    "f1": 0.7855802581452209
+   },
+   "note": {
+    "onset_precision": 0.9263959390862944,
+    "onset_recall": 0.8410138248847926,
+    "onset_f1": 0.8816425120772946,
+    "onset_offset_precision": 0.6345177664974619,
+    "onset_offset_recall": 0.576036866359447,
+    "onset_offset_f1": 0.6038647342995169
+   }
+  },
+  {
+   "stem": "MAPS_MUS-chpn-p15_ENSTDkAm",
+   "frame": {
+    "precision": 0.863289223873353,
+    "recall": 0.8155020361929933,
+    "f1": 0.8387154932702776
+   },
+   "note": {
+    "onset_precision": 0.7965081276339554,
+    "onset_recall": 0.8715415019762845,
+    "onset_f1": 0.8323372129600504,
+    "onset_offset_precision": 0.6128838049367851,
+    "onset_offset_recall": 0.6706192358366272,
+    "onset_offset_f1": 0.6404529726329035
+   }
+  },
+  {
+   "stem": "MAPS_MUS-chpn-p4_ENSTDkAm",
+   "frame": {
+    "precision": 0.9613037109375,
+    "recall": 0.8749027885790468,
+    "f1": 0.9160704938056186
+   },
+   "note": {
+    "onset_precision": 0.49503311258278143,
+    "onset_recall": 0.49503311258278143,
+    "onset_f1": 0.49503311258278143,
+    "onset_offset_precision": 0.4205298013245033,
+    "onset_offset_recall": 0.4205298013245033,
+    "onset_offset_f1": 0.42052980132450324
+   }
+  },
+  {
+   "stem": "MAPS_MUS-chpn_op25_e3_ENSTDkAm",
+   "frame": {
+    "precision": 0.872965135437949,
+    "recall": 0.6289112577750344,
+    "f1": 0.7311089032400508
+   },
+   "note": {
+    "onset_precision": 0.7816949152542373,
+    "onset_recall": 0.6814420803782506,
+    "onset_f1": 0.7281338806441428,
+    "onset_offset_precision": 0.41084745762711866,
+    "onset_offset_recall": 0.35815602836879434,
+    "onset_offset_f1": 0.38269655825702564
+   }
+  },
+  {
+   "stem": "MAPS_MUS-chpn_op25_e4_ENSTDkAm",
+   "frame": {
+    "precision": 0.8326701288190463,
+    "recall": 0.6636207267254354,
+    "f1": 0.7385959139720619
+   },
+   "note": {
+    "onset_precision": 0.9045454545454545,
+    "onset_recall": 0.7949400798934754,
+    "onset_f1": 0.8462083628632175,
+    "onset_offset_precision": 0.7037878787878787,
+    "onset_offset_recall": 0.618508655126498,
+    "onset_offset_f1": 0.6583982990786675
+   }
+  },
+  {
+   "stem": "MAPS_MUS-chpn_op33_2_ENSTDkAm",
+   "frame": {
+    "precision": 0.8459433884637538,
+    "recall": 0.7620733108483748,
+    "f1": 0.8018211242615088
+   },
+   "note": {
+    "onset_precision": 0.7703625853914872,
+    "onset_recall": 0.7584066218313502,
+    "onset_f1": 0.7643378519290928,
+    "onset_offset_precision": 0.4866001050972149,
+    "onset_offset_recall": 0.47904811174340406,
+    "onset_offset_f1": 0.48279457768508866
+   }
+  },
+  {
+   "stem": "MAPS_MUS-chpn_op35_1_ENSTDkAm",
+   "frame": {
+    "precision": 0.8823463368713781,
+    "recall": 0.69629993116468,
+    "f1": 0.7783601761416447
+   },
+   "note": {
+    "onset_precision": 0.8637218045112782,
+    "onset_recall": 0.818489490559316,
+    "onset_f1": 0.8404975306383756,
+    "onset_offset_precision": 0.5381578947368421,
+    "onset_offset_recall": 0.5099750623441397,
+    "onset_offset_f1": 0.5236875800256082
+   }
+  },
+  {
+   "stem": "MAPS_MUS-chpn_op66_ENSTDkAm",
+   "frame": {
+    "precision": 0.8764719940902967,
+    "recall": 0.7872469141825633,
+    "f1": 0.8294668880470039
+   },
+   "note": {
+    "onset_precision": 0.8154780940198273,
+    "onset_recall": 0.8371634931057124,
+    "onset_f1": 0.8261785193584966,
+    "onset_offset_precision": 0.5980172689478733,
+    "onset_offset_recall": 0.6139198949441891,
+    "onset_offset_f1": 0.6058642475295642
+   }
+  },
+  {
+   "stem": "MAPS_MUS-chpn_op7_1_ENSTDkAm",
+   "frame": {
+    "precision": 0.8520902898357152,
+    "recall": 0.811674597317998,
+    "f1": 0.8313915604555999
+   },
+   "note": {
+    "onset_precision": 0.7452681388012619,
+    "onset_recall": 0.7689178193653377,
+    "onset_f1": 0.7569082899479375,
+    "onset_offset_precision": 0.472397476340694,
+    "onset_offset_recall": 0.4873881204231082,
+    "onset_offset_f1": 0.47977573087705244
+   }
+  },
+  {
+   "stem": "MAPS_MUS-grieg_butterfly_ENSTDkAm",
+   "frame": {
+    "precision": 0.9040761869709238,
+    "recall": 0.7440742143127603,
+    "f1": 0.8163087276201553
+   },
+   "note": {
+    "onset_precision": 0.8625954198473282,
+    "onset_recall": 0.8441835645677694,
+    "onset_f1": 0.8532901833872706,
+    "onset_offset_precision": 0.648854961832061,
+    "onset_offset_recall": 0.6350053361792957,
+    "onset_offset_f1": 0.6418554476806904
+   }
+  },
+  {
+   "stem": "MAPS_MUS-grieg_kobold_ENSTDkAm",
+   "frame": {
+    "precision": 0.8044107819113389,
+    "recall": 0.6359633673828813,
+    "f1": 0.7103373659880005
+   },
+   "note": {
+    "onset_precision": 0.8660578386605784,
+    "onset_recall": 0.7848275862068965,
+    "onset_f1": 0.8234442836468886,
+    "onset_offset_precision": 0.806697108066971,
+    "onset_offset_recall": 0.7310344827586207,
+    "onset_offset_f1": 0.7670043415340088
+   }
+  },
+  {
+   "stem": "MAPS_MUS-liz_rhap02_ENSTDkAm",
+   "frame": {
+    "precision": 0.8497784295597284,
+    "recall": 0.6877999690354544,
+    "f1": 0.7602572695768742
+   },
+   "note": {
+    "onset_precision": 0.8940363007778738,
+    "onset_recall": 0.7653151820065108,
+    "onset_f1": 0.8246830901698159,
+    "onset_offset_precision": 0.6152117545375972,
+    "onset_offset_recall": 0.5266350991417579,
+    "onset_offset_f1": 0.567487841824125
+   }
+  },
+  {
+   "stem": "MAPS_MUS-liz_rhap09_ENSTDkAm",
+   "frame": {
+    "precision": 0.8260315211616788,
+    "recall": 0.6670957039070992,
+    "f1": 0.7381046568666234
+   },
+   "note": {
+    "onset_precision": 0.8645152687024936,
+    "onset_recall": 0.7577138849929874,
+    "onset_f1": 0.8075988788539394,
+    "onset_offset_precision": 0.6226163488465128,
+    "onset_offset_recall": 0.5456989247311828,
+    "onset_offset_f1": 0.5816256617876051
+   }
+  },
+  {
+   "stem": "MAPS_MUS-liz_rhap12_ENSTDkAm",
+   "frame": {
+    "precision": 0.8664005940226471,
+    "recall": 0.6989591913141145,
+    "f1": 0.7737245638028927
+   },
+   "note": {
+    "onset_precision": 0.8778207607994842,
+    "onset_recall": 0.7425688573766022,
+    "onset_f1": 0.8045501551189245,
+    "onset_offset_precision": 0.6112185686653772,
+    "onset_offset_recall": 0.5170439050995365,
+    "onset_offset_f1": 0.5602009159403162
+   }
+  },
+  {
+   "stem": "MAPS_MUS-mendel_op62_5_ENSTDkAm",
+   "frame": {
+    "precision": 0.9470845015438123,
+    "recall": 0.6719798552093169,
+    "f1": 0.7861598627180935
+   },
+   "note": {
+    "onset_precision": 0.6581395348837209,
+    "onset_recall": 0.5823045267489712,
+    "onset_f1": 0.6179039301310044,
+    "onset_offset_precision": 0.48604651162790696,
+    "onset_offset_recall": 0.43004115226337447,
+    "onset_offset_f1": 0.45633187772925765
+   }
+  },
+  {
+   "stem": "MAPS_MUS-muss_1_ENSTDkAm",
+   "frame": {
+    "precision": 0.8390048680022467,
+    "recall": 0.7062729027936483,
+    "f1": 0.7669383651027961
+   },
+   "note": {
+    "onset_precision": 0.8836889194769443,
+    "onset_recall": 0.7753623188405797,
+    "onset_f1": 0.8259890640077195,
+    "onset_offset_precision": 0.6393668272539573,
+    "onset_offset_recall": 0.5609903381642513,
+    "onset_offset_f1": 0.5976198134448375
+   }
+  },
+  {
+   "stem": "MAPS_MUS-pathetique_2_ENSTDkAm",
+   "frame": {
+    "precision": 0.8581325854326305,
+    "recall": 0.6748545996402736,
+    "f1": 0.7555375909458367
+   },
+   "note": {
+    "onset_precision": 0.693341478313989,
+    "onset_recall": 0.6912302070645554,
+    "onset_f1": 0.6922842329978652,
+    "onset_offset_precision": 0.28283445326817347,
+    "onset_offset_recall": 0.28197320341047505,
+    "onset_offset_f1": 0.2824031716986886
+   }
+  },
+  {
+   "stem": "MAPS_MUS-pathetique_3_ENSTDkAm",
+   "frame": {
+    "precision": 0.8497167791419357,
+    "recall": 0.7716465665764214,
+    "f1": 0.8088020947540856
+   },
+   "note": {
+    "onset_precision": 0.8965656565656566,
+    "onset_recall": 0.9265135699373696,
+    "onset_f1": 0.91129363449692,
+    "onset_offset_precision": 0.7034343434343434,
+    "onset_offset_recall": 0.7269311064718162,
+    "onset_offset_f1": 0.7149897330595483
+   }
+  },
+  {
+   "stem": "MAPS_MUS-schu_143_1_ENSTDkAm",
+   "frame": {
+    "precision": 0.9092176047947431,
+    "recall": 0.6841238793806032,
+    "f1": 0.7807710791076938
+   },
+   "note": {
+    "onset_precision": 0.8008120372581801,
+    "onset_recall": 0.6513209013209014,
+    "onset_f1": 0.718371719335833,
+    "onset_offset_precision": 0.619297826606162,
+    "onset_offset_recall": 0.5036907536907537,
+    "onset_offset_f1": 0.5555436529191214
+   }
+  },
+  {
+   "stem": "MAPS_MUS-schub_d760_3_ENSTDkAm",
+   "frame": {
+    "precision": 0.8657448187604913,
+    "recall": 0.6855702666420994,
+    "f1": 0.7651945266652467
+   },
+   "note": {
+    "onset_precision": 0.8565534750872739,
+    "onset_recall": 0.7334239130434783,
+    "onset_f1": 0.7902210510906162,
+    "onset_offset_precision": 0.5975880672802285,
+    "onset_offset_recall": 0.5116847826086957,
+    "onset_offset_f1": 0.5513102034841165
+   }
+  },
+  {
+   "stem": "MAPS_MUS-schumm-1_ENSTDkAm",
+   "frame": {
+    "precision": 0.8611266973403658,
+    "recall": 0.6573904848934834,
+    "f1": 0.7455911645155544
+   },
+   "note": {
+    "onset_precision": 0.7342747111681643,
+    "onset_recall": 0.6487712665406428,
+    "onset_f1": 0.6888799678843839,
+    "onset_offset_precision": 0.5173299101412067,
+    "onset_offset_recall": 0.4570888468809074,
+    "onset_offset_f1": 0.4853472501003613
+   }
+  },
+  {
+   "stem": "MAPS_MUS-scn15_11_ENSTDkAm",
+   "frame": {
+    "precision": 0.834186988762327,
+    "recall": 0.6550606315283948,
+    "f1": 0.733851171861865
+   },
+   "note": {
+    "onset_precision": 0.7454798331015299,
+    "onset_recall": 0.7165775401069518,
+    "onset_f1": 0.7307430129516019,
+    "onset_offset_precision": 0.4047287899860918,
+    "onset_offset_recall": 0.3890374331550802,
+    "onset_offset_f1": 0.3967280163599182
+   }
+  },
+  {
+   "stem": "MAPS_MUS-scn15_6_ENSTDkAm",
+   "frame": {
+    "precision": 0.8037594724928648,
+    "recall": 0.5839828387558098,
+    "f1": 0.6764681520748778
+   },
+   "note": {
+    "onset_precision": 0.8828451882845189,
+    "onset_recall": 0.7275862068965517,
+    "onset_f1": 0.7977315689981097,
+    "onset_offset_precision": 0.604602510460251,
+    "onset_offset_recall": 0.4982758620689655,
+    "onset_offset_f1": 0.5463137996219282
+   }
+  },
+  {
+   "stem": "MAPS_MUS-scn15_9_ENSTDkAm",
+   "frame": {
+    "precision": 0.8244555234846497,
+    "recall": 0.6107493439595685,
+    "f1": 0.7016916978393167
+   },
+   "note": {
+    "onset_precision": 0.7960526315789473,
+    "onset_recall": 0.8736462093862816,
+    "onset_f1": 0.8330464716006885,
+    "onset_offset_precision": 0.32894736842105265,
+    "onset_offset_recall": 0.36101083032490977,
+    "onset_offset_f1": 0.34423407917383825
+   }
+  },
+  {
+   "stem": "MAPS_MUS-scn16_4_ENSTDkAm",
+   "frame": {
+    "precision": 0.8786376995332219,
+    "recall": 0.7854285076497759,
+    "f1": 0.8294226445202001
+   },
+   "note": {
+    "onset_precision": 0.7050561797752809,
+    "onset_recall": 0.750373692077728,
+    "onset_f1": 0.727009413468501,
+    "onset_offset_precision": 0.5547752808988764,
+    "onset_offset_recall": 0.5904334828101644,
+    "onset_offset_f1": 0.5720492396813903
+   }
+  },
+  {
+   "stem": "MAPS_MUS-ty_maerz_ENSTDkAm",
+   "frame": {
+    "precision": 0.8728899337186143,
+    "recall": 0.786456035066043,
+    "f1": 0.8274218508201795
+   },
+   "note": {
+    "onset_precision": 0.7443365695792881,
+    "onset_recall": 0.7705192629815746,
+    "onset_f1": 0.7572016460905351,
+    "onset_offset_precision": 0.5776699029126213,
+    "onset_offset_recall": 0.5979899497487438,
+    "onset_offset_f1": 0.5876543209876544
+   }
+  },
+  {
+   "stem": "MAPS_MUS-ty_mai_ENSTDkAm",
+   "frame": {
+    "precision": 0.8964438191344848,
+    "recall": 0.8090859332238642,
+    "f1": 0.8505276240232914
+   },
+   "note": {
+    "onset_precision": 0.8306288032454361,
+    "onset_recall": 0.8165503489531406,
+    "onset_f1": 0.8235294117647057,
+    "onset_offset_precision": 0.6196754563894523,
+    "onset_offset_recall": 0.609172482552343,
+    "onset_offset_f1": 0.6143790849673202
+   }
+  },
+  {
+   "stem": "MAPS_MUS-ty_november_ENSTDkAm",
+   "frame": {
+    "precision": 0.9068726034376424,
+    "recall": 0.7744092324601576,
+    "f1": 0.8354227135181868
+   },
+   "note": {
+    "onset_precision": 0.8833426808749298,
+    "onset_recall": 0.8504319654427646,
+    "onset_f1": 0.8665749656121045,
+    "onset_offset_precision": 0.659562535053281,
+    "onset_offset_recall": 0.6349892008639308,
+    "onset_offset_f1": 0.6470426409903713
+   }
+  },
+  {
+   "stem": "MAPS_MUS-waldstein_1_ENSTDkAm",
+   "frame": {
+    "precision": 0.8746951219512196,
+    "recall": 0.6777031948189997,
+    "f1": 0.7637004913432638
+   },
+   "note": {
+    "onset_precision": 0.8669581511555278,
+    "onset_recall": 0.8096126924871675,
+    "onset_f1": 0.8373046992821379,
+    "onset_offset_precision": 0.5790131168019987,
+    "onset_offset_recall": 0.5407139524031731,
+    "onset_offset_f1": 0.5592085419557218
+   }
+  }
+ ]
+}
