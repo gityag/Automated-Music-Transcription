@@ -14,16 +14,23 @@ Modes, for each system:
               transcription, then note times mapped back; works for any
               model, including Kong et al.
 
+With --maestro-csv, the pieces of one MAESTRO split (--split) are taken
+from the dataset's metadata CSV instead, with audio and MIDI paths relative
+to the CSV's folder.
+
 Writes <out-dir>/<system>_<mode>.json in the robustness.py format plus
 tuning_estimates.json.
 
 Usage:
   python scripts/eval_external_set.py --data-dir MAPS_DIR --set-name maps_enstdk \
       --ckpt run4=a/best.pt --ckpt run5=b/best.pt --kong --out-dir out/maps
+  python scripts/eval_external_set.py --maestro-csv MAESTRO/maestro-v3.0.0.csv --split test \
+      --set-name maestro_test --ckpt run4=a/best.pt --modes none,recentre --out-dir out/maestro_test
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -48,6 +55,17 @@ def find_pairs(data_dir: str, pattern: str) -> list[tuple[Path, Path]]:
     return pairs
 
 
+def maestro_pairs(csv_path: str, split: str) -> list[tuple[Path, Path]]:
+    root = Path(csv_path).parent
+    with open(csv_path, newline="") as f:
+        rows = [r for r in csv.DictReader(f) if r["split"] == split]
+    pairs = [(root / r["audio_filename"], root / r["midi_filename"]) for r in rows]
+    missing = [str(w) for w, m in pairs if not (w.exists() and m.exists())]
+    if missing:
+        raise SystemExit(f"{len(missing)} {split} files missing under {root}, e.g. {missing[0]}")
+    return sorted(pairs)
+
+
 def make_piece(stem: str, ref: list[Note], n_frames: int, fs: float):
     frame, _ = notes_to_piano_roll(ref, n_frames=n_frames, fs=fs, pitch_low=21, pitch_high=108)
     return SimpleNamespace(stem=stem, frame=frame.astype(np.uint8),
@@ -62,7 +80,9 @@ def rescale(notes: list[Note], factor: float) -> list[Note]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data-dir", required=True)
+    ap.add_argument("--data-dir", help="folder searched for --pattern recordings")
+    ap.add_argument("--maestro-csv", help="MAESTRO metadata CSV; use one split instead of --data-dir")
+    ap.add_argument("--split", default="test", help="MAESTRO split with --maestro-csv")
     ap.add_argument("--pattern", default="MAPS_MUS-*.wav", help="glob for the recordings under --data-dir")
     ap.add_argument("--set-name", default="external")
     ap.add_argument("--ckpt", action="append", default=[], help="NAME=PATH (repeat)")
@@ -89,9 +109,14 @@ def main() -> None:
     sr, hop = 16000, 256
     fs = sr / hop
 
-    pairs = find_pairs(args.data_dir, args.pattern)[: args.max_pieces]
+    if args.maestro_csv:
+        pairs = maestro_pairs(args.maestro_csv, args.split)[: args.max_pieces]
+    elif args.data_dir:
+        pairs = find_pairs(args.data_dir, args.pattern)[: args.max_pieces]
+    else:
+        raise SystemExit("give --data-dir or --maestro-csv")
     if not pairs:
-        raise SystemExit(f"no {args.pattern} files with a matching .mid under {args.data_dir}")
+        raise SystemExit(f"no recordings found ({args.maestro_csv or args.data_dir})")
     print(f"{len(pairs)} recordings", flush=True)
 
     systems = [(n, m) for n in models for m in modes]
