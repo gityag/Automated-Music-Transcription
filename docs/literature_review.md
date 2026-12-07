@@ -147,7 +147,11 @@ whatever the augmentation.
    detuning has been studied (Edwards 2024) and tuning estimation is old
    (Marolt 2004; Lerch 2006). The new parts are the sweep, the seeds, the
    ±30-cent CQT-shift augmentation and the test-time re-centring measured
-   against an oracle. They still need a test on real out-of-tune recordings.
+   against an oracle. On real recordings that are nearly in tune (MAPS
+   ENSTDkAm and ENSTDkCl, about −5 cents), re-centring does not change note F1
+   and costs up to 1.2 points of note+offset F1. The real-recording evidence
+   so far therefore supports the augmentation and a correction applied only
+   to clearly detuned audio, not an always-on correction.
 
 ## Coverage
 

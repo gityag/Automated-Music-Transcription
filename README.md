@@ -4,7 +4,7 @@ A small, fast piano transcription model: log-CQT front end, a dilated CNN with
 an onset head, and a per-pitch recurrent layer. It turns a piano recording into
 a MIDI file at about 70x real time on a laptop CPU, with 3.8M parameters. It can
 estimate the recording's tuning and re-centre its front end on it, which makes
-it insensitive to pianos tuned up to about ±35 cents away from A4 = 440 Hz.
+it insensitive to synthetic detuning of up to about ±35 cents from A4 = 440 Hz.
 
 | Model | Params | MAESTRO v3 test (177 pieces)<br>frame / note / note+offset F1 | SMD (50 pieces, real audio, never used for training or tuning)<br>frame / note / note+offset F1 | CPU real-time factor |
 |---|---|---|---|---|
@@ -35,8 +35,10 @@ protocol. Speed: 60 s of audio, Apple M3, 4 CPU threads.
    (run5) recovers 11.4 points [10.3, 12.8] at +35 cents and changes nothing on
    clean audio. Estimating the tuning and re-centring the CQT at test time
    keeps note F1 at 92.8–93.0 from −45 to +35 cents for both run4 and run5. The
-   estimated tuning does as well as the true tuning, within 0.15 points. These
-   tests use synthetic detuning; a test on real recordings (MAPS) is in progress.
+   estimated tuning does as well as the true tuning, within 0.15 points. On
+   real recordings that are nearly in tune (MAPS, about −5 cents), re-centring
+   leaves note F1 unchanged but costs up to 1.2 points of note+offset F1, so it
+   is worth applying only when a recording is clearly off pitch.
 4. **About 21x faster than Kong et al.'s released checkpoint on a CPU, with
    11x fewer parameters, at 4 points lower note F1 on SMD.** Counting only
    Kong et al.'s note model (24.7M parameters, an estimated 59% of its run
@@ -197,10 +199,45 @@ top of that, by resampling the audio.
   scores within 0.15 points (`results/tuning_comp/`). The estimate wraps at
   ±50 cents, so +45 was not run.
 - Synthetic, global detuning favours a global correction. Real pianos are also
-  stretched and unevenly tuned. `scripts/eval_external_set.py` runs the same
-  comparison on MAPS ENSTDkAm and ENSTDkCl.
+  stretched and unevenly tuned; the MAPS test below checks real recordings.
 
 ![Note F1 with and without re-centring](figures/fig6_tuning_recentring_smd.png)
+
+### Real recordings: MAPS (60 pieces, never used for training or tuning)
+
+MAPS ENSTDkAm (Disklavier, room microphones) and ENSTDkCl (same piano, close
+microphones), 30 pieces each, scored by `scripts/eval_external_set.py`.
+"none" uses the audio as recorded; "recentre" re-centres the CQT on the
+estimated tuning; "resample" detunes the audio by the estimate instead
+(`results/maps_ENSTDk*/`, `results/maps_summary.csv`).
+
+| F1 % (note / note+offset) | ENSTDkAm | ENSTDkCl |
+|---|---|---|
+| run4 (2 seeds), none | 79.0 / 56.0 | 86.3 / 57.7 |
+| run4, recentre | 79.1 / 55.8 | 86.3 / 56.5 |
+| run5 (3 seeds), none | 78.7 / 55.0 | 86.6 / 56.5 |
+| run5, recentre | 78.7 / 54.9 | 86.7 / 55.9 |
+| Kong et al. 2021, none | 78.3 / 59.2 | 88.1 / 64.7 |
+| Kong et al. 2021, resample | 79.1 / 59.9 | 89.1 / 65.6 |
+
+- The MAPS recordings are close to standard pitch: the estimated tuning is
+  −5 cents in median for both rooms (range −8 to +2). This is a test of
+  compensation on nearly in-tune audio, not of a badly tuned piano.
+- Compensation does not change our models' note F1 (all differences within
+  ±0.1 point). It lowers note+offset F1 on ENSTDkCl: −1.2 [−1.6, −0.8] for
+  run4 and −0.5 [−0.8, −0.3] for run5. Resampling the audio gives the same
+  loss, so the cause is the 5-cent shift itself, not the CQT code. On ENSTDkAm
+  the change is −0.2 or less and not significant (`results/maps_tuning_paired.csv`).
+- Kong et al.'s model gains from the same correction: +0.8 [0.6, 1.2] and
+  +0.9 [0.6, 1.3] note F1, consistent with its steep loss away from standard
+  pitch on SMD.
+- Without compensation, our 3.8M model is level with Kong et al.'s on
+  ENSTDkAm note F1 (−0.8 [−3.0, 1.4] for Kong minus run4) and 1.8 points
+  behind on ENSTDkCl; Kong et al.'s model is 3–7 points ahead on note+offset.
+  Pooled over both rooms, our code gives Kong et al.'s model 83.2 / 61.9,
+  close to the 82.2 / 60.9 that Kwon et al. (2024) report on MAPS.
+- Seed spread is larger here than on SMD (about 1 point of note F1 between
+  run4 seeds), and run5 − run4 is not significant on MAPS.
 
 ### Other degradations (SMD, note F1 %, change from clean in brackets)
 
@@ -339,8 +376,10 @@ tests/                 unit and end-to-end tests
 - No velocity or pedal output: every note gets velocity 100.
 - 12 bins per octave limit pitch resolution; tuning offsets are handled by
   re-centring the bins, not by finer bins.
-- Tuning results so far use synthetic, global detuning of SMD. Real
-  out-of-tune and stretched pianos are not yet tested.
+- Re-centring was shown to help only on synthetic, global detuning of SMD.
+  The real recordings tested (MAPS) are nearly in tune, and there it costs a
+  little note+offset F1. A recording that is really out of tune has not been
+  tested, and when to switch the correction on is not yet settled.
 - The tuning estimate wraps at ±50 cents: a piano more than a quarter-tone off
   would be read one key away.
 - Trained only on MAESTRO (one piano type, concert recordings). Noise and
