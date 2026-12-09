@@ -71,10 +71,12 @@ python scripts/transcribe.py my_piano.mp3 --ckpt models/run4_best.pt --offset 30
 ```
 
 Any format librosa can read works. Decoding thresholds default to the values
-tuned on MAESTRO validation (frame 0.5, onset 0.9). In Python,
-`transcribe_audio(..., tuning_cents=x)` re-centres the CQT on a known or
-estimated tuning; `amt.features.tuning.estimate_tuning_cents` gives the
-estimate.
+tuned on MAESTRO validation (frame 0.5, onset 0.9). The script estimates the
+recording's tuning and re-centres the CQT only when it is 15 cents or more
+from A440 (`--tuning auto`, the default); `--tuning off` never corrects and
+`--tuning 20` forces a 20-cent correction. In Python,
+`transcribe_audio(..., tuning_cents=x)` re-centres on any offset and
+`amt.features.tuning.auto_tuning_cents` makes the same decision as the script.
 
 ## How it works
 
@@ -267,7 +269,7 @@ against 92.73 / 77.49; Kong et al.: 96.82 / 84.65 against 96.8 / 84.7).
   15 (`results/tuning/maestro_gate_threshold.csv`). Note+offset F1 rises
   slightly with T (run4: 77.94 always on, 77.98 at T ≥ 8, where nothing is
   corrected). Validation can therefore rule out correcting within ±8 cents
-  but cannot place the switch-on point beyond that. The repo uses 15 cents:
+  but cannot place the switch-on point beyond that. The transcription script uses 15 cents:
   no real recording reaches it, and on SMD a fixed-reference model loses
   about 1.5 points of note F1 at 17–23 cents from A440. On test, the
   gated correction is identical to no correction (77.59 against 77.54 always
