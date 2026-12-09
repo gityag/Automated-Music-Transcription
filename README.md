@@ -15,7 +15,7 @@ it insensitive to synthetic detuning of up to about ±35 cents from A4 = 440 Hz.
 All scores are F1 in %, averaged per piece. Every number in the table was
 computed with this repo's evaluation code on the same pieces and labels
 (sustain pedal cut-off CC64 ≥ 64). Seed standard deviations are 0.1–0.6 points
-(`results/seeds_*.json`). Kong et al.'s checkpoint was trained on MAESTRO v2,
+(`results/seeds/seeds_*.json`). Kong et al.'s checkpoint was trained on MAESTRO v2,
 whose test split has the same performances as v3, so there is no train/test
 overlap. Their paper reports 96.72 note / 82.47 note+offset F1 under their own
 protocol. Speed: 60 s of audio, Apple M3, 4 CPU threads.
@@ -35,10 +35,11 @@ protocol. Speed: 60 s of audio, Apple M3, 4 CPU threads.
    (run5) recovers 11.4 points [10.3, 12.8] at +35 cents and changes nothing on
    clean audio. Estimating the tuning and re-centring the CQT at test time
    keeps note F1 at 92.8–93.0 from −45 to +35 cents for both run4 and run5. The
-   estimated tuning does as well as the true tuning, within 0.15 points. On
-   real recordings that are nearly in tune (MAPS, about −5 cents), re-centring
-   leaves note F1 unchanged but costs up to 1.2 points of note+offset F1, so it
-   is worth applying only when a recording is clearly off pitch.
+   estimated tuning does as well as the true tuning, within 0.15 points. But
+   every real recording tested (MAESTRO, MAPS, SMD; 424 pieces) lies within
+   12 cents of A440. There re-centring gains nothing and can cost up to 1.2
+   points of note+offset F1, so it should only be applied when the estimate is
+   15 cents or more off.
 4. **About 21x faster than Kong et al.'s released checkpoint on a CPU, with
    11x fewer parameters, at 4 points lower note F1 on SMD.** Counting only
    Kong et al.'s note model (24.7M parameters, an estimated 59% of its run
@@ -139,7 +140,7 @@ threshold; notes shorter than 3 frames are dropped.
 ![Note and note+offset F1 for run1-run4 on MAESTRO and SMD](figures/fig1_ablation.png)
 
 - Differences between runs come from a bootstrap over seeds and pieces
-  (`results/seed_comparisons.csv`, `results/clean_run5_vs_run4.csv`).
+  (`results/seeds/seed_comparisons.csv`, `results/seeds/clean_run5_vs_run4.csv`).
   run4 − run3: note+offset +1.0 [0.7, 1.4] on MAESTRO, +0.8 [0.0, 1.6] on SMD.
   run5 − run4 on clean audio: note −0.1 [−0.2, 0.1] and note+offset
   −0.2 [−0.5, −0.0] on MAESTRO, 0.0 on SMD. The augmentation costs at most a
@@ -173,7 +174,7 @@ threshold; notes shorter than 3 frames are dropped.
 
 The SMD recordings are already sharp: the estimated tuning is +7.5 cents
 (median over the 50 pieces; interquartile range +7.0 to +8.0, range +5 to +12;
-`results/smd_tuning_estimates_clean.csv`). The detuning below is applied on
+`results/tuning/smd_tuning_estimates_clean.csv`). The detuning below is applied on
 top of that, by resampling the audio.
 
 | Detune (cents) | −45 | −35 | −25 | −15 | 0 | +15 | +25 | +35 | +45 |
@@ -190,13 +191,13 @@ top of that, by resampling the audio.
   pitch and the least accurate beyond it. It falls faster on the sharp side
   because SMD already starts at +7.5 cents.
 - run5 − run4: +11.4 [10.3, 12.8] note F1 at +35 cents, +4.5 [4.0, 5.0] at
-  +25, +8.1 [6.6, 9.7] at −45 (`results/detune_sweep/detune_paired_differences.csv`).
+  +25, +8.1 [6.6, 9.7] at −45 (`results/tuning/detune_sweep/detune_paired_differences.csv`).
   At +45 cents (about +52 from standard pitch) the energy sits nearer the next
   key, and every system fails.
 - Re-centring (rows 4–5, seed 21 of each run) also keeps note+offset F1 at
   77.9–78.1 at every level. The tuning estimate is off by 1 cent or less in
   median, 6 cents at worst. Re-centring on the true tuning gives the same
-  scores within 0.15 points (`results/tuning_comp/`). The estimate wraps at
+  scores within 0.15 points (`results/tuning/recentring_smd/`). The estimate wraps at
   ±50 cents, so +45 was not run.
 - Synthetic, global detuning favours a global correction. Real pianos are also
   stretched and unevenly tuned; the MAPS test below checks real recordings.
@@ -209,7 +210,7 @@ MAPS ENSTDkAm (Disklavier, room microphones) and ENSTDkCl (same piano, close
 microphones), 30 pieces each, scored by `scripts/eval_external_set.py`.
 "none" uses the audio as recorded; "recentre" re-centres the CQT on the
 estimated tuning; "resample" detunes the audio by the estimate instead
-(`results/maps_ENSTDk*/`, `results/maps_summary.csv`).
+(`results/maps/ENSTDk*/`, `results/maps/maps_summary.csv`).
 
 | F1 % (note / note+offset) | ENSTDkAm | ENSTDkCl |
 |---|---|---|
@@ -227,7 +228,7 @@ estimated tuning; "resample" detunes the audio by the estimate instead
   ±0.1 point). It lowers note+offset F1 on ENSTDkCl: −1.2 [−1.6, −0.8] for
   run4 and −0.5 [−0.8, −0.3] for run5. Resampling the audio gives the same
   loss, so the cause is the 5-cent shift itself, not the CQT code. On ENSTDkAm
-  the change is −0.2 or less and not significant (`results/maps_tuning_paired.csv`).
+  the change is −0.2 or less and not significant (`results/maps/maps_tuning_paired.csv`).
 - Kong et al.'s model gains from the same correction: +0.8 [0.6, 1.2] and
   +0.9 [0.6, 1.3] note F1, consistent with its steep loss away from standard
   pitch on SMD.
@@ -238,6 +239,39 @@ estimated tuning; "resample" detunes the audio by the estimate instead
   close to the 82.2 / 60.9 that Kwon et al. (2024) report on MAPS.
 - Seed spread is larger here than on SMD (about 1 point of note F1 between
   run4 seeds), and run5 − run4 is not significant on MAPS.
+
+### How far are real pianos from A440? (MAESTRO validation and test)
+
+The 314 MAESTRO validation and test recordings were transcribed from audio
+with and without re-centring (`results/tuning/maestro_*`). The audio path
+reproduces the cached-feature scores (run4 seed 21 on test: 92.73 / 77.47
+against 92.73 / 77.49; Kong et al.: 96.82 / 84.65 against 96.8 / 84.7).
+
+![Detuning sensitivity on SMD against the measured tuning of every real recording](figures/fig7_real_tuning_vs_sensitivity.png)
+
+- MAESTRO is close to standard pitch: median +1 cent, interquartile range −1
+  to +3, range −4 to +8. Over all 424 real recordings tested, none is 15
+  cents or more from A440; only SMD has any at 10 cents or more (12% of its
+  pieces, at most +12) (`results/tuning/real_tuning_spread.csv`).
+- Re-centring changes MAESTRO scores by 0.05 points or less for every model
+  and split. Resampling costs Kong et al.'s model 0.1 points of note+offset
+  F1 (`results/tuning/maestro_tuning_paired.csv`).
+- Pieces with a sharper tuning score slightly lower, for all three systems
+  (Spearman −0.15 to −0.27 between tuning and note F1;
+  `results/tuning/maestro_f1_vs_tuning.csv`). Re-centring removes the tuning
+  offset but not this drop, so the drop is probably due to something that
+  goes with tuning, such as the recording year or hall, and not to tuning
+  itself.
+- **When to switch the correction on.** Correcting only pieces whose
+  estimate is at least T cents off was scored on validation for T from 0 to
+  15 (`results/tuning/maestro_gate_threshold.csv`). Note+offset F1 rises
+  slightly with T (run4: 77.94 always on, 77.98 at T ≥ 8, where nothing is
+  corrected). Validation can therefore rule out correcting within ±8 cents
+  but cannot place the switch-on point beyond that. The repo uses 15 cents:
+  no real recording reaches it, and on SMD a fixed-reference model loses
+  about 1.5 points of note F1 at 17–23 cents from A440. On test, the
+  gated correction is identical to no correction (77.59 against 77.54 always
+  on). The 15-cent point has not been tested on a real out-of-tune piano.
 
 ### Other degradations (SMD, note F1 %, change from clean in brackets)
 
@@ -286,14 +320,14 @@ Evaluation and analysis:
 ```bash
 # scores with thresholds tuned on validation, 95% CIs, per-piece results
 python scripts/evaluate_model.py --ckpt runs/run4/best.pt --dir data/processed/maestro/test \
-    --tune-dir data/processed/maestro/validation --out results/model_maestro_test_run4_ci.json
+    --tune-dir data/processed/maestro/validation --out results/maestro_test/model_maestro_test_run4_ci.json
 # paired bootstrap between two result files on the same pieces
-python scripts/compare_runs.py results/model_smd_run3_ci.json results/model_smd_run4_ci.json
+python scripts/compare_runs.py results/smd/model_smd_run3_ci.json results/smd/model_smd_run4_ci.json
 # mean and spread over seeds, and seed-and-piece bootstrap between runs
 python scripts/summarize_seeds.py --help
 # recall by note length, register, polyphony and sustain pedal
 python scripts/analyze_errors.py --dir data/processed/smd --midi-dir data/smd/midi \
-    --ckpt run2=runs/run2/best.pt --ckpt run4=runs/run4/best.pt --out results/analysis_smd.json
+    --ckpt run2=runs/run2/best.pt --ckpt run4=runs/run4/best.pt --out results/smd/analysis_smd.json
 # degradations, including any detune level (detune_<cents>c)
 python scripts/robustness.py --audio-dir data/smd/wav_22050_mono --cache-dir data/processed/smd \
     --ckpt runs/run4/best.pt --out-dir results/robustness
@@ -305,7 +339,7 @@ python scripts/eval_external_set.py --data-dir /path/to/ENSTDkCl --pattern "MAPS
     --set-name ENSTDkCl --ckpt run4=runs/run4/best.pt --kong --modes none,recentre,resample
 # Kong et al. reference (needs piano_transcription_inference)
 python scripts/eval_kong.py --audio-dir data/smd/wav_22050_mono --cache-dir data/processed/smd \
-    --out results/model_smd_kong_ci.json
+    --out results/smd/model_smd_kong_ci.json
 python scripts/save_kong_notes.py --help
 # CPU speed
 python scripts/benchmark_speed.py some_piece.wav --ckpt runs/run4/best.pt --seconds 60 --kong
@@ -332,8 +366,8 @@ without torch).
 - The test sets are never used for any choice; thresholds and checkpoints are
   chosen on MAESTRO validation.
 - **Pedal cut-off.** Note+offset F1 on SMD changes a lot with the CC64 value
-  that counts as "pedal down" (`results/smd_pedal_threshold_summary.csv`,
-  `results/kong_smd_pedal_threshold.csv`):
+  that counts as "pedal down" (`results/pedal/smd_pedal_threshold_summary.csv`,
+  `results/pedal/kong_smd_pedal_threshold.csv`):
 
   | CC64 cut-off | run4 note+offset | run3 note+offset | Kong et al. note+offset |
   |---|---|---|---|
@@ -366,9 +400,14 @@ amt/
   inference.py         audio file -> notes -> MIDI
 scripts/               caching, training, evaluation, analysis, transcription
 configs/               one YAML per reported run
-results/               every reported number; results/runs/ holds run records
+results/               every reported number (index: results/README.md)
+figures/               README and paper figures
 docs/                  progress notes, design decisions, literature review
 tests/                 unit and end-to-end tests
+app.py, space/         Hugging Face Space demo
+legacy/                the original pipeline, kept for reference only
+data/                  datasets, feature caches, Kaggle archives (not in git)
+models/                checkpoints (not in git; see Releases)
 ```
 
 ## Limitations
@@ -377,9 +416,9 @@ tests/                 unit and end-to-end tests
 - 12 bins per octave limit pitch resolution; tuning offsets are handled by
   re-centring the bins, not by finer bins.
 - Re-centring was shown to help only on synthetic, global detuning of SMD.
-  The real recordings tested (MAPS) are nearly in tune, and there it costs a
-  little note+offset F1. A recording that is really out of tune has not been
-  tested, and when to switch the correction on is not yet settled.
+  All 424 real recordings tested lie within 12 cents of A440, where it gains
+  nothing. A piano that is really out of tune has not been tested, so the
+  15-cent switch-on point rests on synthetic evidence.
 - The tuning estimate wraps at ±50 cents: a piano more than a quarter-tone off
   would be read one key away.
 - Trained only on MAESTRO (one piano type, concert recordings). Noise and
