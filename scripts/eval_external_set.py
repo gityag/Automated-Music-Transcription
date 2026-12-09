@@ -3,7 +3,9 @@ Evaluate on an external set of real recordings with aligned MIDI (e.g. MAPS
 ENSTDkAm / ENSTDkCl), with and without tuning compensation.
 
 Pairs every .wav with the .mid of the same stem under --data-dir (default
-pattern picks MAPS' MUS pieces). References come from the MIDI with the
+pattern picks MAPS' MUS pieces), or under --midi-dir when the MIDI files are
+kept apart (e.g. PianoVAM's Audio/ and MIDI/). --stems-file keeps only the
+recordings whose stems it lists, one per line. References come from the MIDI with the
 repo's sustain-pedal rule (--pedal-threshold, default 64), so they follow
 the same convention as the MAESTRO and SMD results.
 
@@ -46,12 +48,15 @@ from amt.features.tuning import estimate_tuning_cents
 from amt.inference import load_checkpoint, transcribe_audio
 
 
-def find_pairs(data_dir: str, pattern: str) -> list[tuple[Path, Path]]:
+def find_pairs(data_dir: str, pattern: str, midi_dir: str | None = None) -> list[tuple[Path, Path]]:
     pairs = []
     for wav in sorted(Path(data_dir).rglob(pattern)):
-        mid = wav.with_suffix(".mid")
-        if mid.exists():
-            pairs.append((wav, mid))
+        folder = Path(midi_dir) if midi_dir else wav.parent
+        for ext in (".mid", ".midi"):
+            mid = folder / (wav.stem + ext)
+            if mid.exists():
+                pairs.append((wav, mid))
+                break
     return pairs
 
 
@@ -81,6 +86,8 @@ def rescale(notes: list[Note], factor: float) -> list[Note]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", help="folder searched for --pattern recordings")
+    ap.add_argument("--midi-dir", help="folder holding the .mid files, if not next to the audio")
+    ap.add_argument("--stems-file", help="text file of recording stems to keep, one per line")
     ap.add_argument("--maestro-csv", help="MAESTRO metadata CSV; use one split instead of --data-dir")
     ap.add_argument("--split", default="test", help="MAESTRO split with --maestro-csv")
     ap.add_argument("--pattern", default="MAPS_MUS-*.wav", help="glob for the recordings under --data-dir")
@@ -112,7 +119,11 @@ def main() -> None:
     if args.maestro_csv:
         pairs = maestro_pairs(args.maestro_csv, args.split)[: args.max_pieces]
     elif args.data_dir:
-        pairs = find_pairs(args.data_dir, args.pattern)[: args.max_pieces]
+        pairs = find_pairs(args.data_dir, args.pattern, args.midi_dir)
+        if args.stems_file:
+            keep = {line.strip() for line in open(args.stems_file) if line.strip()}
+            pairs = [(w, m) for w, m in pairs if w.stem in keep]
+        pairs = pairs[: args.max_pieces]
     else:
         raise SystemExit("give --data-dir or --maestro-csv")
     if not pairs:
