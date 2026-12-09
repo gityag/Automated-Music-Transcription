@@ -9,7 +9,7 @@ in the test set. It does NOT cover training noise: for that, compare a
 seed repeat (e.g. run2 vs run2b) the same way.
 
 Usage:
-  python scripts/compare_runs.py results/model_maestro_test_run1.json results/model_maestro_test_run2.json
+  python scripts/compare_runs.py results/maestro_test/model_maestro_test_run1.json results/maestro_test/model_maestro_test_run2.json
 """
 from __future__ import annotations
 

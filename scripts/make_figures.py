@@ -63,7 +63,7 @@ def fig_ablation(res: Path, out: Path) -> None:
     for ax, (ds, title) in zip(axes, [("maestro_test", "MAESTRO v3 test (177 pieces)"),
                                        ("smd", "SMD (50 pieces, unseen recordings)")]):
         for k, (key, label, color) in enumerate(metrics):
-            ci = [load(res / f"model_{ds}_{r}_ci.json")["ci"][key] for r, _ in runs]
+            ci = [load(res / ds / f"model_{ds}_{r}_ci.json")["ci"][key] for r, _ in runs]
             mean = np.array([c["mean"] for c in ci]) * 100
             err = np.array([[c["mean"] - c["lo"], c["hi"] - c["mean"]] for c in ci]).T * 100
             pos = x + (k - 0.5) * w
@@ -85,8 +85,8 @@ def fig_ablation(res: Path, out: Path) -> None:
 
 def fig_offsets(res: Path, out: Path) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.6), sharey=True)
-    for ax, (fname, title) in zip(axes, [("analysis_maestro_test.json", "MAESTRO v3 test"),
-                                          ("analysis_smd.json", "SMD")]):
+    for ax, (fname, title) in zip(axes, [("maestro_test/analysis_maestro_test.json", "MAESTRO v3 test"),
+                                          ("smd/analysis_smd.json", "SMD")]):
         d = load(res / fname)
         for run, label, color in [("run2", "run2: CNN + onset head", BLUE),
                                   ("run4", "run4: + per-pitch GRU, harmonic conv", ORANGE)]:
@@ -117,7 +117,7 @@ def fig_offsets(res: Path, out: Path) -> None:
 
 
 def fig_robustness(res: Path, out: Path) -> None:
-    t = load(res / "robustness_smd.json")
+    t = load(res / "smd" / "robustness_smd.json")
     conds = [("noise_20db", "Noise, 20 dB SNR"), ("noise_10db", "Noise, 10 dB SNR"),
              ("reverb_0.5s", "Reverb, RT60 0.5 s"), ("reverb_1.5s", "Reverb, RT60 1.5 s"),
              ("lowpass_4khz", "Low-pass 4 kHz"), ("detune_-25c", "Detune −25 cents"),

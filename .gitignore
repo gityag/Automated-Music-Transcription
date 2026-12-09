@@ -24,3 +24,4 @@ models/*/
 
 # Kaggle session archives
 results/*.zip
+.venv/

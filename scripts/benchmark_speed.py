@@ -9,7 +9,7 @@ decoding, so the paper can say where the time goes.
 
 Usage (CPU; Kong's checkpoint must already be downloaded, see README):
   python scripts/benchmark_speed.py data/smd/wav_22050_mono/<piece>.wav \
-      --ckpt models/run4_best.pt --seconds 60 --kong --out results/speed_cpu.json
+      --ckpt models/run4_best.pt --seconds 60 --kong --out results/speed/speed_cpu.json
 """
 from __future__ import annotations
 

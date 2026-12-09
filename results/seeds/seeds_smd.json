@@ -2,9 +2,9 @@
   "groups": {
     "run3": {
       "files": [
-        "results/model_smd_run3_ci.json",
-        "results/model_smd_run3_s22_ci.json",
-        "results/model_smd_run3_s23_ci.json"
+        "results/smd/model_smd_run3_ci.json",
+        "results/smd/model_smd_run3_s22_ci.json",
+        "results/smd/model_smd_run3_s23_ci.json"
       ],
       "metrics": {
         "frame F1": {
@@ -44,9 +44,9 @@
     },
     "run4": {
       "files": [
-        "results/model_smd_run4_ci.json",
-        "results/model_smd_run4_s22_ci.json",
-        "results/model_smd_run4_s23_ci.json"
+        "results/smd/model_smd_run4_ci.json",
+        "results/smd/model_smd_run4_s22_ci.json",
+        "results/smd/model_smd_run4_s23_ci.json"
       ],
       "metrics": {
         "frame F1": {
@@ -86,9 +86,9 @@
     },
     "run5": {
       "files": [
-        "results/model_smd_run5_s21_ci.json",
-        "results/model_smd_run5_s22_ci.json",
-        "results/model_smd_run5_s23_ci.json"
+        "results/smd/model_smd_run5_s21_ci.json",
+        "results/smd/model_smd_run5_s22_ci.json",
+        "results/smd/model_smd_run5_s23_ci.json"
       ],
       "metrics": {
         "frame F1": {

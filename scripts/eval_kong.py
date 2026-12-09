@@ -20,9 +20,9 @@ scripts/compare_runs.py can compare it piece by piece with our models.
 
 Usage (Kaggle, GPU):
   python scripts/eval_kong.py --audio-dir $SMD_WAV --cache-dir $SMD \
-      --out results/model_smd_kong_ci.json
+      --out results/smd/model_smd_kong_ci.json
   python scripts/eval_kong.py --audio-dir $MAESTRO_ROOT --cache-dir $CACHE/test \
-      --out results/model_maestro_test_kong_ci.json
+      --out results/maestro_test/model_maestro_test_kong_ci.json
 """
 from __future__ import annotations
 

@@ -28,7 +28,7 @@ from amt.evaluation.metrics import frame_metrics, note_metrics
 from amt.features.cqt import frame_rate
 
 CACHE_DIR = Path("data/processed/smd")
-RESULTS_DIR = Path("results")
+RESULTS_DIR = Path("results") / "smd"
 SPECTRAL_THRESHOLD_DB = -40.0
 
 
@@ -96,7 +96,7 @@ def main() -> None:
         },
     }
 
-    RESULTS_DIR.mkdir(exist_ok=True)
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     out_path = RESULTS_DIR / "baselines_smd.json"
     out_path.write_text(json.dumps(results, indent=2))
 

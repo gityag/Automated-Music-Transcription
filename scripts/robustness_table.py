@@ -8,7 +8,7 @@ Usage:
   python scripts/robustness_table.py \
       --dir run3=results/robustness_run3:ours --dir run5=results/robustness_run5:ours \
       --dir kong=results/robustness_kong:kong \
-      --merge results/robustness_smd.json --out results/robustness_smd.json
+      --merge results/smd/robustness_smd.json --out results/smd/robustness_smd.json
 """
 from __future__ import annotations
 

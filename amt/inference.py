@@ -12,7 +12,7 @@ buffers), so nothing else has to be passed in.
 
 Thresholds are decoding choices, not part of the model. The defaults are
 the ones picked on MAESTRO validation by onset+offset F1 for each model
-family (see results/*_ci.json).
+family (see results/*/model_*_ci.json).
 """
 from __future__ import annotations
 

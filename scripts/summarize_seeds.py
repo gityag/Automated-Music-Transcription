@@ -9,9 +9,9 @@ relative to each group.
 
 Usage:
   python scripts/summarize_seeds.py \
-      --group run3=results/model_maestro_test_run3_ci.json,results/model_maestro_test_run3_s22_ci.json,results/model_maestro_test_run3_s23_ci.json \
-      --single run4=results/model_maestro_test_run4_ci.json \
-      --out results/seeds_maestro_test.json
+      --group run3=results/maestro_test/model_maestro_test_run3_ci.json,results/maestro_test/model_maestro_test_run3_s22_ci.json,results/maestro_test/model_maestro_test_run3_s23_ci.json \
+      --single run4=results/maestro_test/model_maestro_test_run4_ci.json \
+      --out results/seeds/seeds_maestro_test.json
 """
 from __future__ import annotations
 

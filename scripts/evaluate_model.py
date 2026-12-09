@@ -15,9 +15,9 @@ MAESTRO split folder or data/processed/smd.
 
 Examples:
   python scripts/evaluate_model.py --ckpt run1/best.pt \
-      --dir $CACHE/test --tune-dir $CACHE/validation --out results/model_maestro_test.json
+      --dir $CACHE/test --tune-dir $CACHE/validation --out results/maestro_test/model_maestro_test.json
   python scripts/evaluate_model.py --ckpt run1/best.pt --dir data/processed/smd \
-      --frame-thr 0.5 --out results/model_smd.json
+      --frame-thr 0.5 --out results/smd/model_smd.json
 """
 from __future__ import annotations
 

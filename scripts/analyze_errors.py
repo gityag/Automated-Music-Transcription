@@ -20,7 +20,7 @@ i.e. the same decoding as the reported results.
 Usage (SMD, on a laptop; --midi-dir enables the pedal breakdown):
   python scripts/analyze_errors.py --dir data/processed/smd --midi-dir data/smd/midi \
       --ckpt run2=models/run2_best.pt --ckpt run3=models/run3_best.pt \
-      --ckpt run4=models/run4_best.pt --out results/analysis_smd.json
+      --ckpt run4=models/run4_best.pt --out results/smd/analysis_smd.json
   (MAESTRO: --dir $CACHE/test --midi-dir $MAESTRO_ROOT, MIDI found recursively)
 """
 from __future__ import annotations
