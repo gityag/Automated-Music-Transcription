@@ -13,7 +13,7 @@ search snippets; every other paper was read through its full text.
 | System | Params | MAESTRO note / note+offset F1 | Source |
 |---|---|---|---|
 | Onsets and Frames (MAESTRO paper, no augmentation) | ~26M | 95.32 / 80.50 | [Hawthorne 2019](https://arxiv.org/abs/1810.12247), Table 5 |
-| Kong et al., regression model | 20.2M (notes) | 96.72 / 82.47 | [Kong 2021](https://doi.org/10.1109/TASLP.2021.3121991) |
+| Kong et al., regression model | 20.2M (as listed by Kwon et al. 2024, Table I) | 96.72 / 82.47 | [Kong 2021](https://doi.org/10.1109/TASLP.2021.3121991) |
 | HPPNet-tiny / -base / -sp | 151K / 820K / 1.2M | 95.82 / 83.00; 96.25 / 83.57; 97.18 / 83.80 (v3) | [Wei 2022](https://arxiv.org/abs/2208.14339) |
 | PAR / PAR_compact | 19.7M / 2.7M | 97.0 / 87.9; 95.5 / 85.0 (v3) | [Kwon 2024](https://doi.org/10.1109/TASLP.2024.3507568) |
 | hFT-Transformer | n/a | reported state of the art on MAESTRO v3 and MAPS | [Toyama 2023](https://arxiv.org/abs/2307.04305) (not read in full) |
@@ -89,10 +89,11 @@ lifts note F1 at +35 cents of synthetic detuning by 11.4 points
 
 ## 4. Classic tuning estimation
 
-- SONIC, a neural-network piano transcriber, estimated the tuning of the whole
-  piano before transcribing, so that accuracy would not change when a piano was
-  tuned away from A4 = 440 Hz
-  ([Marolt 2004](https://doi.org/10.1109/TMM.2004.827507), not read in full).
+- Pre-deep piano transcription systems estimated tuning and inharmonicity
+  parameters inside multi-pitch estimation
+  ([Benetos and Dixon 2011](https://doi.org/10.1109/JSTSP.2011.2162394), not read in full).
+  An earlier version of this review said that SONIC (Marolt 2004) estimated
+  the piano's tuning; that could not be confirmed and was removed.
 - Lerch measured tuning-frequency deviations in a classical-music database.
   He notes that 442 and 443 Hz, common orchestral references, lie 7.85 and
   11.76 cents above 440 Hz. In a small jazz key-detection test, adaptive tuning
@@ -145,13 +146,27 @@ whatever the augmentation.
    removes almost nothing the model sees. Kong's mel front end reaches 8 kHz.
 3. The detuning claim is restated with the literature above. Robustness to
    detuning has been studied (Edwards 2024) and tuning estimation is old
-   (Marolt 2004; Lerch 2006). The new parts are the sweep, the seeds, the
+   (Benetos and Dixon 2011; Lerch 2006). The new parts are the sweep, the seeds, the
    ±30-cent CQT-shift augmentation and the test-time re-centring measured
    against an oracle. On real recordings that are nearly in tune (MAPS
    ENSTDkAm and ENSTDkCl, about −5 cents), re-centring does not change note F1
    and costs up to 1.2 points of note+offset F1. The real-recording evidence
    so far therefore supports the augmentation and a correction applied only
    to clearly detuned audio, not an always-on correction.
+
+## 7. Recent robustness studies and data
+
+- [Hu et al. 2024](https://arxiv.org/abs/2406.08454) (ISMIR) re-record MAESTRO
+  pieces on a Disklavier and add reverberation and white noise; they apply no
+  pitch shift or detuning.
+- [Marták et al. 2025](https://doi.org/10.1186/s13636-025-00428-z) (not read in
+  full) separate sound and genre shifts and measure note F1 drops of 20 and 14
+  points; no tuning shift is reported.
+- Kwon et al. (2024, Table I) list Kong et al.'s model at 96.8 / 84.7 on
+  MAESTRO v3, the same as this repository's evaluation code gives it.
+- No public dataset with an out-of-tune acoustic piano and aligned MIDI was
+  found. The sets measured here (MAESTRO, MAPS, SMD; 424 recordings) all lie
+  within 12 cents of A440.
 
 ## Coverage
 

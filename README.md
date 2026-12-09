@@ -60,14 +60,16 @@ cd Automated-Music-Transcription
 pip install -e ".[train]"          # numpy, librosa, pretty_midi, mir_eval, torch, ...
 ```
 
-Download the trained checkpoint (`run4_best.pt`) from the
+Download a checkpoint from the
 [Releases page](https://github.com/gityag/Automated-Music-Transcription/releases)
-into `models/`, then:
+into `models/`: `run5_best.pt` (v1.1, trained with detuning augmentation, the
+default for the web demo) or `run4_best.pt` (v1.0). On clean audio they are
+within seed noise of each other; run5 holds up much better on detuned audio.
 
 ```bash
-python scripts/transcribe.py my_piano.wav --ckpt models/run4_best.pt --out my_piano.mid
+python scripts/transcribe.py my_piano.wav --ckpt models/run5_best.pt --out my_piano.mid
 # only part of a long file:
-python scripts/transcribe.py my_piano.mp3 --ckpt models/run4_best.pt --offset 30 --duration 20
+python scripts/transcribe.py my_piano.mp3 --ckpt models/run5_best.pt --offset 30 --duration 20
 ```
 
 Any format librosa can read works. Decoding thresholds default to the values
@@ -437,7 +439,9 @@ models/                checkpoints (not in git; see Releases)
 - Toyama et al. (2023). Automatic Piano Transcription with Hierarchical Frequency-Time Transformer. ISMIR. [arXiv:2307.04305](https://arxiv.org/abs/2307.04305)
 - Edwards et al. (2024). A Data-Driven Analysis of Robust Automatic Piano Transcription. IEEE Signal Processing Letters. [doi:10.1109/LSP.2024.3363646](https://doi.org/10.1109/LSP.2024.3363646)
 - Kwon, Jeong, Nam (2024). Towards Efficient and Real-Time Piano Transcription Using Neural Autoregressive Models. IEEE/ACM TASLP. [doi:10.1109/TASLP.2024.3507568](https://doi.org/10.1109/TASLP.2024.3507568)
-- Marolt (2004). A Connectionist Approach to Automatic Transcription of Polyphonic Piano Music. IEEE Trans. Multimedia. [doi:10.1109/TMM.2004.827507](https://doi.org/10.1109/TMM.2004.827507)
+- Benetos, Dixon (2011). Joint Multi-Pitch Detection Using Harmonic Envelope Estimation for Polyphonic Music Transcription. IEEE JSTSP. [doi:10.1109/JSTSP.2011.2162394](https://doi.org/10.1109/JSTSP.2011.2162394)
+- Hu et al. (2024). Towards Musically Informed Evaluation of Piano Transcription Models. ISMIR. [arXiv:2406.08454](https://arxiv.org/abs/2406.08454)
+- Marták, Hu, Widmer (2025). Sound and Music Biases in Deep Music Transcription Models: A Systematic Analysis. EURASIP JASMP. [doi:10.1186/s13636-025-00428-z](https://doi.org/10.1186/s13636-025-00428-z)
 - Lerch (2006). On the Requirement of Automatic Tuning Frequency Estimation. ISMIR. [doi:10.14279/depositonce-2037](https://doi.org/10.14279/depositonce-2037)
 - Emiya, Badeau, David (2010). Multipitch Estimation of Piano Sounds Using a New Probabilistic Spectral Smoothness Principle (MAPS). IEEE TASLP. [doi:10.1109/TASL.2009.2038819](https://doi.org/10.1109/TASL.2009.2038819)
 - Müller et al. (2011). Saarland Music Data (SMD). ISMIR late-breaking session.
