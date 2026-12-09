@@ -1,0 +1,2234 @@
+{
+ "system": "run5_s23",
+ "mode": "recentre",
+ "set": "maestro_validation",
+ "pedal_threshold": 64,
+ "n_pieces": 137,
+ "frame": {
+  "precision": 0.9294030882880929,
+  "recall": 0.8538726634340968,
+  "f1": 0.889402576379977
+ },
+ "note": {
+  "onset_precision": 0.9679423105520427,
+  "onset_recall": 0.888337410379876,
+  "onset_f1": 0.9254016358752714,
+  "onset_offset_precision": 0.8050974172570862,
+  "onset_offset_recall": 0.7401405048575836,
+  "onset_offset_f1": 0.7704241142357368
+ },
+ "ci": {
+  "frame_f1": {
+   "mean": 0.889402576379977,
+   "lo": 0.8832567338961461,
+   "hi": 0.8955354405851454,
+   "n": 137
+  },
+  "note_onset_f1": {
+   "mean": 0.9254016358752714,
+   "lo": 0.9167027012860341,
+   "hi": 0.9336510005885178,
+   "n": 137
+  },
+  "note_onset_offset_f1": {
+   "mean": 0.7704241142357368,
+   "lo": 0.757212989119523,
+   "hi": 0.7837460058344639,
+   "n": 137
+  }
+ },
+ "per_piece": [
+  {
+   "stem": "MIDI-Unprocessed_SMF_02_R1_2004_01-05_ORIG_MID--AUDIO_02_R1_2004_06_Track06_wav",
+   "frame": {
+    "precision": 0.9351689283428778,
+    "recall": 0.8825296540617548,
+    "f1": 0.908087092996391
+   },
+   "note": {
+    "onset_precision": 0.9510166358595195,
+    "onset_recall": 0.8712955122777307,
+    "onset_f1": 0.9094122845779938,
+    "onset_offset_precision": 0.8022181146025879,
+    "onset_offset_recall": 0.7349703640982218,
+    "onset_offset_f1": 0.7671232876712328
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_SMF_12_01_2004_01-05_ORIG_MID--AUDIO_12_R1_2004_03_Track03_wav--1",
+   "frame": {
+    "precision": 0.9150345593057868,
+    "recall": 0.8443268205708327,
+    "f1": 0.8782598379251317
+   },
+   "note": {
+    "onset_precision": 0.9950006755843804,
+    "onset_recall": 0.974460764853778,
+    "onset_f1": 0.9846236127824576,
+    "onset_offset_precision": 0.7540872855019592,
+    "onset_offset_recall": 0.7385205769485246,
+    "onset_offset_f1": 0.7462227570530818
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_SMF_13_01_2004_01-05_ORIG_MID--AUDIO_13_R1_2004_05_Track05_wav",
+   "frame": {
+    "precision": 0.8740412905172631,
+    "recall": 0.8763867677146068,
+    "f1": 0.8752124577107985
+   },
+   "note": {
+    "onset_precision": 0.9795230919244747,
+    "onset_recall": 0.9074484684240782,
+    "onset_f1": 0.9421093017307529,
+    "onset_offset_precision": 0.7841503412818013,
+    "onset_offset_recall": 0.7264515069393118,
+    "onset_offset_f1": 0.7541989939466279
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_SMF_13_01_2004_01-05_ORIG_MID--AUDIO_13_R1_2004_12_Track12_wav",
+   "frame": {
+    "precision": 0.8955691185795814,
+    "recall": 0.810872880595676,
+    "f1": 0.8511191254154935
+   },
+   "note": {
+    "onset_precision": 0.9782774390243902,
+    "onset_recall": 0.8938022284122563,
+    "onset_f1": 0.9341339155749635,
+    "onset_offset_precision": 0.7820121951219512,
+    "onset_offset_recall": 0.7144846796657381,
+    "onset_offset_f1": 0.7467248908296942
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_SMF_16_R1_2004_01-08_ORIG_MID--AUDIO_16_R1_2004_02_Track02_wav",
+   "frame": {
+    "precision": 0.8510039597168958,
+    "recall": 0.9006739978715856,
+    "f1": 0.8751347646778272
+   },
+   "note": {
+    "onset_precision": 0.935041716328963,
+    "onset_recall": 0.8894557823129252,
+    "onset_f1": 0.9116792562463685,
+    "onset_offset_precision": 0.8039332538736591,
+    "onset_offset_recall": 0.7647392290249433,
+    "onset_offset_f1": 0.7838466008134807
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_SMF_16_R1_2004_01-08_ORIG_MID--AUDIO_16_R1_2004_03_Track03_wav",
+   "frame": {
+    "precision": 0.9274727790416506,
+    "recall": 0.8970661500138389,
+    "f1": 0.9120160955603549
+   },
+   "note": {
+    "onset_precision": 0.9617453676031081,
+    "onset_recall": 0.9090395480225989,
+    "onset_f1": 0.9346500145222191,
+    "onset_offset_precision": 0.817095038852361,
+    "onset_offset_recall": 0.772316384180791,
+    "onset_offset_f1": 0.7940749346500146
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_SMF_16_R1_2004_01-08_ORIG_MID--AUDIO_16_R1_2004_04_Track04_wav",
+   "frame": {
+    "precision": 0.9148873687119956,
+    "recall": 0.8168203831086709,
+    "f1": 0.8630770985773186
+   },
+   "note": {
+    "onset_precision": 0.9639357114856919,
+    "onset_recall": 0.7761994949494949,
+    "onset_f1": 0.8599405490470362,
+    "onset_offset_precision": 0.7687181497451979,
+    "onset_offset_recall": 0.6190025252525253,
+    "onset_offset_f1": 0.6857842280118901
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_SMF_16_R1_2004_01-08_ORIG_MID--AUDIO_16_R1_2004_06_Track06_wav",
+   "frame": {
+    "precision": 0.9289929189614476,
+    "recall": 0.8408028839734746,
+    "f1": 0.8827006190865553
+   },
+   "note": {
+    "onset_precision": 0.9707112970711297,
+    "onset_recall": 0.8598382749326146,
+    "onset_f1": 0.9119170984455958,
+    "onset_offset_precision": 0.8231266641308482,
+    "onset_offset_recall": 0.72911051212938,
+    "onset_offset_f1": 0.7732713953903878
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_XP_01_R1_2004_04-05_ORIG_MID--AUDIO_01_R1_2004_05_Track05_wav",
+   "frame": {
+    "precision": 0.9338770860982517,
+    "recall": 0.9197624573519346,
+    "f1": 0.9267660334604585
+   },
+   "note": {
+    "onset_precision": 0.9625491413200911,
+    "onset_recall": 0.9048823186150554,
+    "onset_f1": 0.9328253458993383,
+    "onset_offset_precision": 0.797848127457066,
+    "onset_offset_recall": 0.7500486286714647,
+    "onset_offset_f1": 0.7732103469019451
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_XP_04_R1_2004_06_ORIG_MID--AUDIO_04_R1_2004_08_Track08_wav",
+   "frame": {
+    "precision": 0.8579760775396909,
+    "recall": 0.815814970194203,
+    "f1": 0.8363645259938839
+   },
+   "note": {
+    "onset_precision": 0.9539944047248989,
+    "onset_recall": 0.7687875751503006,
+    "onset_f1": 0.8514357053682896,
+    "onset_offset_precision": 0.733758159776189,
+    "onset_offset_recall": 0.5913076152304609,
+    "onset_offset_f1": 0.654875849632404
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_XP_09_R1_2004_01-02_ORIG_MID--AUDIO_09_R1_2004_01_Track01_wav",
+   "frame": {
+    "precision": 0.963522979668546,
+    "recall": 0.7953880328620289,
+    "f1": 0.8714194657446931
+   },
+   "note": {
+    "onset_precision": 0.9989406779661016,
+    "onset_recall": 0.9895068205666316,
+    "onset_f1": 0.9942013705851344,
+    "onset_offset_precision": 0.850635593220339,
+    "onset_offset_recall": 0.8426023084994754,
+    "onset_offset_f1": 0.8465998945703743
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_XP_10_R1_2004_01-02_ORIG_MID--AUDIO_10_R1_2004_02_Track02_wav",
+   "frame": {
+    "precision": 0.9293147039254823,
+    "recall": 0.8617533555235419,
+    "f1": 0.8942597800460013
+   },
+   "note": {
+    "onset_precision": 0.9709219858156029,
+    "onset_recall": 0.8954296459815224,
+    "onset_f1": 0.9316490153545149,
+    "onset_offset_precision": 0.8129432624113475,
+    "onset_offset_recall": 0.7497342817431117,
+    "onset_offset_f1": 0.7800603972608567
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_XP_11_R1_2004_03-04_ORIG_MID--AUDIO_11_R1_2004_04_Track04_wav",
+   "frame": {
+    "precision": 0.9043012171227823,
+    "recall": 0.818667586731602,
+    "f1": 0.8593563545018503
+   },
+   "note": {
+    "onset_precision": 0.9548786447304122,
+    "onset_recall": 0.7746795295361438,
+    "onset_f1": 0.8553917992120239,
+    "onset_offset_precision": 0.7317152630721616,
+    "onset_offset_recall": 0.5936302365534558,
+    "onset_offset_f1": 0.6554793521085657
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_XP_14_R1_2004_01-03_ORIG_MID--AUDIO_14_R1_2004_03_Track03_wav",
+   "frame": {
+    "precision": 0.9004423629177246,
+    "recall": 0.8682945568119186,
+    "f1": 0.8840763074746362
+   },
+   "note": {
+    "onset_precision": 0.9794808659074588,
+    "onset_recall": 0.9000659941548035,
+    "onset_f1": 0.9380957060037339,
+    "onset_offset_precision": 0.8120447317123217,
+    "onset_offset_recall": 0.7462053360988027,
+    "onset_offset_f1": 0.7777341063181683
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_XP_19_R1_2004_01-02_ORIG_MID--AUDIO_19_R1_2004_01_Track01_wav",
+   "frame": {
+    "precision": 0.9214282457020384,
+    "recall": 0.8063370445748035,
+    "f1": 0.8600493743083341
+   },
+   "note": {
+    "onset_precision": 0.9902439024390244,
+    "onset_recall": 0.9600630583289543,
+    "onset_f1": 0.9749199573105657,
+    "onset_offset_precision": 0.808130081300813,
+    "onset_offset_recall": 0.7834997372569626,
+    "onset_offset_f1": 0.7956243329775881
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_XP_19_R1_2004_01-02_ORIG_MID--AUDIO_19_R1_2004_03_Track03_wav",
+   "frame": {
+    "precision": 0.9141428824944213,
+    "recall": 0.7078539664533332,
+    "f1": 0.7978802988409534
+   },
+   "note": {
+    "onset_precision": 0.9639113031323464,
+    "onset_recall": 0.8867781155015197,
+    "onset_f1": 0.9237373276098273,
+    "onset_offset_precision": 0.7459813202871847,
+    "onset_offset_recall": 0.6862871171381809,
+    "onset_offset_f1": 0.7148902487289555
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_08_R1_2006_01-04_ORIG_MID--AUDIO_08_R1_2006_Disk1_02_Track02_wav",
+   "frame": {
+    "precision": 0.9148572353643483,
+    "recall": 0.8519645717516253,
+    "f1": 0.8822915243652544
+   },
+   "note": {
+    "onset_precision": 0.9882451721242653,
+    "onset_recall": 0.9494487765528368,
+    "onset_f1": 0.9684585847504114,
+    "onset_offset_precision": 0.7984886649874056,
+    "onset_offset_recall": 0.767141704759344,
+    "onset_offset_f1": 0.7825013713658805
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_09_R1_2006_01-04_ORIG_MID--AUDIO_09_R1_2006_01_Track01_wav",
+   "frame": {
+    "precision": 0.9321315376749839,
+    "recall": 0.8444677407125362,
+    "f1": 0.8861368157052667
+   },
+   "note": {
+    "onset_precision": 0.9373840445269017,
+    "onset_recall": 0.8210440788137314,
+    "onset_f1": 0.8753654574986464,
+    "onset_offset_precision": 0.7439703153988868,
+    "onset_offset_recall": 0.6516351817997156,
+    "onset_offset_f1": 0.6947482403898212
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_09_R1_2006_01-04_ORIG_MID--AUDIO_09_R1_2006_03_Track03_wav",
+   "frame": {
+    "precision": 0.9297221005499586,
+    "recall": 0.851446479559858,
+    "f1": 0.888864331340779
+   },
+   "note": {
+    "onset_precision": 0.960960960960961,
+    "onset_recall": 0.832639467110741,
+    "onset_f1": 0.8922098923771816,
+    "onset_offset_precision": 0.8269069069069069,
+    "onset_offset_recall": 0.7164862614487927,
+    "onset_offset_f1": 0.767746612390565
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_12_R1_2006_01-08_ORIG_MID--AUDIO_12_R1_2006_03_Track03_wav",
+   "frame": {
+    "precision": 0.9541888219307574,
+    "recall": 0.9240002288460438,
+    "f1": 0.938851911059439
+   },
+   "note": {
+    "onset_precision": 0.9504373177842566,
+    "onset_recall": 0.9191729323308271,
+    "onset_f1": 0.9345437171524128,
+    "onset_offset_precision": 0.7852283770651117,
+    "onset_offset_recall": 0.7593984962406015,
+    "onset_offset_f1": 0.7720974677496416
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_12_R1_2006_01-08_ORIG_MID--AUDIO_12_R1_2006_04_Track04_wav",
+   "frame": {
+    "precision": 0.8399241836822607,
+    "recall": 0.8239380673078548,
+    "f1": 0.8318543294993003
+   },
+   "note": {
+    "onset_precision": 0.969332298136646,
+    "onset_recall": 0.8682197496522949,
+    "onset_f1": 0.9159941305942774,
+    "onset_offset_precision": 0.7278726708074534,
+    "onset_offset_recall": 0.6519471488178025,
+    "onset_offset_f1": 0.6878209831254585
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_13_R1_2006_01-06_ORIG_MID--AUDIO_13_R1_2006_05_Track05_wav",
+   "frame": {
+    "precision": 0.9086779224495636,
+    "recall": 0.7899966309897115,
+    "f1": 0.8451913239489728
+   },
+   "note": {
+    "onset_precision": 0.9476909281123898,
+    "onset_recall": 0.7587651070958478,
+    "onset_f1": 0.8427698032961192,
+    "onset_offset_precision": 0.7439844567329248,
+    "onset_offset_recall": 0.5956683020222568,
+    "onset_offset_f1": 0.6616161616161617
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_14_R1_2006_01-05_ORIG_MID--AUDIO_14_R1_2006_04_Track04_wav",
+   "frame": {
+    "precision": 0.9025499701175377,
+    "recall": 0.8741413907540325,
+    "f1": 0.888118559564027
+   },
+   "note": {
+    "onset_precision": 0.9623237724842003,
+    "onset_recall": 0.8718343977097556,
+    "onset_f1": 0.9148469093009821,
+    "onset_offset_precision": 0.8023821098687409,
+    "onset_offset_recall": 0.7269323937458709,
+    "onset_offset_f1": 0.7627960716348932
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_16_R1_2006_01-04_ORIG_MID--AUDIO_16_R1_2006_01_Track01_wav",
+   "frame": {
+    "precision": 0.9523090349451548,
+    "recall": 0.8394415116589738,
+    "f1": 0.8923203482493274
+   },
+   "note": {
+    "onset_precision": 0.990685388572223,
+    "onset_recall": 0.9583109198493814,
+    "onset_f1": 0.9742292706268371,
+    "onset_offset_precision": 0.7806200472681774,
+    "onset_offset_recall": 0.7551102743410436,
+    "onset_offset_f1": 0.7676532914074783
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_17_R1_2006_01-06_ORIG_MID--AUDIO_17_R1_2006_04_Track04_wav",
+   "frame": {
+    "precision": 0.9409184527448525,
+    "recall": 0.8320779772933649,
+    "f1": 0.8831574725066573
+   },
+   "note": {
+    "onset_precision": 0.9623247663551402,
+    "onset_recall": 0.819855685493904,
+    "onset_f1": 0.8853956737874513,
+    "onset_offset_precision": 0.7736565420560748,
+    "onset_offset_recall": 0.6591191838765862,
+    "onset_offset_f1": 0.7118097541313986
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_19_R1_2006_01-07_ORIG_MID--AUDIO_19_R1_2006_03_Track03_wav",
+   "frame": {
+    "precision": 0.913409973204857,
+    "recall": 0.8731837263316347,
+    "f1": 0.8928439905261234
+   },
+   "note": {
+    "onset_precision": 0.9712544802867383,
+    "onset_recall": 0.8810065673970999,
+    "onset_f1": 0.9239319444918,
+    "onset_offset_precision": 0.8141935483870968,
+    "onset_offset_recall": 0.7385395669419338,
+    "onset_offset_f1": 0.7745235091547614
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_19_R1_2006_01-07_ORIG_MID--AUDIO_19_R1_2006_06_Track06_wav",
+   "frame": {
+    "precision": 0.9486212009289423,
+    "recall": 0.936438655118325,
+    "f1": 0.9424905620528525
+   },
+   "note": {
+    "onset_precision": 0.9832775919732442,
+    "onset_recall": 0.9671052631578947,
+    "onset_f1": 0.9751243781094527,
+    "onset_offset_precision": 0.8812709030100334,
+    "onset_offset_recall": 0.8667763157894737,
+    "onset_offset_f1": 0.8739635157545605
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_19_R1_2006_01-07_ORIG_MID--AUDIO_19_R1_2006_07_Track07_wav",
+   "frame": {
+    "precision": 0.9014644150350882,
+    "recall": 0.8193627308207607,
+    "f1": 0.858455012892693
+   },
+   "note": {
+    "onset_precision": 0.9476256983240223,
+    "onset_recall": 0.794031597425395,
+    "onset_f1": 0.8640560331104744,
+    "onset_offset_precision": 0.7455772811918063,
+    "onset_offset_recall": 0.6247318119758143,
+    "onset_offset_f1": 0.6798259577629205
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_22_R1_2006_01-04_ORIG_MID--AUDIO_22_R1_2006_02_Track02_wav",
+   "frame": {
+    "precision": 0.9425928809139209,
+    "recall": 0.8811692948662552,
+    "f1": 0.9108467268936108
+   },
+   "note": {
+    "onset_precision": 0.9614648462421845,
+    "onset_recall": 0.9154416231320617,
+    "onset_f1": 0.9378889718695544,
+    "onset_offset_precision": 0.8272298073242312,
+    "onset_offset_recall": 0.7876321224638562,
+    "onset_offset_f1": 0.8069454817027634
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_23_R1_2006_01-05_ORIG_MID--AUDIO_23_R1_2006_02_Track02_wav",
+   "frame": {
+    "precision": 0.9066610448341146,
+    "recall": 0.8295788072256347,
+    "f1": 0.866408851564074
+   },
+   "note": {
+    "onset_precision": 0.9901347783798805,
+    "onset_recall": 0.9422186962845431,
+    "onset_f1": 0.9655826558265582,
+    "onset_offset_precision": 0.795331388078366,
+    "onset_offset_recall": 0.7568425228084094,
+    "onset_offset_f1": 0.7756097560975609
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_02_R1_2008_01-05_ORIG_MID--AUDIO_02_R1_2008_wav--3",
+   "frame": {
+    "precision": 0.894969003338102,
+    "recall": 0.7191990802835793,
+    "f1": 0.7975140762774885
+   },
+   "note": {
+    "onset_precision": 0.9726618705035971,
+    "onset_recall": 0.8355995055624228,
+    "onset_f1": 0.8989361702127658,
+    "onset_offset_precision": 0.8877697841726618,
+    "onset_offset_recall": 0.7626699629171817,
+    "onset_offset_f1": 0.8204787234042553
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_04_R3_2008_01-07_ORIG_MID--AUDIO_04_R3_2008_wav--2",
+   "frame": {
+    "precision": 0.8768849520194032,
+    "recall": 0.8022672455378679,
+    "f1": 0.8379181781539702
+   },
+   "note": {
+    "onset_precision": 0.9458041958041958,
+    "onset_recall": 0.85062893081761,
+    "onset_f1": 0.8956953642384106,
+    "onset_offset_precision": 0.7902097902097902,
+    "onset_offset_recall": 0.710691823899371,
+    "onset_offset_f1": 0.7483443708609272
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_05_R1_2008_01-04_ORIG_MID--AUDIO_05_R1_2008_wav--1",
+   "frame": {
+    "precision": 0.9160187446373177,
+    "recall": 0.8516463960923405,
+    "f1": 0.8826604594367703
+   },
+   "note": {
+    "onset_precision": 0.993085566119274,
+    "onset_recall": 0.9871134020618557,
+    "onset_f1": 0.9900904782421371,
+    "onset_offset_precision": 0.6879861711322386,
+    "onset_offset_recall": 0.6838487972508591,
+    "onset_offset_f1": 0.6859112451529513
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_07_R1_2008_01-04_ORIG_MID--AUDIO_07_R1_2008_wav--2",
+   "frame": {
+    "precision": 0.9321885076001842,
+    "recall": 0.8703148728010643,
+    "f1": 0.9001897374950482
+   },
+   "note": {
+    "onset_precision": 0.9681686647374949,
+    "onset_recall": 0.89117199391172,
+    "onset_f1": 0.9280760848028533,
+    "onset_offset_precision": 0.7928896238114923,
+    "onset_offset_recall": 0.7298325722983258,
+    "onset_offset_f1": 0.7600554785020806
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_07_R1_2008_01-04_ORIG_MID--AUDIO_07_R1_2008_wav--3",
+   "frame": {
+    "precision": 0.9026404507093242,
+    "recall": 0.79022535043875,
+    "f1": 0.8427004266944558
+   },
+   "note": {
+    "onset_precision": 0.8674457429048414,
+    "onset_recall": 0.6201957507758414,
+    "onset_f1": 0.7232739420935411,
+    "onset_offset_precision": 0.6380634390651085,
+    "onset_offset_recall": 0.45619479589400813,
+    "onset_offset_f1": 0.5320155902004454
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_07_R2_2008_01-05_ORIG_MID--AUDIO_07_R2_2008_wav--2",
+   "frame": {
+    "precision": 0.9635057892422688,
+    "recall": 0.9017832647462277,
+    "f1": 0.9316233260114788
+   },
+   "note": {
+    "onset_precision": 0.9736842105263158,
+    "onset_recall": 0.9449901768172888,
+    "onset_f1": 0.9591226321036891,
+    "onset_offset_precision": 0.8562753036437247,
+    "onset_offset_recall": 0.831041257367387,
+    "onset_offset_f1": 0.8434695912263209
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_07_R2_2008_01-05_ORIG_MID--AUDIO_07_R2_2008_wav--3",
+   "frame": {
+    "precision": 0.8975431259801359,
+    "recall": 0.7992242048099302,
+    "f1": 0.8455351280367696
+   },
+   "note": {
+    "onset_precision": 0.9230769230769231,
+    "onset_recall": 0.860813704496788,
+    "onset_f1": 0.8908587257617727,
+    "onset_offset_precision": 0.7135476463834672,
+    "onset_offset_recall": 0.6654175588865097,
+    "onset_offset_f1": 0.6886426592797784
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_09_R1_2008_01-05_ORIG_MID--AUDIO_09_R1_2008_wav--4",
+   "frame": {
+    "precision": 0.8806856299476721,
+    "recall": 0.7560399689002794,
+    "f1": 0.8136165729248982
+   },
+   "note": {
+    "onset_precision": 0.9371187236039418,
+    "onset_recall": 0.7794691647150663,
+    "onset_f1": 0.851054762412103,
+    "onset_offset_precision": 0.7724073205068043,
+    "onset_offset_recall": 0.6424668227946917,
+    "onset_offset_f1": 0.701470274877477
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_09_R2_2008_01-05_ORIG_MID--AUDIO_09_R2_2008_wav--5",
+   "frame": {
+    "precision": 0.9123230197343246,
+    "recall": 0.7900691761002195,
+    "f1": 0.8468063919729302
+   },
+   "note": {
+    "onset_precision": 0.9549611734253667,
+    "onset_recall": 0.7937464142283419,
+    "onset_f1": 0.8669225346596694,
+    "onset_offset_precision": 0.7789473684210526,
+    "onset_offset_recall": 0.6474469305794607,
+    "onset_offset_f1": 0.7071355839273126
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_09_R3_2008_01-07_ORIG_MID--AUDIO_09_R3_2008_wav--7",
+   "frame": {
+    "precision": 0.8935733885331921,
+    "recall": 0.7397125983310618,
+    "f1": 0.8093959029188869
+   },
+   "note": {
+    "onset_precision": 0.9159844894442051,
+    "onset_recall": 0.7607801037752728,
+    "onset_f1": 0.8311992962564754,
+    "onset_offset_precision": 0.7315812149935372,
+    "onset_offset_recall": 0.6076221148684917,
+    "onset_offset_f1": 0.6638647248558303
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_12_R1_2008_01-04_ORIG_MID--AUDIO_12_R1_2008_wav--3",
+   "frame": {
+    "precision": 0.8848625833373304,
+    "recall": 0.7717745983935743,
+    "f1": 0.8244586955064465
+   },
+   "note": {
+    "onset_precision": 0.9277334584702018,
+    "onset_recall": 0.7923847695390781,
+    "onset_f1": 0.8547341115434501,
+    "onset_offset_precision": 0.7292351008916002,
+    "onset_offset_recall": 0.6228456913827656,
+    "onset_offset_f1": 0.6718547341115435
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_14_R1_2008_01-05_ORIG_MID--AUDIO_14_R1_2008_wav--4",
+   "frame": {
+    "precision": 0.9161717900947058,
+    "recall": 0.9348773194447195,
+    "f1": 0.9254300416564568
+   },
+   "note": {
+    "onset_precision": 0.9714805825242718,
+    "onset_recall": 0.9265046296296297,
+    "onset_f1": 0.9484597156398105,
+    "onset_offset_precision": 0.8137135922330098,
+    "onset_offset_recall": 0.7760416666666666,
+    "onset_offset_f1": 0.7944312796208531
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_15_R2_2008_01-04_ORIG_MID--AUDIO_15_R2_2008_wav--2",
+   "frame": {
+    "precision": 0.9265719073924648,
+    "recall": 0.851665905979005,
+    "f1": 0.8875412467671453
+   },
+   "note": {
+    "onset_precision": 0.9803921568627451,
+    "onset_recall": 0.9187620889748549,
+    "onset_f1": 0.9485771342985522,
+    "onset_offset_precision": 0.8534571723426213,
+    "onset_offset_recall": 0.7998065764023211,
+    "onset_offset_f1": 0.8257613579630555
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_15_R2_2008_01-04_ORIG_MID--AUDIO_15_R2_2008_wav--4",
+   "frame": {
+    "precision": 0.9013697168411148,
+    "recall": 0.8421808722764021,
+    "f1": 0.870770643663404
+   },
+   "note": {
+    "onset_precision": 0.8883075523202911,
+    "onset_recall": 0.7961264016309888,
+    "onset_f1": 0.8396946564885495,
+    "onset_offset_precision": 0.6803912647861693,
+    "onset_offset_recall": 0.6097859327217126,
+    "onset_offset_f1": 0.6431566498225997
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_16_R1_2008_01-04_ORIG_MID--AUDIO_16_R1_2008_wav--3",
+   "frame": {
+    "precision": 0.8896242190950968,
+    "recall": 0.8802163410884173,
+    "f1": 0.8848952755318606
+   },
+   "note": {
+    "onset_precision": 0.9283594743535396,
+    "onset_recall": 0.7523187907935417,
+    "onset_f1": 0.8311195445920303,
+    "onset_offset_precision": 0.6875794828317083,
+    "onset_offset_recall": 0.5571968395740295,
+    "onset_offset_f1": 0.6155597722960151
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_17_R1_2008_01-04_ORIG_MID--AUDIO_17_R1_2008_wav--1",
+   "frame": {
+    "precision": 0.893382887614123,
+    "recall": 0.799765655513605,
+    "f1": 0.8439861388859207
+   },
+   "note": {
+    "onset_precision": 0.9919719016557953,
+    "onset_recall": 0.971976401179941,
+    "onset_f1": 0.9818723615594735,
+    "onset_offset_precision": 0.6713497240341194,
+    "onset_offset_recall": 0.6578171091445427,
+    "onset_offset_f1": 0.6645145269431338
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_02_R1_2009_03-06_ORIG_MID--AUDIO_02_R1_2009_02_R1_2009_05_WAV",
+   "frame": {
+    "precision": 0.9199212579288891,
+    "recall": 0.8062794883537644,
+    "f1": 0.8593596576364885
+   },
+   "note": {
+    "onset_precision": 0.9038031319910514,
+    "onset_recall": 0.7142857142857143,
+    "onset_f1": 0.7979458818882086,
+    "onset_offset_precision": 0.6841163310961969,
+    "onset_offset_recall": 0.5406647807637907,
+    "onset_offset_f1": 0.603989729409441
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_04_R1_2009_04-06_ORIG_MID--AUDIO_04_R1_2009_04_R1_2009_04_WAV",
+   "frame": {
+    "precision": 0.8888366019223303,
+    "recall": 0.8515779981965735,
+    "f1": 0.8698084860206883
+   },
+   "note": {
+    "onset_precision": 0.9734375,
+    "onset_recall": 0.9521141110545084,
+    "onset_f1": 0.9626577388617048,
+    "onset_offset_precision": 0.7473958333333334,
+    "onset_offset_recall": 0.7310239429444727,
+    "onset_offset_f1": 0.7391192377028071
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_06_R1_2009_03-07_ORIG_MID--AUDIO_06_R1_2009_06_R1_2009_05_WAV",
+   "frame": {
+    "precision": 0.9573479623297741,
+    "recall": 0.8919815899057578,
+    "f1": 0.9235095567468566
+   },
+   "note": {
+    "onset_precision": 0.9685420447670902,
+    "onset_recall": 0.9117312072892938,
+    "onset_f1": 0.9392783807568201,
+    "onset_offset_precision": 0.838475499092559,
+    "onset_offset_recall": 0.7892938496583144,
+    "onset_offset_f1": 0.8131416837782341
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_06_R1_2009_03-07_ORIG_MID--AUDIO_06_R1_2009_06_R1_2009_06_WAV",
+   "frame": {
+    "precision": 0.9274050583379553,
+    "recall": 0.8277910568340233,
+    "f1": 0.8747713223824838
+   },
+   "note": {
+    "onset_precision": 0.9487642071080642,
+    "onset_recall": 0.8158547936704933,
+    "onset_f1": 0.8773041955125531,
+    "onset_offset_precision": 0.7580732455349088,
+    "onset_offset_recall": 0.6518771331058021,
+    "onset_offset_f1": 0.7009758945700224
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_07_R1_2009_01-03_ORIG_MID--AUDIO_07_R1_2009_07_R1_2009_02_WAV",
+   "frame": {
+    "precision": 0.9128986168110655,
+    "recall": 0.8676224156063285,
+    "f1": 0.8896848604432752
+   },
+   "note": {
+    "onset_precision": 0.9649168853893263,
+    "onset_recall": 0.8966666666666666,
+    "onset_f1": 0.9295406658238516,
+    "onset_offset_precision": 0.7866141732283465,
+    "onset_offset_recall": 0.7309756097560975,
+    "onset_offset_f1": 0.7577749683944374
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_07_R1_2009_04-05_ORIG_MID--AUDIO_07_R1_2009_07_R1_2009_04_WAV",
+   "frame": {
+    "precision": 0.914539319694805,
+    "recall": 0.9200151676391081,
+    "f1": 0.9172690714074472
+   },
+   "note": {
+    "onset_precision": 0.9595070422535211,
+    "onset_recall": 0.9260832625318607,
+    "onset_f1": 0.9424989191526156,
+    "onset_offset_precision": 0.8067781690140845,
+    "onset_offset_recall": 0.7786745964316057,
+    "onset_offset_f1": 0.7924773022049286
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_08_R1_2009_01-04_ORIG_MID--AUDIO_08_R1_2009_08_R1_2009_02_WAV",
+   "frame": {
+    "precision": 0.977749799702415,
+    "recall": 0.9222614078019289,
+    "f1": 0.9491953554695457
+   },
+   "note": {
+    "onset_precision": 0.9672213817448311,
+    "onset_recall": 0.9365234375,
+    "onset_f1": 0.9516249069709749,
+    "onset_offset_precision": 0.848209783156833,
+    "onset_offset_recall": 0.8212890625,
+    "onset_offset_f1": 0.8345323741007193
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_09_R1_2009_05-06_ORIG_MID--AUDIO_09_R1_2009_09_R1_2009_05_WAV",
+   "frame": {
+    "precision": 0.9079346351247713,
+    "recall": 0.8346421164976094,
+    "f1": 0.8697470396026957
+   },
+   "note": {
+    "onset_precision": 0.9738396624472574,
+    "onset_recall": 0.8561889452207246,
+    "onset_f1": 0.9112324800947554,
+    "onset_offset_precision": 0.7952883263009846,
+    "onset_offset_recall": 0.6992086064053419,
+    "onset_offset_f1": 0.7441600315851813
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_11_R1_2009_06-09_ORIG_MID--AUDIO_11_R1_2009_11_R1_2009_06_WAV",
+   "frame": {
+    "precision": 0.9738788329055789,
+    "recall": 0.8026636235857327,
+    "f1": 0.8800207505282993
+   },
+   "note": {
+    "onset_precision": 0.9683751363140676,
+    "onset_recall": 0.844106463878327,
+    "onset_f1": 0.9019807008633824,
+    "onset_offset_precision": 0.7459105779716467,
+    "onset_offset_recall": 0.6501901140684411,
+    "onset_offset_f1": 0.6947689182326054
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_12_R1_2009_03-05_ORIG_MID--AUDIO_12_R1_2009_12_R1_2009_05_WAV",
+   "frame": {
+    "precision": 0.9236436480064371,
+    "recall": 0.8342468242312293,
+    "f1": 0.8766721160845335
+   },
+   "note": {
+    "onset_precision": 0.9490377213240955,
+    "onset_recall": 0.8176150683114471,
+    "onset_f1": 0.8784380789511187,
+    "onset_offset_precision": 0.780292532717475,
+    "onset_offset_recall": 0.6722376973073352,
+    "onset_offset_f1": 0.7222459740629898
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_16_R1_2009_01-02_ORIG_MID--AUDIO_16_R1_2009_16_R1_2009_01_WAV",
+   "frame": {
+    "precision": 0.9223169325972214,
+    "recall": 0.8708644457619789,
+    "f1": 0.8958525155532508
+   },
+   "note": {
+    "onset_precision": 0.9669076025428895,
+    "onset_recall": 0.9027563216521668,
+    "onset_f1": 0.9337313934908754,
+    "onset_offset_precision": 0.8000522511538797,
+    "onset_offset_recall": 0.7469712984795512,
+    "onset_offset_f1": 0.7726011269026996
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_16_R1_2009_03-06_ORIG_MID--AUDIO_16_R1_2009_16_R1_2009_03_WAV",
+   "frame": {
+    "precision": 0.8895557264677081,
+    "recall": 0.8084859319016952,
+    "f1": 0.8470855670082462
+   },
+   "note": {
+    "onset_precision": 0.9501859573988505,
+    "onset_recall": 0.7607146079581341,
+    "onset_f1": 0.8449589096011225,
+    "onset_offset_precision": 0.7778654344641046,
+    "onset_offset_recall": 0.6227555715961383,
+    "onset_offset_f1": 0.6917217879334536
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_16_R2_2009_01_ORIG_MID--AUDIO_16_R2_2009_16_R2_2009_03_WAV",
+   "frame": {
+    "precision": 0.9409854539523436,
+    "recall": 0.8790951530011497,
+    "f1": 0.908988039819523
+   },
+   "note": {
+    "onset_precision": 0.9742268041237113,
+    "onset_recall": 0.9020044543429844,
+    "onset_f1": 0.9367255906162233,
+    "onset_offset_precision": 0.8587628865979381,
+    "onset_offset_recall": 0.7951002227171492,
+    "onset_offset_f1": 0.8257062613580043
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_01_R1_2011_MID--AUDIO_R1-D1_06_Track06_wav",
+   "frame": {
+    "precision": 0.9571913576232163,
+    "recall": 0.8299609753896822,
+    "f1": 0.8890472939911441
+   },
+   "note": {
+    "onset_precision": 0.9632985953783416,
+    "onset_recall": 0.8358561037939847,
+    "onset_f1": 0.8950636775076307,
+    "onset_offset_precision": 0.8266878115088355,
+    "onset_offset_recall": 0.7173186553961077,
+    "onset_offset_f1": 0.7681296705609937
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_02_R2_2011_MID--AUDIO_R2-D1_03_Track03_wav",
+   "frame": {
+    "precision": 0.9193591797500801,
+    "recall": 0.8959009841634611,
+    "f1": 0.9074785094849234
+   },
+   "note": {
+    "onset_precision": 0.9716410971641097,
+    "onset_recall": 0.9211106214191274,
+    "onset_f1": 0.9457013574660634,
+    "onset_offset_precision": 0.7842863784286378,
+    "onset_offset_recall": 0.743499338915822,
+    "onset_offset_f1": 0.7633484162895928
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_03_R1_2011_MID--AUDIO_R1-D1_19_Track19_wav",
+   "frame": {
+    "precision": 0.9232551322954128,
+    "recall": 0.835097433387378,
+    "f1": 0.8769663222144884
+   },
+   "note": {
+    "onset_precision": 0.969721767594108,
+    "onset_recall": 0.8172413793103448,
+    "onset_f1": 0.8869760479041917,
+    "onset_offset_precision": 0.8067103109656301,
+    "onset_offset_recall": 0.6798620689655173,
+    "onset_offset_f1": 0.737874251497006
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_03_R3_2011_MID--AUDIO_R3-D1_03_Track03_wav",
+   "frame": {
+    "precision": 0.9451505522771978,
+    "recall": 0.7534073091303823,
+    "f1": 0.8384563758389263
+   },
+   "note": {
+    "onset_precision": 0.9964209019327129,
+    "onset_recall": 0.9653259361997226,
+    "onset_f1": 0.9806269813314547,
+    "onset_offset_precision": 0.8518253400143164,
+    "onset_offset_recall": 0.8252427184466019,
+    "onset_offset_f1": 0.8383233532934132
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_06_R3_2011_MID--AUDIO_R3-D3_05_Track05_wav",
+   "frame": {
+    "precision": 0.9666954409491498,
+    "recall": 0.8510029159671291,
+    "f1": 0.9051673903644806
+   },
+   "note": {
+    "onset_precision": 0.9726962457337884,
+    "onset_recall": 0.9512683578104139,
+    "onset_f1": 0.961862976712791,
+    "onset_offset_precision": 0.8334470989761092,
+    "onset_offset_recall": 0.815086782376502,
+    "onset_offset_f1": 0.8241646979412757
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_07_R1_2011_MID--AUDIO_R1-D3_05_Track05_wav",
+   "frame": {
+    "precision": 0.9442776603241719,
+    "recall": 0.8501069033555599,
+    "f1": 0.8947212029954694
+   },
+   "note": {
+    "onset_precision": 0.9745296007342817,
+    "onset_recall": 0.8800248653128885,
+    "onset_f1": 0.9248693379790941,
+    "onset_offset_precision": 0.8201009637448371,
+    "onset_offset_recall": 0.740571902196436,
+    "onset_offset_f1": 0.7783101045296166
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_10_R1_2011_MID--AUDIO_R1-D4_05_Track05_wav",
+   "frame": {
+    "precision": 0.9492518478456824,
+    "recall": 0.8938068588706469,
+    "f1": 0.920695373737429
+   },
+   "note": {
+    "onset_precision": 0.9742089293454703,
+    "onset_recall": 0.8813725490196078,
+    "onset_f1": 0.925468396129298,
+    "onset_offset_precision": 0.85283918508886,
+    "onset_offset_recall": 0.7715686274509804,
+    "onset_offset_f1": 0.8101708873790405
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_12_R2_2011_MID--AUDIO_R2-D4_02_Track02_wav",
+   "frame": {
+    "precision": 0.9523963418826927,
+    "recall": 0.8954653598489747,
+    "f1": 0.9230538543048123
+   },
+   "note": {
+    "onset_precision": 0.9827373612823674,
+    "onset_recall": 0.9176741508347726,
+    "onset_f1": 0.9490919916641858,
+    "onset_offset_precision": 0.843403205918619,
+    "onset_offset_recall": 0.7875647668393783,
+    "onset_offset_f1": 0.8145281333730277
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_12_R3_2011_MID--AUDIO_R3-D4_02_Track02_wav",
+   "frame": {
+    "precision": 0.8822836529613134,
+    "recall": 0.8989611071522334,
+    "f1": 0.8905443061489875
+   },
+   "note": {
+    "onset_precision": 0.9719264278799613,
+    "onset_recall": 0.946277097078228,
+    "onset_f1": 0.9589302769818528,
+    "onset_offset_precision": 0.7860600193610843,
+    "onset_offset_recall": 0.765315739868049,
+    "onset_offset_f1": 0.7755491881566381
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_14_R1_2011_MID--AUDIO_R1-D6_02_Track02_wav",
+   "frame": {
+    "precision": 0.9455765138673495,
+    "recall": 0.81205476057734,
+    "f1": 0.8737440221285389
+   },
+   "note": {
+    "onset_precision": 0.9973333333333333,
+    "onset_recall": 0.9795704557359874,
+    "onset_f1": 0.9883720930232558,
+    "onset_offset_precision": 0.8373333333333334,
+    "onset_offset_recall": 0.822420115243583,
+    "onset_offset_f1": 0.8298097251585624
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_16_R1_2011_MID--AUDIO_R1-D6_15_Track15_wav",
+   "frame": {
+    "precision": 0.9277926269605123,
+    "recall": 0.8604703373182915,
+    "f1": 0.8928642494188218
+   },
+   "note": {
+    "onset_precision": 0.9742587910825098,
+    "onset_recall": 0.8626373626373627,
+    "onset_f1": 0.915056664867782,
+    "onset_offset_precision": 0.8248678464720753,
+    "onset_offset_recall": 0.7303622303622304,
+    "onset_offset_f1": 0.7747436589314625
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_21_R1_2011_MID--AUDIO_R1-D8_10_Track10_wav",
+   "frame": {
+    "precision": 0.8900597810966879,
+    "recall": 0.8100151913742636,
+    "f1": 0.8481531174730443
+   },
+   "note": {
+    "onset_precision": 0.9718410520297313,
+    "onset_recall": 0.8323947110675808,
+    "onset_f1": 0.8967290952255341,
+    "onset_offset_precision": 0.7905946255002859,
+    "onset_offset_recall": 0.6771547502448579,
+    "onset_offset_f1": 0.729490899498813
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_23_R1_2011_MID--AUDIO_R1-D9_05_Track05_wav",
+   "frame": {
+    "precision": 0.9099403473578631,
+    "recall": 0.7527238585995327,
+    "f1": 0.8238991456055446
+   },
+   "note": {
+    "onset_precision": 0.949278734295021,
+    "onset_recall": 0.7922330097087379,
+    "onset_f1": 0.8636748518204911,
+    "onset_offset_precision": 0.7682643089809214,
+    "onset_offset_recall": 0.6411650485436893,
+    "onset_offset_f1": 0.6989839119390346
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_23_R3_2011_MID--AUDIO_R3-D8_03_Track03_wav",
+   "frame": {
+    "precision": 0.9592758377940415,
+    "recall": 0.9119619158258937,
+    "f1": 0.9350207146556189
+   },
+   "note": {
+    "onset_precision": 0.9499478623566214,
+    "onset_recall": 0.964021164021164,
+    "onset_f1": 0.9569327731092435,
+    "onset_offset_precision": 0.821689259645464,
+    "onset_offset_recall": 0.8338624338624339,
+    "onset_offset_f1": 0.8277310924369748
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_25_R3_2011_MID--AUDIO_R3-D9_05_Track05_wav",
+   "frame": {
+    "precision": 0.9599533012489396,
+    "recall": 0.9444765808349586,
+    "f1": 0.9521520537503176
+   },
+   "note": {
+    "onset_precision": 0.9732246798603027,
+    "onset_recall": 0.9743589743589743,
+    "onset_f1": 0.9737914967967386,
+    "onset_offset_precision": 0.8480791618160652,
+    "onset_offset_recall": 0.8490675990675991,
+    "onset_offset_f1": 0.8485730926033781
+   }
+  },
+  {
+   "stem": "ORIG-MIDI_01_7_6_13_Group__MID--AUDIO_01_R1_2013_wav--3",
+   "frame": {
+    "precision": 0.9104702736196719,
+    "recall": 0.8748012189294415,
+    "f1": 0.8922794191086875
+   },
+   "note": {
+    "onset_precision": 0.9426546391752577,
+    "onset_recall": 0.8355225585379783,
+    "onset_f1": 0.8858613381774145,
+    "onset_offset_precision": 0.759020618556701,
+    "onset_offset_recall": 0.6727584237578527,
+    "onset_offset_f1": 0.7132909476233726
+   }
+  },
+  {
+   "stem": "ORIG-MIDI_01_7_6_13_Group__MID--AUDIO_03_R1_2013_wav--4",
+   "frame": {
+    "precision": 0.920537956638317,
+    "recall": 0.8482651446970502,
+    "f1": 0.8829250269828386
+   },
+   "note": {
+    "onset_precision": 0.9380511463844797,
+    "onset_recall": 0.7598214285714285,
+    "onset_f1": 0.8395816890292028,
+    "onset_offset_precision": 0.7552910052910053,
+    "onset_offset_recall": 0.6117857142857143,
+    "onset_offset_f1": 0.6760063141278612
+   }
+  },
+  {
+   "stem": "ORIG-MIDI_01_7_7_13_Group__MID--AUDIO_14_R1_2013_wav--1",
+   "frame": {
+    "precision": 0.971830985915493,
+    "recall": 0.8657882074249547,
+    "f1": 0.9157499119132443
+   },
+   "note": {
+    "onset_precision": 0.9983853606027987,
+    "onset_recall": 0.9742647058823529,
+    "onset_f1": 0.9861775651249336,
+    "onset_offset_precision": 0.9397201291711518,
+    "onset_offset_recall": 0.917016806722689,
+    "onset_offset_f1": 0.9282296650717704
+   }
+  },
+  {
+   "stem": "ORIG-MIDI_01_7_8_13_Group__MID--AUDIO_02_R2_2013_wav--5",
+   "frame": {
+    "precision": 0.9123565844248147,
+    "recall": 0.7951753920215213,
+    "f1": 0.8497451464344141
+   },
+   "note": {
+    "onset_precision": 0.9670840064620355,
+    "onset_recall": 0.8097734190057491,
+    "onset_f1": 0.8814651205595434,
+    "onset_offset_precision": 0.8144184168012925,
+    "onset_offset_recall": 0.6819411565776125,
+    "onset_offset_f1": 0.7423154794772686
+   }
+  },
+  {
+   "stem": "ORIG-MIDI_02_7_6_13_Group__MID--AUDIO_06_R1_2013_wav--2",
+   "frame": {
+    "precision": 0.9671644985248483,
+    "recall": 0.8798726132365416,
+    "f1": 0.9214558270950453
+   },
+   "note": {
+    "onset_precision": 0.9952586206896552,
+    "onset_recall": 0.9871740059854639,
+    "onset_f1": 0.9911998282893325,
+    "onset_offset_precision": 0.8737068965517242,
+    "onset_offset_recall": 0.8666096622488243,
+    "onset_offset_f1": 0.8701438076840524
+   }
+  },
+  {
+   "stem": "ORIG-MIDI_02_7_6_13_Group__MID--AUDIO_06_R1_2013_wav--4",
+   "frame": {
+    "precision": 0.912254911140658,
+    "recall": 0.8846223691139884,
+    "f1": 0.8982261722567441
+   },
+   "note": {
+    "onset_precision": 0.979867307252345,
+    "onset_recall": 0.8796467447114397,
+    "onset_f1": 0.9270562770562771,
+    "onset_offset_precision": 0.8526652939830702,
+    "onset_offset_recall": 0.7654549188745122,
+    "onset_offset_f1": 0.8067099567099566
+   }
+  },
+  {
+   "stem": "ORIG-MIDI_02_7_8_13_Group__MID--AUDIO_14_R2_2013_wav--4",
+   "frame": {
+    "precision": 0.8746623446785521,
+    "recall": 0.8175618339606533,
+    "f1": 0.8451487215916735
+   },
+   "note": {
+    "onset_precision": 0.9444899631298648,
+    "onset_recall": 0.7472046669907633,
+    "onset_f1": 0.8343436171175246,
+    "onset_offset_precision": 0.7722244981564932,
+    "onset_offset_recall": 0.6109220547723222,
+    "onset_offset_f1": 0.6821677372659007
+   }
+  },
+  {
+   "stem": "ORIG-MIDI_03_7_10_13_Group_MID--AUDIO_15_R3_2013_wav--2",
+   "frame": {
+    "precision": 0.9616678608143049,
+    "recall": 0.9268611232041793,
+    "f1": 0.9439437373389902
+   },
+   "note": {
+    "onset_precision": 0.9774193548387097,
+    "onset_recall": 0.9388071262587142,
+    "onset_f1": 0.9577242196760174,
+    "onset_offset_precision": 0.8842741935483871,
+    "onset_offset_recall": 0.8493415956622773,
+    "onset_offset_f1": 0.866455946266298
+   }
+  },
+  {
+   "stem": "ORIG-MIDI_03_7_6_13_Group__MID--AUDIO_10_R1_2013_wav--4",
+   "frame": {
+    "precision": 0.9558192911284983,
+    "recall": 0.82710334967093,
+    "f1": 0.886815074621524
+   },
+   "note": {
+    "onset_precision": 0.9683998207082026,
+    "onset_recall": 0.8702920443101712,
+    "onset_f1": 0.916728545666702,
+    "onset_offset_precision": 0.8325862841774989,
+    "onset_offset_recall": 0.7482376636455186,
+    "onset_offset_f1": 0.788161663307521
+   }
+  },
+  {
+   "stem": "ORIG-MIDI_03_7_8_13_Group__MID--AUDIO_18_R2_2013_wav--3",
+   "frame": {
+    "precision": 0.978602152669032,
+    "recall": 0.9406401829094027,
+    "f1": 0.9592457302737676
+   },
+   "note": {
+    "onset_precision": 0.986100950987564,
+    "onset_recall": 0.953998584571833,
+    "onset_f1": 0.9697841726618706,
+    "onset_offset_precision": 0.9114850036576445,
+    "onset_offset_recall": 0.8818117480537863,
+    "onset_offset_f1": 0.8964028776978418
+   }
+  },
+  {
+   "stem": "MIDI-UNPROCESSED_01-03_R1_2014_MID--AUDIO_01_R1_2014_wav--5",
+   "frame": {
+    "precision": 0.950908273958534,
+    "recall": 0.9168337665552667,
+    "f1": 0.9335601978762958
+   },
+   "note": {
+    "onset_precision": 0.9841646872525732,
+    "onset_recall": 0.9768172888015717,
+    "onset_f1": 0.9804772234273318,
+    "onset_offset_precision": 0.8665874901029296,
+    "onset_offset_recall": 0.8601178781925344,
+    "onset_offset_f1": 0.8633405639913233
+   }
+  },
+  {
+   "stem": "MIDI-UNPROCESSED_01-03_R1_2014_MID--AUDIO_02_R1_2014_wav--1",
+   "frame": {
+    "precision": 0.9305194805194805,
+    "recall": 0.8227035490605428,
+    "f1": 0.8732963988919668
+   },
+   "note": {
+    "onset_precision": 0.9841740850642928,
+    "onset_recall": 0.9783677482792527,
+    "onset_f1": 0.9812623274161735,
+    "onset_offset_precision": 0.7408506429277942,
+    "onset_offset_recall": 0.7364798426745329,
+    "onset_offset_f1": 0.7386587771203156
+   }
+  },
+  {
+   "stem": "MIDI-UNPROCESSED_01-03_R1_2014_MID--AUDIO_03_R1_2014_wav--2",
+   "frame": {
+    "precision": 0.9227065382665991,
+    "recall": 0.8199757903330237,
+    "f1": 0.8683131865674978
+   },
+   "note": {
+    "onset_precision": 0.9920634920634921,
+    "onset_recall": 0.9720062208398134,
+    "onset_f1": 0.9819324430479183,
+    "onset_offset_precision": 0.746031746031746,
+    "onset_offset_recall": 0.7309486780715396,
+    "onset_offset_f1": 0.7384131971720346
+   }
+  },
+  {
+   "stem": "MIDI-UNPROCESSED_04-05_R1_2014_MID--AUDIO_04_R1_2014_wav--3",
+   "frame": {
+    "precision": 0.9485542422963276,
+    "recall": 0.8477552899925657,
+    "f1": 0.8953266263937797
+   },
+   "note": {
+    "onset_precision": 0.9748249100889647,
+    "onset_recall": 0.8507475014454448,
+    "onset_f1": 0.9085696643584881,
+    "onset_offset_precision": 0.8023850085178875,
+    "onset_offset_recall": 0.7002560502188816,
+    "onset_offset_f1": 0.7478498654787632
+   }
+  },
+  {
+   "stem": "MIDI-UNPROCESSED_04-05_R1_2014_MID--AUDIO_05_R1_2014_wav--4",
+   "frame": {
+    "precision": 0.9554814108674928,
+    "recall": 0.9441409193669932,
+    "f1": 0.949777314507723
+   },
+   "note": {
+    "onset_precision": 0.9885265700483091,
+    "onset_recall": 0.9612448620082208,
+    "onset_f1": 0.9746948496576363,
+    "onset_offset_precision": 0.9021739130434783,
+    "onset_offset_recall": 0.8772753963593658,
+    "onset_offset_f1": 0.8895504614468592
+   }
+  },
+  {
+   "stem": "MIDI-UNPROCESSED_04-05_R1_2014_MID--AUDIO_05_R1_2014_wav--5",
+   "frame": {
+    "precision": 0.9349611843293013,
+    "recall": 0.812512257305354,
+    "f1": 0.8694466013305072
+   },
+   "note": {
+    "onset_precision": 0.9667565139263252,
+    "onset_recall": 0.8812448812448812,
+    "onset_f1": 0.9220222793487575,
+    "onset_offset_precision": 0.8032345013477089,
+    "onset_offset_recall": 0.7321867321867321,
+    "onset_offset_f1": 0.7660668380462724
+   }
+  },
+  {
+   "stem": "MIDI-UNPROCESSED_04-08-12_R3_2014_MID--AUDIO_12_R3_2014_wav--2",
+   "frame": {
+    "precision": 0.9091234045088294,
+    "recall": 0.8016547738913453,
+    "f1": 0.8520135766080348
+   },
+   "note": {
+    "onset_precision": 0.9648776637726914,
+    "onset_recall": 0.8676366217175302,
+    "onset_f1": 0.9136771300448431,
+    "onset_offset_precision": 0.6375295974743489,
+    "onset_offset_recall": 0.5732789212207239,
+    "onset_offset_f1": 0.6036995515695067
+   }
+  },
+  {
+   "stem": "MIDI-UNPROCESSED_14-15_R1_2014_MID--AUDIO_15_R1_2014_wav--3",
+   "frame": {
+    "precision": 0.9329009289817871,
+    "recall": 0.8899910354427981,
+    "f1": 0.9109409443385564
+   },
+   "note": {
+    "onset_precision": 0.9666842940243258,
+    "onset_recall": 0.9162907268170426,
+    "onset_f1": 0.9408131755018014,
+    "onset_offset_precision": 0.775251189846642,
+    "onset_offset_recall": 0.7348370927318296,
+    "onset_offset_f1": 0.7545033453422544
+   }
+  },
+  {
+   "stem": "MIDI-UNPROCESSED_14-15_R1_2014_MID--AUDIO_15_R1_2014_wav--4",
+   "frame": {
+    "precision": 0.9343387818933567,
+    "recall": 0.8645966180542248,
+    "f1": 0.8981157977828879
+   },
+   "note": {
+    "onset_precision": 0.9541984732824428,
+    "onset_recall": 0.8324570627409744,
+    "onset_f1": 0.889180082366155,
+    "onset_offset_precision": 0.7721976697468863,
+    "onset_offset_recall": 0.673676831405538,
+    "onset_offset_f1": 0.7195806813927369
+   }
+  },
+  {
+   "stem": "MIDI-UNPROCESSED_16-18_R1_2014_MID--AUDIO_16_R1_2014_wav--2",
+   "frame": {
+    "precision": 0.9334152559791141,
+    "recall": 0.8680401638110886,
+    "f1": 0.8995414738581098
+   },
+   "note": {
+    "onset_precision": 0.9844436310395315,
+    "onset_recall": 0.9285344381149664,
+    "onset_f1": 0.9556720262947499,
+    "onset_offset_precision": 0.8308016105417276,
+    "onset_offset_recall": 0.7836181598480926,
+    "onset_offset_f1": 0.8065203873145598
+   }
+  },
+  {
+   "stem": "MIDI-UNPROCESSED_19-20_R1_2014_MID--AUDIO_20_R1_2014_wav--2",
+   "frame": {
+    "precision": 0.926736736337236,
+    "recall": 0.8696236440700369,
+    "f1": 0.8972722695703663
+   },
+   "note": {
+    "onset_precision": 0.9626023265833692,
+    "onset_recall": 0.9004513944865388,
+    "onset_f1": 0.9304901919953354,
+    "onset_offset_precision": 0.7783713916415338,
+    "onset_offset_recall": 0.7281154280187007,
+    "onset_offset_f1": 0.7524051476406647
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_R1_D1-1-8_mid--AUDIO-from_mp3_01_R1_2015_wav--2",
+   "frame": {
+    "precision": 0.9337948214328486,
+    "recall": 0.9019155728981908,
+    "f1": 0.9175783870297072
+   },
+   "note": {
+    "onset_precision": 0.9550691244239631,
+    "onset_recall": 0.8555211558307534,
+    "onset_f1": 0.9025585193249863,
+    "onset_offset_precision": 0.7980030721966206,
+    "onset_offset_recall": 0.7148262813897489,
+    "onset_offset_f1": 0.7541281074215207
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_R1_D1-1-8_mid--AUDIO-from_mp3_03_R1_2015_wav--3",
+   "frame": {
+    "precision": 0.9363008815141302,
+    "recall": 0.849958076521381,
+    "f1": 0.891042693129159
+   },
+   "note": {
+    "onset_precision": 0.9889472229897762,
+    "onset_recall": 0.9317885967196042,
+    "onset_f1": 0.9595174262734584,
+    "onset_offset_precision": 0.8521691074882565,
+    "onset_offset_recall": 0.8029159073158032,
+    "onset_offset_f1": 0.8268096514745309
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_R1_D1-1-8_mid--AUDIO-from_mp3_03_R1_2015_wav--4",
+   "frame": {
+    "precision": 0.9321251709516465,
+    "recall": 0.8571543422208695,
+    "f1": 0.8930691173654987
+   },
+   "note": {
+    "onset_precision": 0.9673150510204082,
+    "onset_recall": 0.8882869692532943,
+    "onset_f1": 0.9261181499007786,
+    "onset_offset_precision": 0.8427933673469388,
+    "onset_offset_recall": 0.7739385065885798,
+    "onset_offset_f1": 0.8068997099679438
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_R1_D1-1-8_mid--AUDIO-from_mp3_04_R1_2015_wav--3",
+   "frame": {
+    "precision": 0.9840226514308827,
+    "recall": 0.9486002428195426,
+    "f1": 0.9659868242938363
+   },
+   "note": {
+    "onset_precision": 0.9921316165951359,
+    "onset_recall": 0.9719691660826909,
+    "onset_f1": 0.9819469026548673,
+    "onset_offset_precision": 0.9413447782546495,
+    "onset_offset_recall": 0.9222144358794674,
+    "onset_offset_f1": 0.9316814159292035
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_R1_D1-1-8_mid--AUDIO-from_mp3_05_R1_2015_wav--1",
+   "frame": {
+    "precision": 0.9546493031756911,
+    "recall": 0.8980227810015045,
+    "f1": 0.9254706533776301
+   },
+   "note": {
+    "onset_precision": 0.9935087119918005,
+    "onset_recall": 0.9398836457659987,
+    "onset_f1": 0.9659524995847866,
+    "onset_offset_precision": 0.880765288691493,
+    "onset_offset_recall": 0.8332255979314803,
+    "onset_offset_f1": 0.8563361567845873
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_R1_D1-1-8_mid--AUDIO-from_mp3_06_R1_2015_wav--3",
+   "frame": {
+    "precision": 0.9305502010243983,
+    "recall": 0.8140296781653498,
+    "f1": 0.8683987356410455
+   },
+   "note": {
+    "onset_precision": 0.9345955249569707,
+    "onset_recall": 0.863275039745628,
+    "onset_f1": 0.8975206611570248,
+    "onset_offset_precision": 0.8072289156626506,
+    "onset_offset_recall": 0.7456279809220986,
+    "onset_offset_f1": 0.7752066115702478
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_R1_D1-9-12_mid--AUDIO-from_mp3_09_R1_2015_wav--4",
+   "frame": {
+    "precision": 0.9803206997084548,
+    "recall": 0.9599439603140337,
+    "f1": 0.9700253313329446
+   },
+   "note": {
+    "onset_precision": 0.9921686746987952,
+    "onset_recall": 0.9768683274021353,
+    "onset_f1": 0.9844590555887627,
+    "onset_offset_precision": 0.9379518072289157,
+    "onset_offset_recall": 0.9234875444839857,
+    "onset_offset_f1": 0.9306634787806337
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_R1_D1-9-12_mid--AUDIO-from_mp3_10_R1_2015_wav--1",
+   "frame": {
+    "precision": 0.9806833456185232,
+    "recall": 0.8874828330390426,
+    "f1": 0.9317582598665239
+   },
+   "note": {
+    "onset_precision": 0.998740025199496,
+    "onset_recall": 0.977796052631579,
+    "onset_f1": 0.9881570745896531,
+    "onset_offset_precision": 0.9260814783704326,
+    "onset_offset_recall": 0.9066611842105263,
+    "onset_offset_f1": 0.9162684396426345
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_R1_D2-13-20_mid--AUDIO-from_mp3_13_R1_2015_wav--2",
+   "frame": {
+    "precision": 0.9439582288124571,
+    "recall": 0.8400608536040878,
+    "f1": 0.888984163093884
+   },
+   "note": {
+    "onset_precision": 0.9864265927977839,
+    "onset_recall": 0.9163664436438497,
+    "onset_f1": 0.9501067235859124,
+    "onset_offset_precision": 0.8853185595567867,
+    "onset_offset_recall": 0.822439526505404,
+    "onset_offset_f1": 0.8527214514407684
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_R1_D2-13-20_mid--AUDIO-from_mp3_14_R1_2015_wav--3",
+   "frame": {
+    "precision": 0.9584471198291343,
+    "recall": 0.913610696107974,
+    "f1": 0.9354919841420062
+   },
+   "note": {
+    "onset_precision": 0.9732564237021499,
+    "onset_recall": 0.9256857855361597,
+    "onset_f1": 0.9488752556237219,
+    "onset_offset_precision": 0.8841111693759832,
+    "onset_offset_recall": 0.8408977556109726,
+    "onset_offset_f1": 0.861963190184049
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_R1_D2-13-20_mid--AUDIO-from_mp3_18_R1_2015_wav--3",
+   "frame": {
+    "precision": 0.9791581183172021,
+    "recall": 0.8823817292006525,
+    "f1": 0.9282543532480608
+   },
+   "note": {
+    "onset_precision": 0.9987613542526838,
+    "onset_recall": 0.9779664443096826,
+    "onset_f1": 0.9882545194566439,
+    "onset_offset_precision": 0.9318744838976053,
+    "onset_offset_recall": 0.9124722053769961,
+    "onset_offset_f1": 0.9220712899601675
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_R1_D2-21-22_mid--AUDIO-from_mp3_22_R1_2015_wav--4",
+   "frame": {
+    "precision": 0.981261956408635,
+    "recall": 0.914060752471704,
+    "f1": 0.9464700001158073
+   },
+   "note": {
+    "onset_precision": 0.9949972206781545,
+    "onset_recall": 0.9733550842849374,
+    "onset_f1": 0.9840571742715778,
+    "onset_offset_precision": 0.9238465814341301,
+    "onset_offset_recall": 0.9037520391517129,
+    "onset_offset_f1": 0.9136888400219901
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_R2_D2-12-13-15_mid--AUDIO-from_mp3_12_R2_2015_wav--2",
+   "frame": {
+    "precision": 0.9493626621545403,
+    "recall": 0.8935521887309289,
+    "f1": 0.920612348704037
+   },
+   "note": {
+    "onset_precision": 0.960431654676259,
+    "onset_recall": 0.9123006833712984,
+    "onset_f1": 0.9357476635514018,
+    "onset_offset_precision": 0.8325339728217426,
+    "onset_offset_recall": 0.7908124525436598,
+    "onset_offset_f1": 0.8111370716510903
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_043_PIANO043_MID--AUDIO-split_07-06-17_Piano-e_1-03_wav--1",
+   "frame": {
+    "precision": 0.954899351189486,
+    "recall": 0.8929388155131376,
+    "f1": 0.9228802726885386
+   },
+   "note": {
+    "onset_precision": 0.99580008399832,
+    "onset_recall": 0.9879166666666667,
+    "onset_f1": 0.9918427107299728,
+    "onset_offset_precision": 0.8798824023519529,
+    "onset_offset_recall": 0.8729166666666667,
+    "onset_offset_f1": 0.8763856933695878
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_044_PIANO044_MID--AUDIO-split_07-06-17_Piano-e_1-04_wav--1",
+   "frame": {
+    "precision": 0.9554974934149035,
+    "recall": 0.8608062463519888,
+    "f1": 0.9056835513764655
+   },
+   "note": {
+    "onset_precision": 0.9960376423972264,
+    "onset_recall": 0.9882063882063882,
+    "onset_f1": 0.9921065614208189,
+    "onset_offset_precision": 0.8449727587914809,
+    "onset_offset_recall": 0.8383292383292383,
+    "onset_offset_f1": 0.8416378885051801
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_049_PIANO049_MID--AUDIO-split_07-06-17_Piano-e_2-06_wav--4",
+   "frame": {
+    "precision": 0.9288912546576071,
+    "recall": 0.7570560914612362,
+    "f1": 0.834216779382197
+   },
+   "note": {
+    "onset_precision": 0.9529157667386609,
+    "onset_recall": 0.8237490664675131,
+    "onset_f1": 0.8836370919287001,
+    "onset_offset_precision": 0.8298056155507559,
+    "onset_offset_recall": 0.7173263629574309,
+    "onset_offset_f1": 0.7694772681754457
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_050_PIANO050_MID--AUDIO-split_07-06-17_Piano-e_3-01_wav--1",
+   "frame": {
+    "precision": 0.9662012823598923,
+    "recall": 0.7570470834333528,
+    "f1": 0.8489314452167392
+   },
+   "note": {
+    "onset_precision": 0.9956952216960826,
+    "onset_recall": 0.9867747440273038,
+    "onset_f1": 0.9912149132204843,
+    "onset_offset_precision": 0.7787343951786483,
+    "onset_offset_recall": 0.7717576791808873,
+    "onset_offset_f1": 0.7752303406899507
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_051_PIANO051_MID--AUDIO-split_07-06-17_Piano-e_3-02_wav--2",
+   "frame": {
+    "precision": 0.9508743672342383,
+    "recall": 0.8458580660253224,
+    "f1": 0.8952971944104858
+   },
+   "note": {
+    "onset_precision": 0.9938169826875515,
+    "onset_recall": 0.9184761904761904,
+    "onset_f1": 0.9546624430805779,
+    "onset_offset_precision": 0.8544929925803793,
+    "onset_offset_recall": 0.7897142857142857,
+    "onset_offset_f1": 0.820827558899228
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_055_PIANO055_MID--AUDIO-split_07-07-17_Piano-e_1-04_wav--3",
+   "frame": {
+    "precision": 0.9481674386550836,
+    "recall": 0.8051894702486129,
+    "f1": 0.8708488656938971
+   },
+   "note": {
+    "onset_precision": 0.9343206696716033,
+    "onset_recall": 0.7142505537779965,
+    "onset_f1": 0.8095968754359045,
+    "onset_offset_precision": 0.7037990985189955,
+    "onset_offset_recall": 0.5380260890967266,
+    "onset_offset_f1": 0.6098479564792858
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_058_PIANO058_MID--AUDIO-split_07-07-17_Piano-e_2-02_wav--2",
+   "frame": {
+    "precision": 0.9504451588969952,
+    "recall": 0.8987138263665595,
+    "f1": 0.9238558850927011
+   },
+   "note": {
+    "onset_precision": 0.9831876260928043,
+    "onset_recall": 0.909769757311761,
+    "onset_f1": 0.945054945054945,
+    "onset_offset_precision": 0.8796234028244788,
+    "onset_offset_recall": 0.8139390168014935,
+    "onset_offset_f1": 0.845507433742728
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_058_PIANO058_MID--AUDIO-split_07-07-17_Piano-e_2-02_wav--3",
+   "frame": {
+    "precision": 0.9438435940099834,
+    "recall": 0.8338539561206865,
+    "f1": 0.8854461376363388
+   },
+   "note": {
+    "onset_precision": 0.9836338418862691,
+    "onset_recall": 0.9304644450275519,
+    "onset_f1": 0.9563106796116505,
+    "onset_offset_precision": 0.8757281553398059,
+    "onset_offset_recall": 0.8283914982944109,
+    "onset_offset_f1": 0.8514023732470334
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_058_PIANO058_MID--AUDIO-split_07-07-17_Piano-e_2-02_wav--4",
+   "frame": {
+    "precision": 0.9734466277217206,
+    "recall": 0.9426339212131202,
+    "f1": 0.9577925231704009
+   },
+   "note": {
+    "onset_precision": 0.992090395480226,
+    "onset_recall": 0.974472807991121,
+    "onset_f1": 0.9832026875699889,
+    "onset_offset_precision": 0.9305084745762712,
+    "onset_offset_recall": 0.913984461709212,
+    "onset_offset_f1": 0.9221724524076147
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_060_PIANO060_MID--AUDIO-split_07-07-17_Piano-e_2-04_wav--3",
+   "frame": {
+    "precision": 0.9333287321416247,
+    "recall": 0.9054266680057581,
+    "f1": 0.9191660011215144
+   },
+   "note": {
+    "onset_precision": 0.976897689768977,
+    "onset_recall": 0.9147095179233622,
+    "onset_f1": 0.944781359719119,
+    "onset_offset_precision": 0.8462046204620463,
+    "onset_offset_recall": 0.792336217552534,
+    "onset_offset_f1": 0.8183849345675073
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_061_PIANO061_MID--AUDIO-split_07-07-17_Piano-e_2-05_wav--3",
+   "frame": {
+    "precision": 0.951321187706887,
+    "recall": 0.8500011063497098,
+    "f1": 0.8978116406073496
+   },
+   "note": {
+    "onset_precision": 0.9687825182101977,
+    "onset_recall": 0.8921897460469573,
+    "onset_f1": 0.928909952606635,
+    "onset_offset_precision": 0.8309053069719042,
+    "onset_offset_recall": 0.7652132247244849,
+    "onset_offset_f1": 0.7967074083312546
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_062_PIANO062_MID--AUDIO-split_07-07-17_Piano-e_2-07_wav--3",
+   "frame": {
+    "precision": 0.9191792550914317,
+    "recall": 0.8950926091358465,
+    "f1": 0.9069760424838573
+   },
+   "note": {
+    "onset_precision": 0.9806576402321083,
+    "onset_recall": 0.9218181818181819,
+    "onset_f1": 0.950328022492971,
+    "onset_offset_precision": 0.8639587362991619,
+    "onset_offset_recall": 0.8121212121212121,
+    "onset_offset_f1": 0.837238363011559
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_065_PIANO065_MID--AUDIO-split_07-07-17_Piano-e_3-01_wav--1",
+   "frame": {
+    "precision": 0.9739485391918543,
+    "recall": 0.8546991346347353,
+    "f1": 0.9104356028125535
+   },
+   "note": {
+    "onset_precision": 0.9994672349493873,
+    "onset_recall": 0.9884088514225501,
+    "onset_f1": 0.9939072847682119,
+    "onset_offset_precision": 0.9286094832179009,
+    "onset_offset_recall": 0.9183350895679663,
+    "onset_offset_f1": 0.9234437086092715
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_072_PIANO072_MID--AUDIO-split_07-08-17_Piano-e_1-06_wav--3",
+   "frame": {
+    "precision": 0.9566680875457498,
+    "recall": 0.9126922915118285,
+    "f1": 0.9341629348949363
+   },
+   "note": {
+    "onset_precision": 0.9918893129770993,
+    "onset_recall": 0.9769736842105263,
+    "onset_f1": 0.9843750000000001,
+    "onset_offset_precision": 0.8940839694656488,
+    "onset_offset_recall": 0.8806390977443609,
+    "onset_offset_f1": 0.887310606060606
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_073_PIANO073_MID--AUDIO-split_07-08-17_Piano-e_2-02_wav--4",
+   "frame": {
+    "precision": 0.9504395666723385,
+    "recall": 0.8775669806511979,
+    "f1": 0.9125507586800292
+   },
+   "note": {
+    "onset_precision": 0.9785118987850185,
+    "onset_recall": 0.8955978310817021,
+    "onset_f1": 0.9352207293666026,
+    "onset_offset_precision": 0.8428557084044582,
+    "onset_offset_recall": 0.7714364488558036,
+    "onset_offset_f1": 0.8055662188099807
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_083_PIANO083_MID--AUDIO-split_07-09-17_Piano-e_2_-06_wav--5",
+   "frame": {
+    "precision": 0.9618885715132885,
+    "recall": 0.920737187674434,
+    "f1": 0.9408631257371566
+   },
+   "note": {
+    "onset_precision": 0.9951159951159951,
+    "onset_recall": 0.9639266706091071,
+    "onset_f1": 0.9792730549714629,
+    "onset_offset_precision": 0.8815628815628815,
+    "onset_offset_recall": 0.8539325842696629,
+    "onset_offset_f1": 0.8675277861219586
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_Chamber3_MID--AUDIO_10_R3_2018_wav--2",
+   "frame": {
+    "precision": 0.8598464643552224,
+    "recall": 0.8470729005411086,
+    "f1": 0.8534118875915752
+   },
+   "note": {
+    "onset_precision": 0.9414251207729468,
+    "onset_recall": 0.821390937829294,
+    "onset_f1": 0.8773213280810355,
+    "onset_offset_precision": 0.6945954106280193,
+    "onset_offset_recall": 0.6060326659641728,
+    "onset_offset_f1": 0.6472988182329769
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_Chamber6_MID--AUDIO_20_R3_2018_wav--1",
+   "frame": {
+    "precision": 0.9069830116944992,
+    "recall": 0.8551993901221571,
+    "f1": 0.8803303422536329
+   },
+   "note": {
+    "onset_precision": 0.9883040935672515,
+    "onset_recall": 0.9361753371868978,
+    "onset_f1": 0.9615337043908472,
+    "onset_offset_precision": 0.7635392829900839,
+    "onset_offset_recall": 0.7232658959537572,
+    "onset_offset_f1": 0.7428571428571429
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_Recital1-3_MID--AUDIO_02_R1_2018_wav--1",
+   "frame": {
+    "precision": 0.9279891775120028,
+    "recall": 0.843115355872909,
+    "f1": 0.8835186302063426
+   },
+   "note": {
+    "onset_precision": 0.9681972059314357,
+    "onset_recall": 0.8652264689590524,
+    "onset_f1": 0.9138202601143063,
+    "onset_offset_precision": 0.7580222190435322,
+    "onset_offset_recall": 0.6774042353743236,
+    "onset_offset_f1": 0.7154493497142342
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_Recital17-19_MID--AUDIO_17_R1_2018_wav--3",
+   "frame": {
+    "precision": 0.936828144243147,
+    "recall": 0.8166674763177071,
+    "f1": 0.8726307238312263
+   },
+   "note": {
+    "onset_precision": 0.996134198536518,
+    "onset_recall": 0.9577857427319793,
+    "onset_f1": 0.9765836491608012,
+    "onset_offset_precision": 0.7517603203092641,
+    "onset_offset_recall": 0.7228195937873357,
+    "onset_offset_f1": 0.7370059556036817
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_Recital17-19_MID--AUDIO_19_R1_2018_wav--5",
+   "frame": {
+    "precision": 0.92862759687825,
+    "recall": 0.8627540319096286,
+    "f1": 0.8944796468537733
+   },
+   "note": {
+    "onset_precision": 0.935064935064935,
+    "onset_recall": 0.8461108002238389,
+    "onset_f1": 0.8883666274970623,
+    "onset_offset_precision": 0.7872603586889301,
+    "onset_offset_recall": 0.7123670956911025,
+    "onset_offset_f1": 0.7479435957696827
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_Recital4_MID--AUDIO_04_R1_2018_wav--1",
+   "frame": {
+    "precision": 0.9379681438710024,
+    "recall": 0.8067995725280048,
+    "f1": 0.8674533468350245
+   },
+   "note": {
+    "onset_precision": 0.9838546922300706,
+    "onset_recall": 0.9794073329984933,
+    "onset_f1": 0.981625975333501,
+    "onset_offset_precision": 0.7250252270433906,
+    "onset_offset_recall": 0.7217478653942743,
+    "onset_offset_f1": 0.72338283413038
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_Recital4_MID--AUDIO_04_R1_2018_wav--3",
+   "frame": {
+    "precision": 0.9313089123440763,
+    "recall": 0.8594563879155223,
+    "f1": 0.8939411476431229
+   },
+   "note": {
+    "onset_precision": 0.9840966921119593,
+    "onset_recall": 0.9324894514767933,
+    "onset_f1": 0.9575982667904674,
+    "onset_offset_precision": 0.7695610687022901,
+    "onset_offset_recall": 0.7292043399638336,
+    "onset_offset_f1": 0.7488393686165273
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_Recital4_MID--AUDIO_04_R1_2018_wav--4",
+   "frame": {
+    "precision": 0.9328168318711785,
+    "recall": 0.8336995025858132,
+    "f1": 0.8804774839217423
+   },
+   "note": {
+    "onset_precision": 0.9645585738539898,
+    "onset_recall": 0.8193618171984857,
+    "onset_f1": 0.8860512720538064,
+    "onset_offset_precision": 0.7396010186757216,
+    "onset_offset_recall": 0.6282675319992789,
+    "onset_offset_f1": 0.6794034506287163
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_Recital5-7_MID--AUDIO_05_R1_2018_wav--3",
+   "frame": {
+    "precision": 0.905361190238912,
+    "recall": 0.8710423268975407,
+    "f1": 0.8878702504481168
+   },
+   "note": {
+    "onset_precision": 0.9541624874623872,
+    "onset_recall": 0.82143165529747,
+    "onset_f1": 0.8828360632917267,
+    "onset_offset_precision": 0.7728184553660983,
+    "onset_offset_recall": 0.665313876176496,
+    "onset_offset_f1": 0.7150480256136605
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_Recital8_MID--AUDIO_08_R1_2018_wav--2",
+   "frame": {
+    "precision": 0.9380083721879998,
+    "recall": 0.8708512929615811,
+    "f1": 0.9031831705542045
+   },
+   "note": {
+    "onset_precision": 0.9634968919455098,
+    "onset_recall": 0.8884146341463415,
+    "onset_f1": 0.9244337288243132,
+    "onset_offset_precision": 0.8059780452321121,
+    "onset_offset_recall": 0.7431707317073171,
+    "onset_offset_f1": 0.7733011864729396
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_Recital9-11_MID--AUDIO_09_R1_2018_wav--3",
+   "frame": {
+    "precision": 0.957879148995829,
+    "recall": 0.9473533693843594,
+    "f1": 0.9525871834643337
+   },
+   "note": {
+    "onset_precision": 0.9650704225352112,
+    "onset_recall": 0.9011046817464492,
+    "onset_f1": 0.9319912948857454,
+    "onset_offset_precision": 0.8456338028169014,
+    "onset_offset_recall": 0.7895844292477643,
+    "onset_offset_f1": 0.8166485310119693
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_Recital9-11_MID--AUDIO_09_R1_2018_wav--4",
+   "frame": {
+    "precision": 0.9108681079269314,
+    "recall": 0.7861420078973632,
+    "f1": 0.8439215260040215
+   },
+   "note": {
+    "onset_precision": 0.8999706658844235,
+    "onset_recall": 0.6545764881587369,
+    "onset_f1": 0.7579051383399209,
+    "onset_offset_precision": 0.6667644470519214,
+    "onset_offset_recall": 0.4849583955621933,
+    "onset_offset_f1": 0.5615118577075099
+   }
+  },
+  {
+   "stem": "MIDI-Unprocessed_Recital9-11_MID--AUDIO_10_R1_2018_wav--5",
+   "frame": {
+    "precision": 0.9180548383206498,
+    "recall": 0.8423329871928003,
+    "f1": 0.8785653515229083
+   },
+   "note": {
+    "onset_precision": 0.9521809807640206,
+    "onset_recall": 0.8562553295163845,
+    "onset_f1": 0.9016740427169521,
+    "onset_offset_precision": 0.7726903278244378,
+    "onset_offset_recall": 0.6948471190157145,
+    "onset_offset_f1": 0.7317041883137707
+   }
+  }
+ ]
+}

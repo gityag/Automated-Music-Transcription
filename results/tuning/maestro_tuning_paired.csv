@@ -1,0 +1,11 @@
+split,comparison,metric,diff,lo,hi
+validation,run4 recentre - none,note,-0.006,-0.02,0.009
+validation,run4 recentre - none,note_offset,-0.045,-0.085,-0.004
+validation,run5 recentre - none,note,-0.005,-0.018,0.008
+validation,run5 recentre - none,note_offset,-0.023,-0.055,0.01
+test,run4 recentre - none,note,-0.022,-0.039,-0.005
+test,run4 recentre - none,note_offset,-0.049,-0.1,0.003
+test,run5 recentre - none,note,-0.014,-0.026,-0.002
+test,run5 recentre - none,note_offset,-0.032,-0.064,0.0
+test,kong resample - none,note,-0.02,-0.035,-0.006
+test,kong resample - none,note_offset,-0.119,-0.171,-0.065
