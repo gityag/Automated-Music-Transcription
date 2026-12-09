@@ -1,6 +1,6 @@
 [project]
 name = "amt"
-version = "1.0.0"
+version = "1.1.0"
 description = "Automated piano music transcription: CQT front end + CNN, evaluated with note-level metrics."
 requires-python = ">=3.10"
 license = { text = "MIT" }
