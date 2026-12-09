@@ -8,7 +8,9 @@ Usage:
     python scripts/transcribe.py recording.mp3 --ckpt run2/best.pt --offset 30 --duration 20
 
 Thresholds default to the values tuned on MAESTRO validation; override
-with --frame-thr / --onset-thr. Needs torch, librosa and pretty_midi.
+with --frame-thr / --onset-thr. --tuning auto (the default) estimates the
+recording's tuning and re-centres the CQT only when it is 15 cents or more
+from A440; --tuning off never corrects; a number forces that offset in cents. Needs torch, librosa and pretty_midi.
 Any format librosa/soundfile/ffmpeg can read works (wav, flac, mp3, ...).
 """
 from __future__ import annotations
@@ -16,7 +18,10 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from amt.inference import notes_to_midi, transcribe_file
+import librosa
+
+from amt.features.tuning import AUTO_TUNING_THRESHOLD_CENTS, auto_tuning_cents
+from amt.inference import load_checkpoint, notes_to_midi, transcribe_audio
 
 
 def main() -> None:
@@ -29,11 +34,24 @@ def main() -> None:
     ap.add_argument("--frame-thr", type=float, default=None)
     ap.add_argument("--onset-thr", type=float, default=None)
     ap.add_argument("--min-frames", type=int, default=3)
+    ap.add_argument("--tuning", default="auto",
+                    help=f"auto (correct only if >= {AUTO_TUNING_THRESHOLD_CENTS:g} cents off), off, or cents")
     args = ap.parse_args()
 
     out = Path(args.out) if args.out else Path(args.audio).with_suffix(".mid")
-    notes = transcribe_file(
-        args.audio, args.ckpt, offset=args.offset, duration=args.duration,
+    model, cfg, device = load_checkpoint(args.ckpt)
+    audio, sr = librosa.load(args.audio, sr=cfg.audio.sample_rate, mono=True,
+                             offset=args.offset, duration=args.duration)
+    if args.tuning == "off":
+        tuning = 0.0
+    elif args.tuning == "auto":
+        est, tuning = auto_tuning_cents(audio, sr)
+        print(f"estimated tuning {est:+.1f} cents from A440; "
+              + (f"re-centring by {tuning:+.1f}" if tuning else "no correction"))
+    else:
+        tuning = float(args.tuning)
+    notes = transcribe_audio(
+        audio, sr, model, cfg, device=device, tuning_cents=tuning,
         frame_thr=args.frame_thr, onset_thr=args.onset_thr, min_frames=args.min_frames,
     )
     notes_to_midi(notes, out)

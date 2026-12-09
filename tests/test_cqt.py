@@ -111,3 +111,15 @@ def test_estimate_tuning_cents_finds_a_sharp_tone():
     t = np.arange(SR * 2) / SR
     y = sum(np.sin(2 * np.pi * 220 * 2 ** (20 / 1200) * h * t) / h for h in range(1, 4)).astype(np.float32)
     assert abs(estimate_tuning_cents(0.1 * y, SR) - 20) < 5
+
+
+def test_auto_tuning_corrects_only_large_offsets():
+    from amt.features.tuning import auto_tuning_cents
+    t = np.arange(SR * 2) / SR
+    def tone(cents):
+        f = 220 * 2 ** (cents / 1200)
+        return (0.1 * sum(np.sin(2 * np.pi * f * h * t) / h for h in range(1, 4))).astype(np.float32)
+    est, applied = auto_tuning_cents(tone(25), SR)
+    assert abs(est - 25) < 5 and applied == est
+    est, applied = auto_tuning_cents(tone(5), SR)
+    assert abs(est - 5) < 5 and applied == 0.0
