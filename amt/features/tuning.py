@@ -15,11 +15,11 @@ def estimate_tuning_cents(audio: np.ndarray, sr: int, resolution: float = 0.01) 
     return float(100.0 * t)
 
 
-# Below this offset re-centring did not help on any real recording tested and
-# cost up to 1.2 points of note+offset F1 on MAPS; on synthetically detuned SMD
-# a fixed-reference model starts to lose accuracy at about 17-23 cents from
-# A440 (README, "Tuning").
-AUTO_TUNING_THRESHOLD_CENTS = 15.0
+# MAESTRO validation rules out correcting recordings within 8 cents of A440
+# (correction there gains nothing and cost up to 1.2 points of note+offset F1
+# on MAPS); PianoVAM recordings 8-12 cents sharp gain up to 2 points from it.
+# 8 is the smallest offset validation allows (README, "Tuning").
+AUTO_TUNING_THRESHOLD_CENTS = 8.0
 
 
 def auto_tuning_cents(audio: np.ndarray, sr: int,

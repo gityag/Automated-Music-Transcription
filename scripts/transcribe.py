@@ -9,7 +9,7 @@ Usage:
 
 Thresholds default to the values tuned on MAESTRO validation; override
 with --frame-thr / --onset-thr. --tuning auto (the default) estimates the
-recording's tuning and re-centres the CQT only when it is 15 cents or more
+recording's tuning and re-centres the CQT only when it is 8 cents or more
 from A440; --tuning off never corrects; a number forces that offset in cents. Needs torch, librosa and pretty_midi.
 Any format librosa/soundfile/ffmpeg can read works (wav, flac, mp3, ...).
 """

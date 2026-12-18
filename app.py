@@ -7,7 +7,7 @@ Runs on CPU. The checkpoint is found in this order:
   2. models/run5_best.pt,
   3. downloaded once from the GitHub release (AMT_CKPT_URL) into ~/.cache/amt/.
 
-The recording's tuning is estimated and, when it is 15 cents or more from
+The recording's tuning is estimated and, when it is 8 cents or more from
 A440, the CQT is re-centred on it (as in scripts/transcribe.py).
 
   pip install -e ".[train,demo]"

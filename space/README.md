@@ -22,7 +22,7 @@ convolution and a per-pitch GRU (3.8M parameters), trained on MAESTRO v3 with
 random ±30-cent detuning of its input (release v1.1, `run5_best.pt`). On the
 MAESTRO v3 test set it reaches 92.8 note F1 and 77.3 note+offset F1 (mean of
 three training seeds), and it runs about 70x faster than real time on a laptop
-CPU. The app estimates the recording's tuning and corrects it when it is 15
+CPU. The app estimates the recording's tuning and corrects it when it is 8
 cents or more from A440.
 
 Code, evaluation and paper materials:
