@@ -1,0 +1,248 @@
+{
+ "n_pieces": 106,
+ "groups": {
+  "run4": [
+   "run4_s21",
+   "run4_s23"
+  ],
+  "run5": [
+   "run5_s21",
+   "run5_s22",
+   "run5_s23"
+  ],
+  "kong": [
+   "kong"
+  ]
+ },
+ "scores": {
+  "run4|none|frame": {
+   "mean": 74.418,
+   "lo": 71.007,
+   "hi": 77.649,
+   "seed_sd": 0.032
+  },
+  "run4|none|note": {
+   "mean": 90.67,
+   "lo": 89.791,
+   "hi": 91.481,
+   "seed_sd": 0.2
+  },
+  "run4|none|note_offset": {
+   "mean": 66.42,
+   "lo": 63.724,
+   "hi": 69.186,
+   "seed_sd": 0.83
+  },
+  "run4|recentre|frame": {
+   "mean": 74.772,
+   "lo": 71.374,
+   "hi": 78.037,
+   "seed_sd": 0.024
+  },
+  "run4|recentre|note": {
+   "mean": 90.932,
+   "lo": 90.054,
+   "hi": 91.736,
+   "seed_sd": 0.176
+  },
+  "run4|recentre|note_offset": {
+   "mean": 67.401,
+   "lo": 64.546,
+   "hi": 70.333,
+   "seed_sd": 0.679
+  },
+  "run5|none|frame": {
+   "mean": 74.628,
+   "lo": 71.006,
+   "hi": 77.893,
+   "seed_sd": 0.249
+  },
+  "run5|none|note": {
+   "mean": 90.681,
+   "lo": 89.856,
+   "hi": 91.481,
+   "seed_sd": 0.118
+  },
+  "run5|none|note_offset": {
+   "mean": 66.873,
+   "lo": 63.994,
+   "hi": 69.591,
+   "seed_sd": 0.371
+  },
+  "run5|recentre|frame": {
+   "mean": 74.754,
+   "lo": 71.14,
+   "hi": 78.021,
+   "seed_sd": 0.231
+  },
+  "run5|recentre|note": {
+   "mean": 90.817,
+   "lo": 89.988,
+   "hi": 91.61,
+   "seed_sd": 0.086
+  },
+  "run5|recentre|note_offset": {
+   "mean": 67.177,
+   "lo": 64.229,
+   "hi": 69.924,
+   "seed_sd": 0.329
+  },
+  "kong|none|frame": {
+   "mean": 76.622,
+   "lo": 72.876,
+   "hi": 80.238,
+   "seed_sd": null
+  },
+  "kong|none|note": {
+   "mean": 95.793,
+   "lo": 95.326,
+   "hi": 96.253,
+   "seed_sd": null
+  },
+  "kong|none|note_offset": {
+   "mean": 75.009,
+   "lo": 71.871,
+   "hi": 78.044,
+   "seed_sd": null
+  },
+  "kong|resample|frame": {
+   "mean": 76.885,
+   "lo": 73.119,
+   "hi": 80.529,
+   "seed_sd": null
+  },
+  "kong|resample|note": {
+   "mean": 96.08,
+   "lo": 95.627,
+   "hi": 96.516,
+   "seed_sd": null
+  },
+  "kong|resample|note_offset": {
+   "mean": 75.543,
+   "lo": 72.402,
+   "hi": 78.595,
+   "seed_sd": null
+  }
+ },
+ "compensation": {
+  "run4|recentre-none|frame": {
+   "mean": 0.354,
+   "lo": 0.18,
+   "hi": 0.523
+  },
+  "run4|recentre-none|note": {
+   "mean": 0.262,
+   "lo": 0.158,
+   "hi": 0.378
+  },
+  "run4|recentre-none|note_offset": {
+   "mean": 0.981,
+   "lo": 0.612,
+   "hi": 1.391
+  },
+  "run5|recentre-none|frame": {
+   "mean": 0.126,
+   "lo": 0.004,
+   "hi": 0.236
+  },
+  "run5|recentre-none|note": {
+   "mean": 0.137,
+   "lo": 0.057,
+   "hi": 0.231
+  },
+  "run5|recentre-none|note_offset": {
+   "mean": 0.304,
+   "lo": 0.126,
+   "hi": 0.502
+  },
+  "kong|resample-none|frame": {
+   "mean": 0.263,
+   "lo": 0.141,
+   "hi": 0.377
+  },
+  "kong|resample-none|note": {
+   "mean": 0.287,
+   "lo": 0.207,
+   "hi": 0.372
+  },
+  "kong|resample-none|note_offset": {
+   "mean": 0.534,
+   "lo": 0.34,
+   "hi": 0.719
+  }
+ },
+ "between_groups": {
+  "run5-run4|none|frame": {
+   "mean": 0.209,
+   "lo": -0.098,
+   "hi": 0.554
+  },
+  "run5-run4|none|note": {
+   "mean": 0.01,
+   "lo": -0.253,
+   "hi": 0.274
+  },
+  "run5-run4|none|note_offset": {
+   "mean": 0.453,
+   "lo": -0.52,
+   "hi": 1.376
+  },
+  "kong-run4|none|frame": {
+   "mean": 2.203,
+   "lo": 1.235,
+   "hi": 3.089
+  },
+  "kong-run4|none|note": {
+   "mean": 5.123,
+   "lo": 4.645,
+   "hi": 5.633
+  },
+  "kong-run4|none|note_offset": {
+   "mean": 8.589,
+   "lo": 7.219,
+   "hi": 9.994
+  },
+  "kong-run5|none|frame": {
+   "mean": 1.994,
+   "lo": 0.934,
+   "hi": 2.923
+  },
+  "kong-run5|none|note": {
+   "mean": 5.112,
+   "lo": 4.685,
+   "hi": 5.56
+  },
+  "kong-run5|none|note_offset": {
+   "mean": 8.136,
+   "lo": 6.868,
+   "hi": 9.291
+  }
+ },
+ "tuning": {
+  "n": 106,
+  "median": -1.0000000000000009,
+  "q1": -2.9999999999999973,
+  "q3": 10.999999999999998,
+  "min": -6.0,
+  "max": 12.0,
+  "share_abs_ge_10": 0.2641509433962264,
+  "share_abs_ge_15": 0.0
+ },
+ "tuning_by_date": {
+  "spearman_date_vs_tuning": 0.715,
+  "first": "2024-02-14",
+  "last": "2024-09-05",
+  "median_by_month": {
+   "2024-02": -2.9999999999999973,
+   "2024-03": -2.0000000000000018,
+   "2024-04": -3.9999999999999982,
+   "2024-09": 10.999999999999998
+  },
+  "n_by_month": {
+   "2024-02": 35,
+   "2024-03": 15,
+   "2024-04": 7,
+   "2024-09": 49
+  }
+ }
+}

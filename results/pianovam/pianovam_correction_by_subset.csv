@@ -1,0 +1,43 @@
+system,metric,subset,n,diff,lo,hi
+run4,note,all 106,106,0.262,0.161,0.382
+run4,note,Feb-Apr (tuning ~-3),57,-0.1,-0.143,-0.053
+run4,note,Sep (tuning ~+11),49,0.682,0.523,0.873
+run4,note,|tuning| >= 8,47,0.697,0.533,0.898
+run4,note,|tuning| < 8,59,-0.085,-0.129,-0.037
+run4,note,test split,9,0.222,-0.053,0.535
+run4,note,"spearman(tuning, gain)",106,0.761,,
+run4,note_offset,all 106,106,0.981,0.617,1.39
+run4,note_offset,Feb-Apr (tuning ~-3),57,0.064,-0.013,0.153
+run4,note_offset,Sep (tuning ~+11),49,2.047,1.294,2.846
+run4,note_offset,|tuning| >= 8,47,1.99,1.236,2.786
+run4,note_offset,|tuning| < 8,59,0.177,0.016,0.401
+run4,note_offset,test split,9,0.839,0.147,1.773
+run4,note_offset,"spearman(tuning, gain)",106,0.518,,
+run5,note,all 106,106,0.137,0.06,0.228
+run5,note,Feb-Apr (tuning ~-3),57,-0.045,-0.116,0.02
+run5,note,Sep (tuning ~+11),49,0.348,0.186,0.527
+run5,note,|tuning| >= 8,47,0.36,0.185,0.544
+run5,note,|tuning| < 8,59,-0.041,-0.103,0.018
+run5,note,test split,9,0.14,-0.052,0.384
+run5,note,"spearman(tuning, gain)",106,0.59,,
+run5,note_offset,all 106,106,0.304,0.124,0.505
+run5,note_offset,Feb-Apr (tuning ~-3),57,-0.006,-0.192,0.099
+run5,note_offset,Sep (tuning ~+11),49,0.664,0.249,1.107
+run5,note_offset,|tuning| >= 8,47,0.665,0.242,1.088
+run5,note_offset,|tuning| < 8,59,0.016,-0.166,0.125
+run5,note_offset,test split,9,0.559,-0.019,1.153
+run5,note_offset,"spearman(tuning, gain)",106,0.319,,
+kong,note,all 106,106,0.287,0.205,0.366
+kong,note,Feb-Apr (tuning ~-3),57,0.283,0.224,0.345
+kong,note,Sep (tuning ~+11),49,0.292,0.13,0.455
+kong,note,|tuning| >= 8,47,0.315,0.165,0.47
+kong,note,|tuning| < 8,59,0.265,0.177,0.343
+kong,note,test split,9,0.255,0.109,0.441
+kong,note,"spearman(tuning, gain)",106,-0.126,,
+kong,note_offset,all 106,106,0.534,0.352,0.726
+kong,note_offset,Feb-Apr (tuning ~-3),57,0.363,0.235,0.506
+kong,note_offset,Sep (tuning ~+11),49,0.732,0.361,1.091
+kong,note_offset,|tuning| >= 8,47,0.742,0.355,1.089
+kong,note_offset,|tuning| < 8,59,0.368,0.22,0.529
+kong,note_offset,test split,9,0.398,0.065,0.808
+kong,note_offset,"spearman(tuning, gain)",106,0.245,,
