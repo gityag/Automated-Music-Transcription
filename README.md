@@ -35,11 +35,13 @@ protocol. Speed: 60 s of audio, Apple M3, 4 CPU threads.
    (run5) recovers 11.4 points [10.3, 12.8] at +35 cents and changes nothing on
    clean audio. Estimating the tuning and re-centring the CQT at test time
    keeps note F1 at 92.8–93.0 from −45 to +35 cents for both run4 and run5. The
-   estimated tuning does as well as the true tuning, within 0.15 points. But
-   every real recording tested (MAESTRO, MAPS, SMD; 424 pieces) lies within
-   12 cents of A440. There re-centring gains nothing and can cost up to 1.2
-   points of note+offset F1, so it should only be applied when the estimate is
-   15 cents or more off.
+   estimated tuning does as well as the true tuning, within 0.15 points. On real
+   recordings (530 pieces from MAESTRO, MAPS, SMD and PianoVAM, all within 12
+   cents of A440) it helps where the piano is 8 cents or more off: on
+   PianoVAM's September sessions, recorded on a piano 11 cents sharp, it adds
+   2.0 [1.3, 2.8] points of note+offset F1 for run4. Closer to A440 it gains
+   nothing and can cost up to 1.2 points, so the transcription script corrects
+   only from 8 cents.
 4. **About 21x faster than Kong et al.'s released checkpoint on a CPU, with
    11x fewer parameters, at 4 points lower note F1 on SMD.** Counting only
    Kong et al.'s note model (24.7M parameters, an estimated 59% of its run
@@ -74,7 +76,7 @@ python scripts/transcribe.py my_piano.mp3 --ckpt models/run5_best.pt --offset 30
 
 Any format librosa can read works. Decoding thresholds default to the values
 tuned on MAESTRO validation (frame 0.5, onset 0.9). The script estimates the
-recording's tuning and re-centres the CQT only when it is 15 cents or more
+recording's tuning and re-centres the CQT only when it is 8 cents or more
 from A440 (`--tuning auto`, the default); `--tuning off` never corrects and
 `--tuning 20` forces a 20-cent correction. In Python,
 `transcribe_audio(..., tuning_cents=x)` re-centres on any offset and
@@ -254,9 +256,10 @@ against 92.73 / 77.49; Kong et al.: 96.82 / 84.65 against 96.8 / 84.7).
 ![Detuning sensitivity on SMD against the measured tuning of every real recording](figures/fig7_real_tuning_vs_sensitivity.png)
 
 - MAESTRO is close to standard pitch: median +1 cent, interquartile range −1
-  to +3, range −4 to +8. Over all 424 real recordings tested, none is 15
-  cents or more from A440; only SMD has any at 10 cents or more (12% of its
-  pieces, at most +12) (`results/tuning/real_tuning_spread.csv`).
+  to +3, range −4 to +8. Over all 530 real recordings tested (with PianoVAM,
+  below), none is 15 cents or more from A440; 10 cents or more occur only in
+  SMD (12% of its pieces, at most +12) and in PianoVAM's September sessions
+  (`results/tuning/real_tuning_spread.csv`, `results/pianovam/`).
 - Re-centring changes MAESTRO scores by 0.05 points or less for every model
   and split. Resampling costs Kong et al.'s model 0.1 points of note+offset
   F1 (`results/tuning/maestro_tuning_paired.csv`).
@@ -270,12 +273,52 @@ against 92.73 / 77.49; Kong et al.: 96.82 / 84.65 against 96.8 / 84.7).
   estimate is at least T cents off was scored on validation for T from 0 to
   15 (`results/tuning/maestro_gate_threshold.csv`). Note+offset F1 rises
   slightly with T (run4: 77.94 always on, 77.98 at T ≥ 8, where nothing is
-  corrected). Validation can therefore rule out correcting within ±8 cents
-  but cannot place the switch-on point beyond that. The transcription script uses 15 cents:
-  no real recording reaches it, and on SMD a fixed-reference model loses
-  about 1.5 points of note F1 at 17–23 cents from A440. On test, the
-  gated correction is identical to no correction (77.59 against 77.54 always
-  on). The 15-cent point has not been tested on a real out-of-tune piano.
+  corrected). Validation therefore rules out correcting within ±8 cents but
+  cannot place the switch-on point beyond that. Release v1.1 used 15 cents,
+  taken from the synthetic curves; PianoVAM (below) then showed real gains at
+  8–12 cents, so the script now uses 8, the smallest value validation allows.
+  On MAESTRO test, both rules equal no correction (77.59 against 77.54 always
+  on).
+
+### A practice piano that changed pitch (PianoVAM)
+
+[PianoVAM](https://huggingface.co/datasets/PianoVAM/PianoVAM_v1) (Kim et al.,
+ISMIR 2025) holds 106 solo recordings (about 21 h) of amateur practice
+sessions on one Disklavier, with aligned MIDI. None of it was used for
+training or any choice. All 106 were transcribed with and without
+correction (`results/pianovam/`, summarised by
+`scripts/summarize_external.py`).
+
+| F1 % (note / note+offset), 106 recordings | No correction | Corrected |
+|---|---|---|
+| run4 (2 seeds) | 90.7 / 66.4 | 90.9 / 67.4 |
+| run5 (3 seeds) | 90.7 / 66.9 | 90.8 / 67.2 |
+| Kong et al. 2021 | 95.8 / 75.0 | 96.1 / 75.5 |
+
+- **The piano's pitch moved by about 14 cents.** Sessions from February to
+  April 2024 (57 recordings) estimate at −3 cents (range −6 to −1); sessions
+  from September 2024 (49) at +11 (range +8 to +12). The two periods have
+  different performers, so scores between periods are not comparable; the
+  effect of correction is, because it compares each recording with itself.
+- **Correction helps the sharp sessions.** In September, re-centring adds
+  0.7 [0.5, 0.9] note F1 and 2.0 [1.3, 2.8] note+offset F1 for run4, and
+  0.3 [0.2, 0.5] and 0.7 [0.2, 1.1] for run5. In February–April it changes
+  note F1 by −0.1 [−0.1, −0.1] and note+offset F1 by +0.1 [−0.0, 0.2] for
+  run4. The gain grows with the estimated offset (Spearman 0.76 for run4
+  note F1; `results/pianovam/pianovam_correction_by_subset.csv`).
+- **The augmentation already covers part of it.** run5 gains a third to a
+  half as much as run4 from correction; without correction it leads run4 by
+  1.1 [−0.5, 2.5] note+offset points in September and trails by 0.1 in
+  spring.
+- **Switch-on point.** The v1.1 rule (15 cents) corrects no PianoVAM
+  recording. Correcting from 8 cents corrects the 47 recordings at 8 cents or
+  more and gives run4 91.0 / 67.3, against 90.7 / 66.4 without correction and
+  90.9 / 67.4 always on (`results/pianovam/pianovam_gate_scan.csv`). The same
+  8-cent rule changes SMD by +0.1 / +0.1 (25 of 50 corrected), MAPS ENSTDkCl
+  by 0.0 / −0.1 (1 of 30) and MAESTRO by nothing. Because 8 was adopted after
+  seeing PianoVAM, its PianoVAM numbers are not an independent test.
+- Kong et al.'s model is 5.1 [4.6, 5.6] note F1 and 8.6 [7.2, 10.0]
+  note+offset F1 ahead of run4 here, a wider gap than on MAESTRO or SMD.
 
 ### Other degradations (SMD, note F1 %, change from clean in brackets)
 
@@ -419,10 +462,10 @@ models/                checkpoints (not in git; see Releases)
 - No velocity or pedal output: every note gets velocity 100.
 - 12 bins per octave limit pitch resolution; tuning offsets are handled by
   re-centring the bins, not by finer bins.
-- Re-centring was shown to help only on synthetic, global detuning of SMD.
-  All 424 real recordings tested lie within 12 cents of A440, where it gains
-  nothing. A piano that is really out of tune has not been tested, so the
-  15-cent switch-on point rests on synthetic evidence.
+- The largest real offset tested is 12 cents (PianoVAM, SMD). Larger real
+  offsets, and pianos tuned unevenly across the keyboard, are untested; the
+  synthetic SMD sweep is the only evidence beyond 12 cents. The 8-cent
+  switch-on point was set after seeing PianoVAM.
 - The tuning estimate wraps at ±50 cents: a piano more than a quarter-tone off
   would be read one key away.
 - Trained only on MAESTRO (one piano type, concert recordings). Noise and

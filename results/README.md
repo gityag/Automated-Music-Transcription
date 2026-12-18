@@ -10,6 +10,7 @@ per piece, with per-piece values and bootstrap intervals alongside.
 | `smd/` | The same on SMD, plus the robustness table and simple baselines | `evaluate_model.py`, `eval_kong.py`, `robustness_table.py`, `run_baselines.py` |
 | `seeds/` | Means and spreads over seeds, and seed-and-piece bootstrap differences between runs | `summarize_seeds.py` |
 | `pedal/` | SMD note+offset F1 at sustain-pedal cut-offs 64, 40 and 21, for our models and Kong et al.'s | analysis cells; `save_kong_notes.py` |
+| `pianovam/` | PianoVAM (106 solo practice recordings), with and without tuning correction, tuning by session date, effect of correction by subset, switch-on scan | `eval_external_set.py --midi-dir`, `summarize_external.py` |
 | `maps/` | MAPS ENSTDkAm and ENSTDkCl, with and without tuning compensation, and paired differences | `eval_external_set.py` |
 | `tuning/detune_sweep/` | SMD note F1 under synthetic detuning from −45 to +45 cents | `robustness.py` (`detune_<cents>c`) |
 | `tuning/recentring_smd/` | The same sweep with no, oracle and estimated CQT re-centring | `tuning_compensation.py` |

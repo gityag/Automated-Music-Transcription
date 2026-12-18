@@ -165,8 +165,12 @@ whatever the augmentation.
 - Kwon et al. (2024, Table I) list Kong et al.'s model at 96.8 / 84.7 on
   MAESTRO v3, the same as this repository's evaluation code gives it.
 - No public dataset with an out-of-tune acoustic piano and aligned MIDI was
-  found. The sets measured here (MAESTRO, MAPS, SMD; 424 recordings) all lie
-  within 12 cents of A440.
+  found. The sets measured here (MAESTRO, MAPS, SMD and PianoVAM; 530
+  recordings) all lie within 12 cents of A440. PianoVAM
+  ([Kim et al. 2025](https://arxiv.org/abs/2509.08800), ISMIR, not read in
+  full), recorded on one Disklavier during practice sessions, moves from about
+  −3 to +11 cents between spring and September 2024, the largest real drift
+  found here.
 
 ## Coverage
 
