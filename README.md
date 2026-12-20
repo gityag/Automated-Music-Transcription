@@ -451,7 +451,7 @@ results/               every reported number (index: results/README.md)
 figures/               README and paper figures
 docs/                  progress notes, design decisions, literature review
 tests/                 unit and end-to-end tests
-app.py, space/         Hugging Face Space demo
+app.py, space/         Hugging Face Space demo (huggingface.co/spaces/manny7142/piano-transcription)
 legacy/                the original pipeline, kept for reference only
 data/                  datasets, feature caches, Kaggle archives (not in git)
 models/                checkpoints (not in git; see Releases)

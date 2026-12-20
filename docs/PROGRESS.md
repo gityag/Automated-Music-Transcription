@@ -269,3 +269,16 @@ Literature check in `docs/literature_review.md`.
 evaluation protocol is not yet frozen (Stage 2).
 
 ---
+
+## 2026-12-20 -- Web demo deployed
+
+The demo runs at https://huggingface.co/spaces/manny7142/piano-transcription
+with the v1.1 package and `run5_best.pt` (15-cent switch-on point). Free
+accounts can only host Gradio Spaces on ZeroGPU hardware, which supports
+Python 3.10 or 3.12 and PyTorch 2.8 or later, so `space/README.md` now asks
+for Python 3.12, `space/requirements.txt` takes the default PyTorch build,
+and `transcribe` in `app.py` is wrapped in `spaces.GPU` when that package is
+present (a no-op elsewhere). The model itself still runs on the CPU. Smoke
+test: a 40 s solo piano excerpt gave 455 notes in 3.8 s, tuning estimated
+at +7 cents (no correction).
+
