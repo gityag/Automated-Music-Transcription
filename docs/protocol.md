@@ -20,7 +20,8 @@ those results may be cited, but not as tests of the hypotheses below.
 | In-domain validation | MAESTRO v3 validation: 24 pieces for checkpoint and decoding thresholds (unchanged), all 137 for comparisons between configurations | every choice |
 | Out-of-domain development | PianoVAM (106 solo recordings), MAPS ENSTDkAm and ENSTDkCl (60), SMD (50) | Stage 3 comparisons; all were already looked at during the exploratory work, so they cannot serve as clean tests |
 | In-domain test | MAESTRO v3 test (177) | Stage 4 only, once per frozen configuration |
-| Out-of-domain test | **To be chosen before freezing** (decision 1 below) | Stage 4 only, once |
+| Out-of-domain test, primary | Studio MAESTRO (Edwards et al. 2024; Zenodo 10082144, 16 kHz mono mix): the 177 MAESTRO v3 test pieces re-recorded in a studio on a Yamaha C6X Disklavier | Stage 4 only, once; H5 and H7 are decided here |
+| Out-of-domain test, secondary | MDS dataset (Martak, Hu and Widmer; Zenodo 17467279, CC BY 4.0): Disklavier recordings in genre, random and MAESTRO-test subsets | Stage 4 only, once; reported per subset, descriptively, not used to decide a hypothesis |
 
 ## 3. Fixed evaluation settings
 
@@ -33,6 +34,11 @@ those results may be cited, but not as tests of the hypotheses below.
 - Decoding: thresholds tuned on the 24 validation pieces by note+offset F1.
 - Tuning correction: estimate with `amt.features.tuning`, correct when
   |estimate| >= 8 cents (the v1.1 value was 15; see Deviations).
+- Test-set preparation: before any scoring, `scripts/check_test_sets.py`
+  checks file coverage and estimates each recording's audio-MIDI lag from
+  onset strength alone (no transcription model). A lag is corrected only if
+  it is constant within a set and larger than 10 ms; the correction is
+  recorded under Deviations before Stage 4.
 - Statistics: three training seeds per configuration that is claimed;
   two-level bootstrap over seeds and pieces, 4,000 resamples, 95 %
   intervals; a difference counts only if its interval excludes zero and
@@ -79,14 +85,17 @@ Fixed before any Stage 4 number exists:
 
 ## 7. Open decisions for the owner (before freezing)
 
-1. **Out-of-domain test set.** It must have real piano audio with aligned
-   MIDI and must not have been looked at. Candidates, availability still
-   to check: the studio re-recordings of MAESTRO pieces made by Edwards et
-   al. (2024); the Disklavier re-recordings of Hu et al. (2024); new
-   recordings made on a known piano, ideally including one session on a
-   piano left out of tune.
-2. Whether H7 belongs in the protocol, or the paper stays an evaluation
-   study whatever the gap.
+1. **Out-of-domain test set. Decided 2026-12-20:** Studio MAESTRO
+   (primary) and MDS (secondary), see section 2. Considered and not used:
+   the re-recorded MAESTRO subset of Hu et al. (2024, Zenodo 13897703),
+   from the same group and piano setup as MDS, whose MAESTRO-test subset
+   covers the same ground; Batik-plays-Mozart, whose audio is not public;
+   new recordings, too costly for now. Neither test set is expected to
+   contain a piano 8 cents or more from A440, so H6 is likely untested
+   (decision 2).
+2. Whether H6 stays, given that the chosen test sets are unlikely to test
+   it, and whether H7 belongs in the protocol, or the paper stays an
+   evaluation study whatever the gap.
 3. The compute budget in section 5.
 
 ## Deviations
