@@ -26,6 +26,13 @@ import numpy as np
 import pretty_midi
 from matplotlib.figure import Figure
 
+try:  # Hugging Face ZeroGPU hardware; a no-op elsewhere
+    import spaces
+    _gpu_slot = spaces.GPU(duration=30)
+except ImportError:
+    def _gpu_slot(fn):
+        return fn
+
 from amt.features.tuning import AUTO_TUNING_THRESHOLD_CENTS, auto_tuning_cents
 from amt.inference import default_thresholds, load_checkpoint, notes_to_midi, transcribe_audio
 
@@ -92,6 +99,7 @@ def sine_preview(notes) -> np.ndarray:
     return (0.8 * y / peak).astype(np.float32)
 
 
+@_gpu_slot
 def transcribe(audio_path, onset_thr: float, frame_thr: float, fix_tuning: bool = True):
     if not audio_path:
         raise ValueError("Upload or record some piano audio first.")
