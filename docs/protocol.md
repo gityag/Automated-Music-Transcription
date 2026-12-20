@@ -1,0 +1,96 @@
+# Evaluation protocol (Stage 2)
+
+Status: **DRAFT, not frozen.** It becomes binding when the owner approves it
+and a commit changes this line to "Frozen on <date>". From then on, any
+change is recorded under "Deviations" with its date and reason, and no
+Stage 3 result is looked at on a test set before Stage 4.
+
+## 1. What this protocol governs
+
+Stage 3 (method development) and Stage 4 (one-time evaluation) of the
+compact log-CQT transcriber. Everything reported before this file was
+frozen (v1.0, v1.1, the tuning study up to 2026-12-18) is exploratory:
+those results may be cited, but not as tests of the hypotheses below.
+
+## 2. Data roles
+
+| Role | Sets | Used for |
+|---|---|---|
+| Training | MAESTRO v3 train (962 pieces) | fitting only |
+| In-domain validation | MAESTRO v3 validation: 24 pieces for checkpoint and decoding thresholds (unchanged), all 137 for comparisons between configurations | every choice |
+| Out-of-domain development | PianoVAM (106 solo recordings), MAPS ENSTDkAm and ENSTDkCl (60), SMD (50) | Stage 3 comparisons; all were already looked at during the exploratory work, so they cannot serve as clean tests |
+| In-domain test | MAESTRO v3 test (177) | Stage 4 only, once per frozen configuration |
+| Out-of-domain test | **To be chosen before freezing** (decision 1 below) | Stage 4 only, once |
+
+## 3. Fixed evaluation settings
+
+- References: MIDI note times via pretty_midi; note ends extended while
+  CC64 >= 64, never past the next onset of the same pitch; a pedal down at
+  file end closes there; duplicates removed. SMD offset scores are also
+  reported at CC64 >= 21 as a secondary figure.
+- Metrics: mir_eval note F1 (onset 50 ms) and note+offset F1 (offset
+  max(20 %, 50 ms)); frame F1 at 62.5 Hz; per-piece averages.
+- Decoding: thresholds tuned on the 24 validation pieces by note+offset F1.
+- Tuning correction: estimate with `amt.features.tuning`, correct when
+  |estimate| >= 8 cents (the v1.1 value was 15; see Deviations).
+- Statistics: three training seeds per configuration that is claimed;
+  two-level bootstrap over seeds and pieces, 4,000 resamples, 95 %
+  intervals; a difference counts only if its interval excludes zero and
+  its mean exceeds the practical threshold of the hypothesis.
+
+## 4. Hypotheses for Stages 3-4
+
+Each has a pass condition fixed now. Values are in F1 points.
+
+- **H5, out-of-domain robustness.** Adding audio-effect augmentation
+  (random EQ, noise, reverberation) to run5's training improves mean note
+  F1 on the out-of-domain test by at least 1.0, with the interval above
+  zero, and costs no more than 0.3 note+offset F1 on MAESTRO test.
+- **H6, tuning correction on real audio.** On out-of-domain test
+  recordings whose estimate is 8 cents or more from A440, correction
+  improves note+offset F1 with the interval above zero; on the remaining
+  recordings it changes note+offset F1 by no less than -0.3.
+- **H7, gap to the reference.** The best Stage 3 configuration closes at
+  least half of the note F1 gap to Kong et al.'s released model on the
+  out-of-domain test (5.1 points on PianoVAM in the exploratory work).
+
+A hypothesis whose test set lacks the needed recordings (for H6, none at
+8 cents or more) is reported as untested, not as failed.
+
+## 5. Selection and stopping rules
+
+- Every choice (augmentation strength, architecture, thresholds) is made
+  on validation and out-of-domain development data only.
+- A Stage 3 idea is screened with one seed. It continues to three seeds
+  only if it gains at least 0.5 note F1 on PianoVAM without losing more
+  than 0.3 note+offset F1 on MAESTRO validation; otherwise it is dropped
+  and logged.
+- At most three configurations reach Stage 4.
+- Compute budget for Stages 3-4: 80 T4 GPU-hours. If it runs out, Stage 4
+  evaluates what exists.
+
+## 6. What the results allow afterwards
+
+Fixed before any Stage 4 number exists:
+
+- No hypothesis passes: a technical report and the repository; no paper.
+- H5 or H6 passes: an ISMIR late-breaking/demo submission.
+- H5 and H7 pass, with H6 passing or untested: a full ISMIR paper.
+
+## 7. Open decisions for the owner (before freezing)
+
+1. **Out-of-domain test set.** It must have real piano audio with aligned
+   MIDI and must not have been looked at. Candidates, availability still
+   to check: the studio re-recordings of MAESTRO pieces made by Edwards et
+   al. (2024); the Disklavier re-recordings of Hu et al. (2024); new
+   recordings made on a known piano, ideally including one session on a
+   piano left out of tune.
+2. Whether H7 belongs in the protocol, or the paper stays an evaluation
+   study whatever the gap.
+3. The compute budget in section 5.
+
+## Deviations
+
+| Date | Change | Reason |
+|---|---|---|
+| 2026-12-18 | Tuning switch-on point 15 -> 8 cents | PianoVAM sessions at 8-12 cents gained from correction; made before this protocol, so PianoVAM is not an independent test of it |
