@@ -1,6 +1,6 @@
 # Progress Log
 
-Dated entries, most recent first. This is the raw material for the
+Dated entries, oldest first. This is the raw material for the
 capstone report's methodology section -- write here as you go, not
 after the fact.
 
@@ -211,5 +211,61 @@ logic), so it will be reused unchanged once MAESTRO's official split
 column is wired in as the grouping source.
 
 **Not yet done:** the `mir_eval`-based evaluation module. Next.
+
+---
+
+## 2026-09-30 to 2026-10-18 -- First models, evaluation and v1.0
+
+**Built:** frame- and note-level metrics scored against continuous MIDI
+times; silence and spectral-peak baselines; MAESTRO and SMD feature
+caches; the CNN with an onset head (run2), the residual per-pitch BiGRU
+(run3) and the harmonic dilated convolution (run4); threshold tuning on
+MAESTRO validation by note+offset F1; piece-level bootstrap intervals;
+audio-to-MIDI inference; Kong et al.'s released model scored with the
+same protocol; error analysis, robustness and CPU speed benchmarks; the
+Gradio demo. Tagged v1.0 (`run4_best.pt`).
+
+**Results (single seeds then):** run4 92.7 / 77.5 note / note+offset F1
+on MAESTRO v3 test; the GRU raised note+offset F1 from 59.1 to 76.5;
+20 epochs gave nothing over 10.
+
+---
+
+## 2026-12-01 to 2026-12-18 -- Stage 1 stabilization, tuning study, v1.1
+
+**Engineering:** run provenance in every checkpoint (commit, versions,
+hardware); explicit 80 dB CQT floor; corrected the chunked-GRU inference
+claim; a pedal still down at the end of a file now ends there; MIDI
+files above 10 million ticks load; `results/` grouped by dataset and
+experiment with an index.
+
+**Seeds:** three seeds for run3, run4 and run5. run4 - run3 note+offset
+F1: +1.0 [0.7, 1.4] on MAESTRO, +0.8 [0.0, 1.6] on SMD, so the harmonic
+convolution claim stands. run5 (run4 + random +-30-cent CQT shifts) is
+within 0.25 points of run4 on clean audio.
+
+**Tuning:** on SMD detuned by -45 to +45 cents, run5 recovers 11.4 note
+F1 at +35 cents over run4, and re-centring the CQT on an estimated tuning
+keeps note F1 at 92.8-93.0 from -45 to +35. Real recordings (530 from
+MAESTRO, MAPS, SMD, PianoVAM) all lie within 12 cents of A440. PianoVAM's
+practice piano moved from about -3 to +11 cents between spring and
+September 2024; correction adds 2.0 note+offset points for run4 on the
+September sessions and nothing near A440. The switch-on point went from
+15 cents (v1.1) to 8 cents after PianoVAM, which is therefore not an
+independent test of it.
+
+**Protocol findings:** the sustain-pedal cut-off moves SMD note+offset F1
+by about 27 points for every system; a published SMD score for Kong et
+al.'s model matches our cut-off 64, not the 21 its authors state
+(unresolved). The 4 kHz low-pass "robustness" was a property of the
+front end.
+
+**Releases:** v1.1 (2026-12-09) with `run5_best.pt`, the tuning option in
+`scripts/transcribe.py`, release notes in `docs/releases/v1.1.md`.
+Literature check in `docs/literature_review.md`.
+
+**Known gaps:** no velocity or pedal output; Kong et al.'s model leads by
+5.1 note F1 on PianoVAM; no real recording beyond 12 cents; the
+evaluation protocol is not yet frozen (Stage 2).
 
 ---
