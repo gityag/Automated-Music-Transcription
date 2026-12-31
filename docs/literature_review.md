@@ -159,9 +159,13 @@ whatever the augmentation.
 - [Hu et al. 2024](https://arxiv.org/abs/2406.08454) (ISMIR) re-record MAESTRO
   pieces on a Disklavier and add reverberation and white noise; they apply no
   pitch shift or detuning.
-- [Marták et al. 2025](https://doi.org/10.1186/s13636-025-00428-z) (not read in
-  full) separate sound and genre shifts and measure note F1 drops of 20 and 14
-  points; no tuning shift is reported.
+- [Marták et al. 2025](https://doi.org/10.1186/s13636-025-00428-z) separate
+  sound and genre shifts with the MDS corpus. Their 20- and 14-point drops are
+  note F1 with onset, offset and velocity (sound: original vs Disklavier audio
+  of the same 20 MAESTRO test pieces; genre: Disklavier MAEtest vs the genre
+  set). Onset-only detection is described as surprisingly robust to the sound
+  change, while offsets lose about 16 points. The piano was freshly tuned; no
+  tuning shift is studied. See section 8.
 - Kwon et al. (2024, Table I) list Kong et al.'s model at 96.8 / 84.7 on
   MAESTRO v3, the same as this repository's evaluation code gives it.
 - No public dataset with an out-of-tune acoustic piano and aligned MIDI was
@@ -172,9 +176,67 @@ whatever the augmentation.
   −3 to +11 cents between spring and September 2024, the largest real drift
   found here.
 
+## 8. Update 2026-12-31: robustness, compact models and the Stage 4 test sets
+
+**Compact and robust models already exist, so neither property is new on its
+own.** [Kusaka 2024](https://doi.org/10.23919/eusipco63174.2024.10715008)
+(not read in full) pair a lightweight online network with an augmentation
+scheme for in-the-wild recordings, reporting a 14.3-point note F1 gain from
+augmentation on realistic audio and 82.9 % less computation than the
+state-of-the-art model. [Kwon 2024](https://doi.org/10.1109/taslp.2024.3507568)
+build compact autoregressive models with cross-dataset evaluation.
+[Venohr 2026](https://doi.org/10.5281/zenodo.25466217) (not read in full)
+report an instrument-agnostic CNN under 50K parameters that stays stable on
+noisy real recordings. What this repository can still add is (a) augmentation
+applied to cached CQT features, which keeps training cost unchanged, (b) the
+tuning measurements and correction on real recordings, and (c) a pre-registered
+out-of-domain evaluation with seed-and-piece intervals and the pedal-convention
+audit.
+
+**Which augmentations matter.** In [Edwards 2024](https://doi.org/10.1109/LSP.2024.3363646)
+(Tables III and IV, MAPS note-onset F1, Kong architecture) pitch shift (±10
+cents) and reverberation (14 measured impulse responses) carry the gains: each
+alone adds about 3 points, and leaving either out of the full pipeline costs
+about 3.5. Seven-band EQ (−10 to +5 dB) and background noise (17.5-25 dB SNR)
+add about nothing on MAESTRO-trained models. run5 already trains with a ±30-cent
+shift, so the remaining lever is reverberation; the expected H5 gain is
+smaller than Edwards et al.'s 6 points over an unaugmented Kong model.
+[Kim 2024](https://doi.org/10.48550/arxiv.2410.14122) (not read in full)
+study white-noise injection for Onsets and Frames.
+
+**Acoustic shift is large and onset-robust.** Edwards et al. report that a model
+trained only on Studio MAESTRO scores 97.3 onset F1 on Studio MAESTRO and 80.8
+on original MAESTRO, so the two recording setups differ strongly; models must
+therefore never be trained on Studio MAESTRO audio if its test split is to stay
+out-of-domain. Their own released model was trained on it and is a fair
+reference only on MDS. Marták et al. find onsets robust to sound change and
+offsets fragile, which makes note+offset F1 the more sensitive secondary
+measure for H5.
+
+**Other routes to robustness.** [McLeod 2025](https://doi.org/10.1109/icassp49660.2025.10890396)
+(not read in full) aggregate a fixed model's outputs over pitch-shifted copies
+of the input at test time, improving out-of-domain piano and other
+instruments without retraining; it is a cheap inference-only comparison for
+the tuning work. [Xia 2026](https://doi.org/10.48550/arxiv.2610.11197) (preprint,
+not read in full) find that broader timbral coverage of rendered training data
+improves out-of-domain transcription more than realistic score structure.
+
+**Test sets.** Studio MAESTRO (Edwards et al., Zenodo 10082144) holds all 1,276
+MAESTRO recordings re-recorded on a Yamaha C6X Disklavier in a studio, as a
+16 kHz mono mix. MDS (Marták et al., Zenodo 17467279) holds 100 genre pieces,
+72 random sequences and 20 MAESTRO test pieces in both original and
+Disklavier audio, recorded on a Yamaha C1X Disklavier with a pair of AKG P420
+microphones in a carpeted room. Hu et al.'s ISMIR 2024 re-recordings (Zenodo
+13897703) come from the same group and overlap MDS's MAESTRO-test subset.
+
 ## Coverage
 
-Coverage: No literature connector was used. Sources came from web search and
+Coverage (section 8): OpenAlex was searched and its citation graph followed
+from Edwards et al.; Edwards et al. and Marták et al. were read through
+automatic summaries of their full text, and papers without an open full text
+are marked. Venohr and Weiß's PDF could not be fetched.
+
+Coverage (sections 1-7): No literature connector was used. Sources came from web search and
 from fetching arXiv full texts, so ISMIR and ICASSP papers without full-text
 access were judged from abstracts and are marked. The papers I read came to me
 as an automatic summary of their full text, not the text itself, so check any
