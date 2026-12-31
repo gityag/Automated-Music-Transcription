@@ -23,6 +23,16 @@ those results may be cited, but not as tests of the hypotheses below.
 | Out-of-domain test, primary | Studio MAESTRO (Edwards et al. 2024; Zenodo 10082144, 16 kHz mono mix): the 177 MAESTRO v3 test pieces re-recorded in a studio on a Yamaha C6X Disklavier | Stage 4 only, once; H5 and H7 are decided here |
 | Out-of-domain test, secondary | MDS dataset (Martak, Hu and Widmer; Zenodo 17467279, CC BY 4.0): Disklavier recordings in genre, random and MAESTRO-test subsets | Stage 4 only, once; reported per subset, descriptively, not used to decide a hypothesis |
 
+No configuration is trained, tuned or selected on any Studio MAESTRO audio
+(its train and validation splits included), MDS audio, or the re-recordings
+of Hu et al. (2024): a model trained only on Studio MAESTRO scores 97.3 note
+onset F1 there and 80.8 on original MAESTRO (Edwards et al. 2024), so any
+such exposure would make the primary test in-domain.
+
+Reference systems at Stage 4: Kong et al.'s released model on both test
+sets; Edwards et al.'s released model on MDS only, because it was trained on
+Studio MAESTRO.
+
 ## 3. Fixed evaluation settings
 
 - References: MIDI note times via pretty_midi; note ends extended while
@@ -49,9 +59,12 @@ those results may be cited, but not as tests of the hypotheses below.
 Each has a pass condition fixed now. Values are in F1 points.
 
 - **H5, out-of-domain robustness.** Adding audio-effect augmentation
-  (random EQ, noise, reverberation) to run5's training improves mean note
-  F1 on the out-of-domain test by at least 1.0, with the interval above
-  zero, and costs no more than 0.3 note+offset F1 on MAESTRO test.
+  (random EQ, noise, reverberation, applied to the cached CQT features) to
+  run5's training improves mean note F1 on the primary out-of-domain test
+  (Studio MAESTRO) by at least 1.0, with the interval above zero, and costs
+  no more than 0.3 note+offset F1 on MAESTRO test. Note+offset F1 on Studio
+  MAESTRO is reported beside it as the secondary measure (offsets are the
+  more sound-sensitive part, Marták et al. 2025) but does not decide H5.
 - **H6, tuning correction on real audio.** On out-of-domain test
   recordings whose estimate is 8 cents or more from A440, correction
   improves note+offset F1 with the interval above zero; on the remaining
@@ -97,6 +110,12 @@ Fixed before any Stage 4 number exists:
    it, and whether H7 belongs in the protocol, or the paper stays an
    evaluation study whatever the gap.
 3. The compute budget in section 5.
+
+## Preparation log
+
+| Date | Check | Result |
+|---|---|---|
+| 2026-12-31 | `check_test_sets.py`, Kaggle session I (archive listings; 3 recordings per set or MDS folder; first 120 s; 10 ms lag resolution) | Studio MAESTRO: 1,276 recordings, all 177 MAESTRO v3 test pieces present, 16 kHz mono. MDS: 212 recordings (100 genre, 72 random, 20 MAEtest Disklavier, 20 MAEtest original) and 192 MIDI files, every recording paired; Disklavier audio 44.1 kHz mono. Lag after the method's synthetic correction: 10-20 ms on Studio MAESTRO and on MAEtest Disklavier, 10-20 ms on the original MAESTRO audio of the same pieces, 10 ms on random, 20-30 ms with weak peaks on genre. The original MAESTRO audio is aligned to about 3 ms, so 10-20 ms is the method's residual offset on real piano, and no set shows a lag beyond it. To be confirmed on every file, with model-free tuning estimates, before freezing. |
 
 ## Deviations
 
