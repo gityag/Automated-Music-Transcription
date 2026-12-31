@@ -70,11 +70,18 @@ Each has a pass condition fixed now. Values are in F1 points.
   improves note+offset F1 with the interval above zero; on the remaining
   recordings it changes note+offset F1 by no less than -0.3.
 - **H7, gap to the reference.** The best Stage 3 configuration closes at
-  least half of the note F1 gap to Kong et al.'s released model on the
-  out-of-domain test (5.1 points on PianoVAM in the exploratory work).
+  least half of the note F1 gap between run5 and Kong et al.'s released
+  model on Studio MAESTRO, both measured at Stage 4 (the exploratory gap
+  was 5.1 points on PianoVAM).
 
-A hypothesis whose test set lacks the needed recordings (for H6, none at
-8 cents or more) is reported as untested, not as failed.
+A hypothesis whose test set lacks the needed recordings is reported as
+untested, not as failed. H6 is tested on the Disklavier recordings of both
+out-of-domain test sets pooled (Studio MAESTRO test, MDS genre, random and
+MAEtest Disklavier audio). It stays a confirmatory hypothesis only if the
+model-free tuning estimates made before freezing find at least 10 of these
+recordings 8 cents or more from A440; with fewer, H6 is reported as untested
+and the tuning results stay exploratory. This count was fixed on 2026-12-31,
+before the estimates were seen.
 
 ## 5. Selection and stopping rules
 
@@ -96,7 +103,7 @@ Fixed before any Stage 4 number exists:
 - H5 or H6 passes: an ISMIR late-breaking/demo submission.
 - H5 and H7 pass, with H6 passing or untested: a full ISMIR paper.
 
-## 7. Open decisions for the owner (before freezing)
+## 7. Owner decisions (made before freezing)
 
 1. **Out-of-domain test set. Decided 2026-12-20:** Studio MAESTRO
    (primary) and MDS (secondary), see section 2. Considered and not used:
@@ -106,10 +113,13 @@ Fixed before any Stage 4 number exists:
    new recordings, too costly for now. Neither test set is expected to
    contain a piano 8 cents or more from A440, so H6 is likely untested
    (decision 2).
-2. Whether H6 stays, given that the chosen test sets are unlikely to test
-   it, and whether H7 belongs in the protocol, or the paper stays an
-   evaluation study whatever the gap.
-3. The compute budget in section 5.
+2. **H6 and H7. Decided 2026-12-31:** H6 follows the count rule in
+   section 4. H7 stays: it is the condition that separates a full paper
+   from a late-breaking submission, and the gap to Kong et al.'s model is
+   measured on Studio MAESTRO at Stage 4, not taken from PianoVAM.
+3. **Compute budget. Decided 2026-12-31:** 80 T4 GPU-hours for Stages 3-4
+   (section 5). Expected use is 35-40 hours at about 2.5 hours per
+   training run.
 
 ## Preparation log
 
