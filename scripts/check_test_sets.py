@@ -47,10 +47,25 @@ SR = 16000
 HOP = 160  # 10 ms
 
 
+def with_retries(fn, tries: int = 6, first_wait_s: float = 10.0):
+    """Call fn(), retrying on errors with doubling waits (10, 20, 40 ... s):
+    Zenodo answers range requests with occasional 5xx errors under load."""
+    import time
+    for attempt in range(tries):
+        try:
+            return fn()
+        except Exception as e:
+            if attempt == tries - 1:
+                raise
+            wait = first_wait_s * 2 ** attempt
+            print(f"  retry {attempt + 1}/{tries - 1} in {wait:.0f} s after {type(e).__name__}: {e}", flush=True)
+            time.sleep(wait)
+
+
 def open_zip(src: str):
     if src.startswith("http"):
         from remotezip import RemoteZip
-        return RemoteZip(src)
+        return with_retries(lambda: RemoteZip(src))
     return zipfile.ZipFile(src)
 
 

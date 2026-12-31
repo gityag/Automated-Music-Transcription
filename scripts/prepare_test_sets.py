@@ -51,13 +51,24 @@ def _zip(src: str):
     return _ZIPS[src]
 
 
+def _read(src: str, name: str) -> bytes:
+    """Read one archive member, reopening the archive between retries."""
+    def attempt():
+        try:
+            return _zip(src).read(name)
+        except Exception:
+            _ZIPS.pop(src, None)
+            raise
+    return cts.with_retries(attempt)
+
+
 def process(job: dict) -> dict:
     from amt.features.tuning import estimate_tuning_cents
     row = {k: "" for k in FIELDS}
     row.update(set=job["set"], subset=job["subset"], name=job["name"])
     try:
-        data = _zip(job["zip"]).read(job["name"])
-        midi = Path(job["midi_path"]).read_bytes() if job.get("midi_path") else _zip(job["zip"]).read(job["midi_name"])
+        data = _read(job["zip"], job["name"])
+        midi = Path(job["midi_path"]).read_bytes() if job.get("midi_path") else _read(job["zip"], job["midi_name"])
         info = cts.audio_info(data)
         y = cts.load_audio(data)
         onsets, end = cts.midi_onsets(midi)
@@ -132,13 +143,18 @@ def main() -> None:
     a = ap.parse_args()
     a.out_dir.mkdir(parents=True, exist_ok=True)
     jobs = []
-    if "studio" not in a.skip:
-        js = studio_jobs(a.studio_zip, a.maestro_csv)
-        print(f"studio_maestro: {len(js)} test recordings")
-        jobs += js[: a.limit] if a.limit else js
-    if "mds" not in a.skip:
-        js = mds_jobs(a.mds_zip)
-        print(f"mds: {len(js)} recordings")
+    failed_sets = {}
+    for name, make in (("studio", lambda: studio_jobs(a.studio_zip, a.maestro_csv)),
+                       ("mds", lambda: mds_jobs(a.mds_zip))):
+        if name in a.skip:
+            continue
+        try:
+            js = make()
+        except Exception as e:  # one unreachable archive must not stop the other set
+            failed_sets[name] = f"{type(e).__name__}: {e}"
+            print(f"{name}: could not open the archive ({failed_sets[name]})", flush=True)
+            continue
+        print(f"{name}: {len(js)} recordings", flush=True)
         jobs += js[: a.limit] if a.limit else js
     save_dir = str(a.out_dir / "audio") if a.save_audio else ""
     for j in jobs:
@@ -156,6 +172,8 @@ def main() -> None:
         w.writeheader()
         w.writerows(rows)
     summary = summarize(rows)
+    if failed_sets:
+        summary["sets_not_opened"] = failed_sets
     (a.out_dir / "test_set_prep_summary.json").write_text(json.dumps(summary, indent=1))
     print(json.dumps(summary, indent=1))
 
