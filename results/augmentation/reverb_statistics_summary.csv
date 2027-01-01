@@ -1,0 +1,6 @@
+,colour_sd,fall,jitter,active,mean_rel_err
+dry,0.0,1.089,4.742,0.347,0.309
+parametric,0.393,0.79,2.827,0.4,0.451
+reverberated,2.347,1.197,4.572,0.323,0.0
+stochastic_depth0.5,2.026,1.072,3.124,0.361,0.213
+stochastic_depth1,1.99,1.514,3.898,0.334,0.197
