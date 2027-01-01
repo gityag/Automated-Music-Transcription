@@ -25,7 +25,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from amt.data.augment import random_detune
+from amt.data.augment import add_noise, cqt_window_frames, random_detune, random_eq
 from amt.data.cache import Piece, SegmentSampler, compute_norm_stats
 from amt.evaluation.decode import score_predictions
 from amt.models.cnn import build_model, predict_piece
@@ -153,6 +153,8 @@ def train(
     use_amp = device.type == "cuda"
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
 
+    win_frames = cqt_window_frames(cfg.audio.sample_rate, cfg.cqt.hop_length, cfg.cqt.fmin_midi,
+                                   cfg.cqt.n_bins, cfg.cqt.bins_per_octave)
     history: list[dict] = []
     best_f1, start_epoch = -1.0, 0
     last_path = out_dir / "last.pt"
@@ -179,6 +181,12 @@ def train(
             x, yf, yo = x.to(device), yf.to(device), yo.to(device)
             if getattr(tc, "detune_cents", 0.0) > 0:
                 x = random_detune(x, tc.detune_cents, generator=aug_gen)
+            if getattr(tc, "eq_p", 0.0) > 0:
+                x = random_eq(x, tuple(tc.eq_gain_range), colour_db=tc.eq_colour_db, p=tc.eq_p,
+                              bins_per_octave=cfg.cqt.bins_per_octave, generator=aug_gen)
+            if getattr(tc, "noise_p", 0.0) > 0:
+                x = add_noise(x, tuple(tc.noise_snr_range), tuple(tc.noise_slope_range), p=tc.noise_p,
+                              win_frames=win_frames, bins_per_octave=cfg.cqt.bins_per_octave, generator=aug_gen)
             with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=use_amp):
                 frame_logits, onset_logits = model(x)
                 loss = F.binary_cross_entropy_with_logits(frame_logits.float(), yf)

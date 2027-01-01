@@ -74,6 +74,15 @@ class TrainConfig:
     # Detuning augmentation (amt.data.augment): each training example is
     # shifted by a random amount in [-detune_cents, +detune_cents]; 0 = off.
     detune_cents: float = 0.0
+    # Equalisation and room colouring (amt.data.augment.random_eq), applied
+    # to a share eq_p of the examples; 0 = off.
+    eq_p: float = 0.0
+    eq_gain_range: list = field(default_factory=lambda: [-10.0, 5.0])
+    eq_colour_db: float = 2.0
+    # Additive noise (amt.data.augment.add_noise) for a share noise_p; 0 = off.
+    noise_p: float = 0.0
+    noise_snr_range: list = field(default_factory=lambda: [15.0, 35.0])
+    noise_slope_range: list = field(default_factory=lambda: [0.0, 2.0])
 
 
 @dataclass
