@@ -1,0 +1,266 @@
+{
+ "studio_maestro": {
+  "archive": "https://zenodo.org/records/10082144/files/studio_maestro.zip?download=1",
+  "n_files": 1277,
+  "extensions": {
+   ".wav": 1276,
+   ".csv": 1
+  },
+  "first_names": [
+   "mono/2017/MIDI-Unprocessed_048_PIANO048_MID--AUDIO-split_07-06-17_Piano-e_2-05_wav--2.wav",
+   "mono/2017/MIDI-Unprocessed_058_PIANO058_MID--AUDIO-split_07-07-17_Piano-e_2-02_wav--5.wav",
+   "mono/2017/MIDI-Unprocessed_083_PIANO083_MID--AUDIO-split_07-09-17_Piano-e_2_-06_wav--2.wav",
+   "mono/2017/MIDI-Unprocessed_046_PIANO046_MID--AUDIO-split_07-06-17_Piano-e_2-02_wav--2.wav",
+   "mono/2017/MIDI-Unprocessed_083_PIANO083_MID--AUDIO-split_07-09-17_Piano-e_2_-06_wav--5.wav",
+   "mono/2017/MIDI-Unprocessed_058_PIANO058_MID--AUDIO-split_07-07-17_Piano-e_2-02_wav--2.wav",
+   "mono/2017/MIDI-Unprocessed_062_PIANO062_MID--AUDIO-split_07-07-17_Piano-e_2-07_wav--4.wav",
+   "mono/2017/MIDI-Unprocessed_079_PIANO079_MID--AUDIO-split_07-09-17_Piano-e_1-04_wav--1.wav",
+   "mono/2017/MIDI-Unprocessed_044_PIANO044_MID--AUDIO-split_07-06-17_Piano-e_1-04_wav--4.wav",
+   "mono/2017/MIDI-Unprocessed_052_PIANO052_MID--AUDIO-split_07-06-17_Piano-e_3-03_wav--2.wav"
+  ],
+  "n_audio": 1276,
+  "audio_by_maestro_split": {
+   "train": 962,
+   "test": 177,
+   "validation": 137
+  },
+  "test_pieces": 177,
+  "test_covered": 177,
+  "test_missing": [],
+  "samples": [
+   {
+    "sample_rate": 16000,
+    "channels": 1,
+    "duration_s": 166.607,
+    "name": "mono/2009/MIDI-Unprocessed_11_R1_2009_06-09_ORIG_MID--AUDIO_11_R1_2009_11_R1_2009_07_WAV.wav",
+    "midi_end_s": 163.977,
+    "csv_duration_s": 163.745829844,
+    "lag_raw_s": 0.03,
+    "peak_corr": 0.603,
+    "peak_over_runner_up": 3.67,
+    "method_bias_s": 0.02,
+    "lag_s": 0.01
+   },
+   {
+    "sample_rate": 16000,
+    "channels": 1,
+    "duration_s": 143.828,
+    "name": "mono/2009/MIDI-Unprocessed_02_R1_2009_03-06_ORIG_MID--AUDIO_02_R1_2009_02_R1_2009_04_WAV.wav",
+    "midi_end_s": 141.199,
+    "csv_duration_s": 136.315301719,
+    "lag_raw_s": 0.03,
+    "peak_corr": 0.578,
+    "peak_over_runner_up": 7.49,
+    "method_bias_s": 0.02,
+    "lag_s": 0.01
+   },
+   {
+    "sample_rate": 16000,
+    "channels": 1,
+    "duration_s": 482.584,
+    "name": "mono/2006/MIDI-Unprocessed_01_R1_2006_01-09_ORIG_MID--AUDIO_01_R1_2006_04_Track04_wav.wav",
+    "midi_end_s": 479.725,
+    "csv_duration_s": 476.652835312,
+    "lag_raw_s": 0.04,
+    "peak_corr": 0.537,
+    "peak_over_runner_up": 6.82,
+    "method_bias_s": 0.02,
+    "lag_s": 0.02
+   }
+  ]
+ },
+ "mds": {
+  "archive": "https://zenodo.org/records/17467279/files/mds_dataset.zip?download=1",
+  "n_files": 407,
+  "folders": {
+   "Audio/3_maetest_mae": 20,
+   "Audio/3_maetest_dk": 20,
+   "Audio/1_genre_dk": 100,
+   "Audio/2_random_dk": 72,
+   "metadata": 3,
+   "MIDI/1_genre": 100,
+   "MIDI/2_random": 72,
+   "MIDI/3_maetest": 20
+  },
+  "n_audio": 212,
+  "n_midi": 192,
+  "audio_without_midi": [],
+  "csv_headers": {
+   "metadata/1_genre_meta.csv": [
+    "mds_file",
+    "title",
+    "genre",
+    "path_in_adl_piano_midi",
+    "duration_sec",
+    "longest_gap_sec",
+    "total_gap_sec",
+    "tempo_bpm",
+    "num_notes",
+    "num_unique_pitches",
+    "num_unique_velocities"
+   ],
+   "metadata/2_random_meta.csv": [
+    "mds_file",
+    "polyphony",
+    "dynamics",
+    "num_notes",
+    "num_unique_pitches",
+    "num_unique_velocities"
+   ],
+   "metadata/3_maetest_meta.csv": [
+    "mds_file",
+    "title",
+    "composer",
+    "path_in_mpteval",
+    "path_in_maestro",
+    "duration_sec"
+   ]
+  },
+  "samples": [
+   {
+    "name": "Audio/1_genre_dk/Blues_01.wav",
+    "sample_rate": 44100,
+    "channels": 1,
+    "duration_s": 177.448,
+    "midi_end_s": 174.906,
+    "lag_raw_s": 0.05,
+    "peak_corr": 0.707,
+    "peak_over_runner_up": 1.86,
+    "method_bias_s": 0.02,
+    "lag_s": 0.03
+   },
+   {
+    "name": "Audio/1_genre_dk/Blues_02.wav",
+    "sample_rate": 44100,
+    "channels": 1,
+    "duration_s": 123.337,
+    "midi_end_s": 120.451,
+    "lag_raw_s": 0.04,
+    "peak_corr": 0.628,
+    "peak_over_runner_up": 2.29,
+    "method_bias_s": 0.02,
+    "lag_s": 0.02
+   },
+   {
+    "name": "Audio/1_genre_dk/Blues_03.wav",
+    "sample_rate": 44100,
+    "channels": 1,
+    "duration_s": 209.213,
+    "midi_end_s": 206.602,
+    "lag_raw_s": 0.05,
+    "peak_corr": 0.667,
+    "peak_over_runner_up": 1.15,
+    "method_bias_s": 0.02,
+    "lag_s": 0.03
+   },
+   {
+    "name": "Audio/2_random_dk/RANDOM_P01_D0.wav",
+    "sample_rate": 44100,
+    "channels": 1,
+    "duration_s": 122.556,
+    "midi_end_s": 120.0,
+    "lag_raw_s": 0.03,
+    "peak_corr": 0.746,
+    "peak_over_runner_up": 18.62,
+    "method_bias_s": 0.02,
+    "lag_s": 0.01
+   },
+   {
+    "name": "Audio/2_random_dk/RANDOM_P01_D1.wav",
+    "sample_rate": 44100,
+    "channels": 1,
+    "duration_s": 122.556,
+    "midi_end_s": 120.0,
+    "lag_raw_s": 0.03,
+    "peak_corr": 0.719,
+    "peak_over_runner_up": 11.73,
+    "method_bias_s": 0.02,
+    "lag_s": 0.01
+   },
+   {
+    "name": "Audio/2_random_dk/RANDOM_P01_D2.wav",
+    "sample_rate": 44100,
+    "channels": 1,
+    "duration_s": 122.556,
+    "midi_end_s": 120.0,
+    "lag_raw_s": 0.03,
+    "peak_corr": 0.642,
+    "peak_over_runner_up": 13.8,
+    "method_bias_s": 0.02,
+    "lag_s": 0.01
+   },
+   {
+    "name": "Audio/3_maetest_dk/BuiJL06M.wav",
+    "sample_rate": 44100,
+    "channels": 1,
+    "duration_s": 347.031,
+    "midi_end_s": 344.039,
+    "lag_raw_s": 0.03,
+    "peak_corr": 0.619,
+    "peak_over_runner_up": 3.99,
+    "method_bias_s": 0.02,
+    "lag_s": 0.01
+   },
+   {
+    "name": "Audio/3_maetest_dk/ChenGuang03M.wav",
+    "sample_rate": 44100,
+    "channels": 1,
+    "duration_s": 368.217,
+    "midi_end_s": 365.413,
+    "lag_raw_s": 0.04,
+    "peak_corr": 0.604,
+    "peak_over_runner_up": 3.42,
+    "method_bias_s": 0.02,
+    "lag_s": 0.02
+   },
+   {
+    "name": "Audio/3_maetest_dk/ChenGuang06M.wav",
+    "sample_rate": 44100,
+    "channels": 1,
+    "duration_s": 283.324,
+    "midi_end_s": 280.379,
+    "lag_raw_s": 0.05,
+    "peak_corr": 0.64,
+    "peak_over_runner_up": 2.21,
+    "method_bias_s": 0.03,
+    "lag_s": 0.02
+   },
+   {
+    "name": "Audio/3_maetest_mae/BuiJL06M.wav",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration_s": 344.073,
+    "midi_end_s": 344.039,
+    "lag_raw_s": 0.04,
+    "peak_corr": 0.637,
+    "peak_over_runner_up": 4.01,
+    "method_bias_s": 0.02,
+    "lag_s": 0.02
+   },
+   {
+    "name": "Audio/3_maetest_mae/ChenGuang03M.wav",
+    "sample_rate": 44100,
+    "channels": 2,
+    "duration_s": 365.413,
+    "midi_end_s": 365.413,
+    "lag_raw_s": 0.04,
+    "peak_corr": 0.649,
+    "peak_over_runner_up": 3.28,
+    "method_bias_s": 0.02,
+    "lag_s": 0.02
+   },
+   {
+    "name": "Audio/3_maetest_mae/ChenGuang06M.wav",
+    "sample_rate": 44100,
+    "channels": 2,
+    "duration_s": 281.339,
+    "midi_end_s": 280.379,
+    "lag_raw_s": 0.05,
+    "peak_corr": 0.665,
+    "peak_over_runner_up": 2.27,
+    "method_bias_s": 0.03,
+    "lag_s": 0.02
+   }
+  ]
+ }
+}

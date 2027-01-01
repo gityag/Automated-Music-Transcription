@@ -16,6 +16,7 @@ per piece, with per-piece values and bootstrap intervals alongside.
 | `tuning/recentring_smd/` | The same sweep with no, oracle and estimated CQT re-centring | `tuning_compensation.py` |
 | `tuning/maestro_*` | MAESTRO validation and test transcribed from audio, with and without re-centring (Kong et al.: with and without resampling) | `eval_external_set.py --maestro-csv` |
 | `tuning/*.csv` | Tuning spread of every real set, paired effects on MAESTRO, F1 against tuning, and the switch-on threshold scan | analysis cells |
+| `test_sets/` | Model-free checks of the Stage 4 test sets (Studio MAESTRO test, MDS): archive contents, and each recording's audio-MIDI lag and tuning estimate, with per-subset summaries | `check_test_sets.py`, `prepare_test_sets.py` |
 | `speed/` | CPU real-time factors | `benchmark_speed.py` |
 | `runs/` | Config, training history and provenance record of each training run | `train.py` |
 
