@@ -84,3 +84,20 @@ The rooms are simulated, not measured; the excerpts are SMD recordings that
 already contain their own room sound; the statistics are proxies for what a
 network is sensitive to. None of this decides H5: the screening runs do,
 on PianoVAM and MAESTRO validation, as the protocol fixes.
+
+## What was built from this
+
+- `random_eq` and `add_noise` in `amt/data/augment.py` (config keys
+  `train.eq_*`, `train.noise_*`; screening config `configs/s3_eq_noise.yaml`).
+- `scripts/cache_reverb_copies.py`: reverberant copies of the training audio
+  in simulated rooms (RT60 0.2-1.5 s, source-microphone distance 0.5-4 m),
+  cached as features frame-aligned with the dry ones (each impulse response
+  starts at its direct path, so the copies are not delayed against the
+  labels: 0-frame lag in 12 test rooms); one copy (962 rooms for MAESTRO's
+  training split) fits in memory beside the dry features; the sampler takes a
+  window from a copy with probability `train.reverb_p` (screening config
+  `configs/s3_reverb.yaml`). Simulated impulse responses are a standard
+  substitute for measured ones: in far-field speech recognition the gap
+  between the two closed once point-source noise was added as well (Ko et
+  al. 2017, ICASSP, not read in full), which is why noise is screened
+  alongside.
