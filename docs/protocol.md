@@ -1,7 +1,6 @@
 # Evaluation protocol (Stage 2)
 
-Status: **DRAFT, not frozen.** It becomes binding when the owner approves it
-and a commit changes this line to "Frozen on <date>". From then on, any
+Status: **Frozen on 2027-01-01.** Approved by the owner. From now on, any
 change is recorded under "Deviations" with its date and reason, and no
 Stage 3 result is looked at on a test set before Stage 4.
 
@@ -43,12 +42,17 @@ Studio MAESTRO.
   max(20 %, 50 ms)); frame F1 at 62.5 Hz; per-piece averages.
 - Decoding: thresholds tuned on the 24 validation pieces by note+offset F1.
 - Tuning correction: estimate with `amt.features.tuning`, correct when
-  |estimate| >= 8 cents (the v1.1 value was 15; see Deviations).
+  |estimate| >= 8 cents (the v1.1 value was 15; see Deviations). Our models
+  correct by re-centring the CQT; reference systems by resampling the audio
+  by minus the estimate and mapping note times back, as in the exploratory
+  work. Every system is scored with the rule applied (the H7 gap is taken
+  this way) and, beside it, without correction.
 - Test-set preparation: before any scoring, `scripts/check_test_sets.py`
   checks file coverage and estimates each recording's audio-MIDI lag from
   onset strength alone (no transcription model). A lag is corrected only if
   it is constant within a set and larger than 10 ms; the correction is
-  recorded under Deviations before Stage 4.
+  recorded under Deviations before Stage 4. Outcome (session J, see the
+  preparation log): no set has such a lag, so no lag correction is made.
 - Statistics: three training seeds per configuration that is claimed;
   two-level bootstrap over seeds and pieces, 4,000 resamples, 95 %
   intervals; a difference counts only if its interval excludes zero and
@@ -65,11 +69,13 @@ Each has a pass condition fixed now. Values are in F1 points.
   no more than 0.3 note+offset F1 on MAESTRO test. Note+offset F1 on Studio
   MAESTRO is reported beside it as the secondary measure (offsets are the
   more sound-sensitive part, Marták et al. 2025) but does not decide H5.
-- **H6, tuning correction on real audio.** On out-of-domain test
-  recordings whose estimate is 8 cents or more from A440, correction
-  improves note+offset F1 with the interval above zero; on the remaining
-  recordings it changes note+offset F1 by no less than -0.3.
-- **H7, gap to the reference.** The best Stage 3 configuration closes at
+- **H6, tuning correction on real audio.** For the Stage 3 configuration
+  (section 5), on out-of-domain test recordings whose estimate is 8 cents
+  or more from A440, correction improves note+offset F1 with the interval
+  above zero; on the remaining recordings it changes note+offset F1 by no
+  less than -0.3. Each model is compared with itself, with and without
+  correction (paired, seed-and-piece bootstrap).
+- **H7, gap to the reference.** The Stage 3 configuration closes at
   least half of the note F1 gap between run5 and Kong et al.'s released
   model on Studio MAESTRO, both measured at Stage 4 (the exploratory gap
   was 5.1 points on PianoVAM).
@@ -91,7 +97,11 @@ before the estimates were seen.
   only if it gains at least 0.5 note F1 on PianoVAM without losing more
   than 0.3 note+offset F1 on MAESTRO validation; otherwise it is dropped
   and logged.
-- At most three configurations reach Stage 4.
+- At most three configurations reach Stage 4. Before any Stage 4 number
+  exists, one of them is named "the Stage 3 configuration": the one with
+  the highest three-seed mean note F1 on PianoVAM among those that pass the
+  MAESTRO-validation rule above (run5 itself if none passes). H5, H6 and H7
+  are decided on it alone; the others are reported descriptively.
 - Compute budget for Stages 3-4: 80 T4 GPU-hours. If it runs out, Stage 4
   evaluates what exists.
 
@@ -110,9 +120,9 @@ Fixed before any Stage 4 number exists:
    the re-recorded MAESTRO subset of Hu et al. (2024, Zenodo 13897703),
    from the same group and piano setup as MDS, whose MAESTRO-test subset
    covers the same ground; Batik-plays-Mozart, whose audio is not public;
-   new recordings, too costly for now. Neither test set is expected to
-   contain a piano 8 cents or more from A440, so H6 is likely untested
-   (decision 2).
+   new recordings, too costly for now. (At this date neither set was
+   expected to hold a piano 8 cents or more from A440; session J found
+   otherwise, see the preparation log.)
 2. **H6 and H7. Decided 2026-12-31:** H6 follows the count rule in
    section 4. H7 stays: it is the condition that separates a full paper
    from a late-breaking submission, and the gap to Kong et al.'s model is
@@ -126,6 +136,8 @@ Fixed before any Stage 4 number exists:
 | Date | Check | Result |
 |---|---|---|
 | 2026-12-31 | `check_test_sets.py`, Kaggle session I (archive listings; 3 recordings per set or MDS folder; first 120 s; 10 ms lag resolution) | Studio MAESTRO: 1,276 recordings, all 177 MAESTRO v3 test pieces present, 16 kHz mono. MDS: 212 recordings (100 genre, 72 random, 20 MAEtest Disklavier, 20 MAEtest original) and 192 MIDI files, every recording paired; Disklavier audio 44.1 kHz mono. Lag after the method's synthetic correction: 10-20 ms on Studio MAESTRO and on MAEtest Disklavier, 10-20 ms on the original MAESTRO audio of the same pieces, 10 ms on random, 20-30 ms with weak peaks on genre. The original MAESTRO audio is aligned to about 3 ms, so 10-20 ms is the method's residual offset on real piano, and no set shows a lag beyond it. To be confirmed on every file, with model-free tuning estimates, before freezing. |
+
+| 2027-01-01 | `prepare_test_sets.py`, Kaggle session J (every recording: 177 Studio MAESTRO test, 212 MDS; lag over the first 300 s; model-free tuning estimate over the whole recording; `results/test_sets/`) | No errors. Lag: median 20 ms in every group (the method's residual offset on real piano, as in session I); on MAEtest the Disklavier and original recordings of the same piece differ by 0 ms in median (range −30 to +10 ms); two genre pieces read −20 ms and +300 ms, the latter with no distinct correlation peak (ratio 1.01), so it is unreliable rather than late. No lag correction. Tuning (cents): Studio MAESTRO test +5 to +12, median +9, 111 of 177 at +8 or more; MDS random −12 to −1, median −11; MAEtest Disklavier −14 to −7, median −9, against −3 to +5 for the original audio of the same pieces (paired median −11); genre −16 to +3, median −3. The one random sequence MDS re-rendered just after a fresh tuning (polyphony 16, medium dynamics) reads −1 against −10 to −12 for the rest. H6 pool (Studio MAESTRO test and MDS Disklavier audio): 212 of 369 recordings at 8 cents or more from A440, above the pre-registered count of 10, so H6 is confirmatory. |
 
 ## Deviations
 
