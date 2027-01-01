@@ -282,3 +282,18 @@ present (a no-op elsewhere). The model itself still runs on the CPU. Smoke
 test: a 40 s solo piano excerpt gave 455 notes in 3.8 s, tuning estimated
 at +7 cents (no correction).
 
+## 2026-12-20 to 2027-01-01 -- Stage 2: evaluation protocol frozen
+
+Test sets chosen: Studio MAESTRO test (primary) and MDS (secondary), both
+checked without running any model (Kaggle sessions I and J). Every file is
+present and paired; no audio-MIDI lag beyond the measuring method's own
+offset. Model-free tuning estimates: Studio MAESTRO test is sharp (median
++9 cents, 111 of 177 recordings at +8 or more), MDS Disklavier audio is flat
+(median -9 to -11 cents on random and MAEtest; the original audio of the
+same MAEtest pieces is near A440). H6 is therefore testable and stays
+confirmatory under the count rule fixed beforehand. `docs/protocol.md` was
+frozen on 2027-01-01, with the Stage 3 configuration and the tuning handling
+of reference systems defined. Literature check updated (section 8 of
+`docs/literature_review.md`): reverberation is the augmentation most likely
+to help beyond run5's pitch shift.
+
