@@ -25,6 +25,10 @@ class Piece:
     ref_onsets: np.ndarray | None = None
     ref_offsets: np.ndarray | None = None
     ref_pitches: np.ndarray | None = None
+    # Features of the same audio after a processing step that leaves the
+    # labels unchanged (reverberant copies, scripts/cache_reverb_copies.py),
+    # frame-aligned with `cqt`.
+    alt_cqt: list | None = None
 
 
 def load_piece(path: Path, with_notes: bool = False) -> Piece:
@@ -70,6 +74,28 @@ def load_split(
     return pieces
 
 
+def attach_alt_copies(pieces: list[Piece], copies_dir: str | Path, split: str = "train") -> dict:
+    """Attach the frame-aligned feature copies found under
+    <copies_dir>/copy*/<split>/<stem>.npz to the matching pieces (as
+    `alt_cqt`). Returns counts of pieces with 0, 1, 2 ... copies."""
+    dirs = sorted(Path(copies_dir).glob(f"copy*/{split}"))
+    if not dirs:
+        raise FileNotFoundError(f"no copy*/{split} folders in {copies_dir}")
+    counts: dict[int, int] = {}
+    for p in pieces:
+        alts = []
+        for d in dirs:
+            f = d / f"{p.stem}.npz"
+            if f.exists():
+                c = np.load(f)["cqt"]
+                if c.shape != p.cqt.shape:
+                    raise ValueError(f"{f}: shape {c.shape} differs from the dry features {p.cqt.shape}")
+                alts.append(c)
+        p.alt_cqt = alts or None
+        counts[len(alts)] = counts.get(len(alts), 0) + 1
+    return counts
+
+
 def total_hours(pieces: list[Piece], fs: float = 62.5) -> float:
     return sum(p.cqt.shape[1] for p in pieces) / fs / 3600
 
@@ -94,7 +120,8 @@ class SegmentSampler:
     """Draws random fixed-length windows. Pieces are chosen in proportion to
     their length, so every moment of audio is equally likely to be seen."""
 
-    def __init__(self, pieces: list[Piece], segment_frames: int, batch_size: int, seed: int = 21):
+    def __init__(self, pieces: list[Piece], segment_frames: int, batch_size: int, seed: int = 21,
+                 alt_p: float = 0.0):
         self.pieces = [p for p in pieces if p.cqt.shape[1] > segment_frames]
         if not self.pieces:
             raise ValueError("no piece is longer than segment_frames")
@@ -102,6 +129,9 @@ class SegmentSampler:
         self.batch = batch_size
         n_starts = np.array([p.cqt.shape[1] - segment_frames + 1 for p in self.pieces], dtype=np.float64)
         self.probs = n_starts / n_starts.sum()
+        # Share of windows drawn from a piece's alternative copy (alt_cqt) when
+        # it has one. At 0 the random stream is exactly the one without copies.
+        self.alt_p = alt_p
         self.reseed(seed)
 
     def reseed(self, seed: int) -> None:
@@ -116,7 +146,11 @@ class SegmentSampler:
             p = self.pieces[i]
             start = int(self.rng.integers(0, p.cqt.shape[1] - self.seg + 1))
             sl = slice(start, start + self.seg)
-            x[k] = p.cqt[:, sl]
+            src = p.cqt
+            if self.alt_p > 0 and p.alt_cqt:
+                if self.rng.random() < self.alt_p:
+                    src = p.alt_cqt[int(self.rng.integers(len(p.alt_cqt)))]
+            x[k] = src[:, sl]
             yf[k] = p.frame[:, sl]
             yo[k] = p.onset[:, sl]
         return torch.from_numpy(x), torch.from_numpy(yf), torch.from_numpy(yo)

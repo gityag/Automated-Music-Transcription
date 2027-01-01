@@ -132,7 +132,10 @@ def train(
     device = pick_device(tc.device)
     torch.manual_seed(tc.seed)
 
-    sampler = SegmentSampler(train_pieces, tc.segment_frames, tc.batch_size, seed=tc.seed)
+    reverb_p = getattr(tc, "reverb_p", 0.0)
+    if reverb_p > 0 and not any(p.alt_cqt for p in train_pieces):
+        raise ValueError("train.reverb_p > 0 but no training piece has a reverberant copy attached")
+    sampler = SegmentSampler(train_pieces, tc.segment_frames, tc.batch_size, seed=tc.seed, alt_p=reverb_p)
     if steps_per_epoch is None:
         total_frames = sum(p.cqt.shape[1] for p in train_pieces)
         steps_per_epoch = max(1, total_frames // (tc.segment_frames * tc.batch_size))

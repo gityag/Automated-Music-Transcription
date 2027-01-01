@@ -83,6 +83,9 @@ class TrainConfig:
     noise_p: float = 0.0
     noise_snr_range: list = field(default_factory=lambda: [15.0, 35.0])
     noise_slope_range: list = field(default_factory=lambda: [0.0, 2.0])
+    # Share of training windows taken from a reverberant copy of the same audio
+    # (scripts/cache_reverb_copies.py; scripts/train.py --reverb-cache); 0 = off.
+    reverb_p: float = 0.0
 
 
 @dataclass
